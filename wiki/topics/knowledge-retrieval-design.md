@@ -4,14 +4,14 @@ title: 知識檢索設計（Knowledge retrieval design）
 type: topic
 summary: 檢索方法的差別在關係何時建；實務上 SQL 縮範圍、摘要層找與排、原文當證據，精確欄位用結構化查詢不用向量猜
 domains: [system-design]
-sources: [raw/system-design/rag-methods-comparison.md#怎麼讀, raw/system-design/rag-methods-comparison.md#摘要分層, raw/system-design/rag-methods-comparison.md#查詢流程, raw/system-design/structured-rag-golden-eval-hexagonal-pattern.md#Why, raw/system-design/postgres-sag-alias-golden-eval-pattern.md#為什麼採用這些技術, raw/system-design/pagerduty-escalation-chatops-runbook-pattern.md#業界範例]
+sources: [raw/system-design/rag-methods-comparison.md#怎麼讀, raw/system-design/rag-methods-comparison.md#摘要分層, raw/system-design/rag-methods-comparison.md#查詢流程, raw/system-design/structured-rag-golden-eval-hexagonal-pattern.md#Why, raw/system-design/postgres-sag-alias-golden-eval-pattern.md#為什麼採用這些技術, raw/system-design/pagerduty-escalation-chatops-runbook-pattern.md#業界範例, raw/ai-new-tech/contextualize-faq-index-plan.md#5, raw/ai-new-tech/reflection-qa-qq-retrieval-rerank-evaluator-plan.md#5]
 evidence: [原文, 討論結論, 第三方, 我的判斷]
-related: [hybrid-search-rrf, event-log-current-state, postgres-hub, golden-regression-gate, deterministic-over-llm, llm-wiki-x-knowledge-retrieval-design, ontology-knowledge-graph-x-knowledge-retrieval-design]
+related: [hybrid-search-rrf, event-log-current-state, postgres-hub, golden-regression-gate, deterministic-over-llm, llm-wiki-x-knowledge-retrieval-design, ontology-knowledge-graph-x-knowledge-retrieval-design, contextual-chunk-index, reflection-qa]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-22
-review_count: 1
-next_review: 2026-11-29
+last_dreamed: 2026-11-29
+review_count: 0
+next_review: 2026-12-06
 ---
 # 知識檢索設計（Knowledge retrieval design）
 
@@ -58,3 +58,5 @@ next_review: 2026-11-29
 - [[deterministic-over-llm]]：SQL 縮範圍、LLM 判斷意思
 - [[llm-wiki-x-knowledge-retrieval-design]]：跨領域：wiki 與摘要分層、SQL catalog 的對照
 - [[ontology-knowledge-graph-x-knowledge-retrieval-design]]：跨領域：SAG 的 alias 表與 Graph 的 entity resolution
+- [[contextual-chunk-index]]：寫入時為 chunk 補 context 與常問問題
+- [[reflection-qa]]：把文件改寫成 QA，當 Q-Q 檢索索引與評測資料

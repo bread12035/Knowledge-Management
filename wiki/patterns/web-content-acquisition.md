@@ -9,9 +9,9 @@ evidence: [討論結論, 官方文件]
 related: [deterministic-over-llm, earnings-gcp-onprem-handover, dreaming-x-web-content-acquisition]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-18
+last_dreamed: 2026-11-29
 review_count: 0
-next_review: 2026-11-19
+next_review: 2026-12-06
 ---
 # 取得網頁資料的階梯（Web content acquisition）
 
@@ -20,7 +20,7 @@ next_review: 2026-11-19
 ## 重點
 - HTTP 是協定；curl、web fetch、瀏覽器是客戶端；API 與 HTML 是回傳形式。先找 API，沒有才讀 HTML {討論結論}
 - 關鍵判斷：要的資料在「檢視原始碼」裡，web fetch 就夠；不在就需要能執行 JS 的瀏覽器 {討論結論}
-- 分層抓取依成本由低到高；遇到 403 或 Cloudflare 挑戰就停、記為 `<source>:blocked` 交給人，不偽裝、不升級繞過 {討論結論}
+- 分層抓取依成本由低到高；遇到 403 或 Cloudflare 挑戰就停、記為 `fetch:blocked` 交給人，不偽裝、不升級繞過 {討論結論}
 - Browser agent 以「快照 → 決定 → 動作 → 再快照」運作；重複固定的動作寫成複合工具，模型只做判斷 {討論結論}
 - Web fetch 遇到不可信輸入加上敏感資料時有資料外洩風險；Claude 的 web fetch tool 可用 `allowed_domains` 限制網域 {官方文件}
 

@@ -4,14 +4,14 @@ title: 使用者的 dreaming 實作決定（D1–D5）與本 repo
 type: decision
 summary: lead 改 optional、note 由 skill 或 workflow 寫、analyzer 做成 worker pool、note 與 transcript 配對
 domains: [ai-new-tech]
-sources: [raw/ai-new-tech/anthropic-agent-memory-guide.md#13]
-evidence: [使用者決定, 我的判斷, OPTIONAL]
-related: [dreaming, single-writer, optimistic-concurrency, memory-salience, agent-memory, injected-context]
+sources: [raw/ai-new-tech/anthropic-agent-memory-guide.md#13, raw/ai-new-tech/dream-knowledge-pipeline-pattern.md#3, raw/ai-new-tech/dream-knowledge-pipeline-pattern.md#6]
+evidence: [使用者決定, 我的判斷, OPTIONAL, 討論結論]
+related: [dreaming, single-writer, optimistic-concurrency, memory-salience, agent-memory, injected-context, agent-memory-x-medallion-architecture]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-22
-review_count: 1
-next_review: 2026-11-29
+last_dreamed: 2026-11-29
+review_count: 0
+next_review: 2026-12-06
 ---
 # 使用者的 dreaming 實作決定（D1–D5）與本 repo
 
@@ -38,7 +38,15 @@ next_review: 2026-11-29
 | `_index.md`（O7） | 只由最後的 organizer 步驟重建 |
 | 重試（O8） | push 最多 3 次；ingest 連續失敗 3 次標記 failed |
 | 審查（O10） | 直接寫入 main，不開 PR；使用者看 `review/` 週報與 log |
-| Injected context（O12） | `PRIMER.md` 每週（deep 模式）更新，由使用者決定是否貼進 project |
+| Injected context（O12） | `PRIMER.md` 每次 dreaming（每週一次）更新，由使用者決定是否貼進 project |
+
+**使用者自己整理的管線理解（dream-knowledge-pipeline，2026-11）：** 寫入路徑是 Project 對話 → 排程任務推到 `raw/` → 定期整理成以 `related` 為邊的 wiki；查詢路徑是唯讀 skill `ask-knowledge-manager` 讀 `_index.md` 選 3 到 5 頁、最多沿 `related` 多走一層，再整理成新說明，每次問是否上網補充 {討論結論}{我的判斷}。原文自述這些細節是推論、不是正式規格。和上表的差異：原文沒有 `notes/` 這一層，也沒有提到 `PRIMER.md` {我的判斷}
+
+**待使用者決定（原文 §6）** {OPTIONAL}：
+- 整理排程實際跑在哪裡（Claude scheduled task、GitHub Actions 或別處）
+- 排程任務是同時抓 transcript 與 note，還是分成兩個任務
+- `related` 是一次寫入，還是每次更新都重算
+- 查詢的第 2 hop 是否維持一層
 
 ## 在設計中怎麼用
 - 引用這頁說明這個知識庫為什麼這樣分工、哪些決定已經做了不必重談。
@@ -49,3 +57,4 @@ next_review: 2026-11-29
 - [[single-writer]]、[[optimistic-concurrency]]：寫入保護
 - [[memory-salience]]：D2 的 note 怎麼寫
 - [[agent-memory]]、[[injected-context]]：四層與 PRIMER
+- [[agent-memory-x-medallion-architecture]]：跨領域：raw → notes → wiki 與 medallion 分層

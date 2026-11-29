@@ -4,9 +4,9 @@ title: Single source of truth 與不可變 release（SSOT + immutable release）
 type: pattern
 summary: 只有一個地方可以編輯，其他都是單向產生、可重建的複本；發布時整組寫入不可變 release，最後原子切換 pointer
 domains: [system-design]
-sources: [raw/system-design/single-source-of-truth-postgres-gcs-release-pattern.md#Part 1, raw/system-design/single-source-of-truth-postgres-gcs-release-pattern.md#Part 2, raw/system-design/onprem-to-gcp-traffic-flow-dns-proxy-gateway-mesh-pattern.md#設計原因, raw/system-design/flash-sale-scheduled-release-pointer-saga-rollback-pattern.md#3, raw/system-design/flash-sale-scheduled-release-pointer-saga-rollback-pattern.md#8]
+sources: [raw/system-design/single-source-of-truth-postgres-gcs-release-pattern.md#Part 1, raw/system-design/single-source-of-truth-postgres-gcs-release-pattern.md#Part 2, raw/system-design/onprem-to-gcp-traffic-flow-dns-proxy-gateway-mesh-pattern.md#設計原因, raw/system-design/flash-sale-scheduled-release-pointer-saga-rollback-pattern.md#3, raw/system-design/flash-sale-scheduled-release-pointer-saga-rollback-pattern.md#8, raw/system-design/medallion-architecture-vs-ssot-comparison.md#Part 3:兩者比較]
 evidence: [討論結論, 我的判斷]
-related: [postgres-hub, earnings-gcp-onprem-handover, saga-compensation, event-driven-timer]
+related: [postgres-hub, earnings-gcp-onprem-handover, saga-compensation, event-driven-timer, medallion-architecture, cache-invalidation]
 status: active
 created: 2026-11-18
 last_dreamed: 2026-11-22
@@ -43,3 +43,5 @@ next_review: 2026-11-29
 - [[earnings-gcp-onprem-handover]]：同一個 GCP 環境的資料流
 - [[saga-compensation]]：多步發布失敗時把 pointer 指回舊版
 - [[event-driven-timer]]：準點觸發發布
+- [[medallion-architecture]]：SSOT 是規則，medallion 是結構，兩者可並用
+- [[cache-invalidation]]：cache 是 DB 的可重建複本

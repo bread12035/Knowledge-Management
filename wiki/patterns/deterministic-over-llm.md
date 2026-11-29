@@ -4,14 +4,14 @@ title: 能用程式決定的不交給 LLM（Deterministic over LLM）
 type: pattern
 summary: SQL、公式、程式、Code 評分能確定的部分不讓 LLM 猜；LLM 只做判斷意思、摘要與模糊決策
 domains: [ai-new-tech, system-design]
-sources: [raw/ai-new-tech/structure-of-agent-system.md#7.4, raw/ai-new-tech/model-evals-product-evals.md#4, raw/system-design/postgres-hub-hybrid-search-peer-spaced-repetition-pattern.md#為什麼採用這些技術, raw/system-design/postgres-sag-alias-golden-eval-pattern.md#為什麼採用這些技術, raw/system-design/web-fetch-crawler-api-browser-agent-comparison.md#5.4, raw/system-design/rag-methods-comparison.md#比較]
+sources: [raw/ai-new-tech/structure-of-agent-system.md#7.4, raw/ai-new-tech/model-evals-product-evals.md#4, raw/system-design/postgres-hub-hybrid-search-peer-spaced-repetition-pattern.md#為什麼採用這些技術, raw/system-design/postgres-sag-alias-golden-eval-pattern.md#為什麼採用這些技術, raw/system-design/web-fetch-crawler-api-browser-agent-comparison.md#5.4, raw/system-design/rag-methods-comparison.md#比較, raw/system-design/mcp-authn-architecture-and-server-build-pattern.md#8]
 evidence: [使用者決定, 討論結論, 我的判斷]
-related: [knowledge-retrieval-design, web-content-acquisition, pass-by-reference, ai-evaluation, km-dreaming-design, golden-regression-gate]
+related: [knowledge-retrieval-design, web-content-acquisition, pass-by-reference, ai-evaluation, km-dreaming-design, golden-regression-gate, mcp-server-auth]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-19
-review_count: 1
-next_review: 2026-11-22
+last_dreamed: 2026-11-29
+review_count: 0
+next_review: 2026-12-06
 ---
 # 能用程式決定的不交給 LLM（Deterministic over LLM）
 
@@ -22,6 +22,7 @@ next_review: 2026-11-22
 - 評估：能用 Code 評分就用 Code，LLM judge 只用在 Code 做不到的地方 {討論結論}
 - 複習排程：LLM 只評「複述有多準」，「何時再問」由 SM-2 公式決定 {討論結論}
 - 檢索：同名不同寫法用一張可讀、可改、可測的 alias 表補，時間條件用 WHERE；SQL 縮小範圍，LLM 判斷意思 {討論結論}
+- 授權：MCP server 依 token 的 scope 檢查每個 tool，LLM 說「使用者允許我做」不算數（[[mcp-server-auth]]）{討論結論}
 - Browser agent：重複固定的動作寫成複合工具（`scroll_to_bottom()`），模型只做判斷，更快、更省 token、更穩 {討論結論}
 
 ## 細節
@@ -43,3 +44,4 @@ next_review: 2026-11-22
 - [[ai-evaluation]]：Code 評分優先
 - [[km-dreaming-design]]：km.py 的分工
 - [[golden-regression-gate]]：確定性部分的回歸
+- [[mcp-server-auth]]：授權由 server 程式強制

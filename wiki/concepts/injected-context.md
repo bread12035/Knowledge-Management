@@ -6,7 +6,7 @@ summary: 每個 session 都載入的一小層；放關鍵規則加指向下層�
 domains: [ai-new-tech]
 sources: [raw/ai-new-tech/anthropic-agent-memory-guide.md#5, raw/ai-new-tech/structure-of-agent-system.md#2]
 evidence: [原文, Cookbook, 我的判斷]
-related: [agent-memory, progressive-disclosure, dreaming, promotion-gate]
+related: [agent-memory, progressive-disclosure, dreaming, promotion-gate, injected-context-x-cache-invalidation]
 status: active
 created: 2026-11-18
 last_dreamed: 2026-11-22
@@ -43,3 +43,4 @@ next_review: 2026-11-29
 - [[agent-memory]]：第 4 層
 - [[progressive-disclosure]]：入口小、細節往下找
 - [[promotion-gate]]：什麼能升到常駐層
+- [[injected-context-x-cache-invalidation]]：跨領域：衍生複本越靠近讀取端越難修

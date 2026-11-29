@@ -6,12 +6,12 @@ summary: Transcripts → Notes → Wiki → Injected context，dreaming 在背�
 domains: [ai-new-tech]
 sources: [raw/ai-new-tech/anthropic-agent-memory-guide.md#2, raw/ai-new-tech/anthropic-agent-memory-guide.md#6, raw/ai-new-tech/anthropic-agent-memory-guide.md#10, raw/ai-new-tech/structure-of-agent-system.md#4]
 evidence: [原文, 使用者決定, 我的判斷, 官方文件]
-related: [dreaming, llm-wiki, injected-context, memory-salience, optimistic-concurrency, single-writer, km-dreaming-design, agent-system-memory-layers]
+related: [dreaming, llm-wiki, injected-context, memory-salience, optimistic-concurrency, single-writer, km-dreaming-design, agent-system-memory-layers, agent-memory-x-medallion-architecture]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-19
-review_count: 0
-next_review: 2026-11-20
+last_dreamed: 2026-11-29
+review_count: 1
+next_review: 2026-12-06
 ---
 # Agent memory 四層模型（Agent memory）
 
@@ -50,3 +50,4 @@ next_review: 2026-11-20
 - [[optimistic-concurrency]]、[[single-writer]]：並行寫入的保護
 - [[agent-system-memory-layers]]：使用者自己的五層記憶
 - [[km-dreaming-design]]：這個 repo 的實作
+- [[agent-memory-x-medallion-architecture]]：跨領域：分層與 medallion 的 bronze / silver / gold

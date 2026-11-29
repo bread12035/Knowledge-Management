@@ -9,9 +9,9 @@ evidence: [討論結論, 我的判斷]
 related: [golden-dataset, golden-regression-gate, paired-test, error-analysis-loop, primary-guardrail-gate]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-18
-review_count: 1
-next_review: 2026-11-21
+last_dreamed: 2026-11-29
+review_count: 2
+next_review: 2026-12-13
 ---
 # AI 評估的 golden dataset ↔ 系統設計的 golden cases
 

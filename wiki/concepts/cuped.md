@@ -9,9 +9,9 @@ evidence: [討論結論, 第三方, 示意, 我的判斷]
 related: [paired-test, ai-evaluation, grader-alignment]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-18
-review_count: 1
-next_review: 2026-11-21
+last_dreamed: 2026-11-29
+review_count: 2
+next_review: 2026-12-13
 ---
 # CUPED 與變異降低（CUPED）
 

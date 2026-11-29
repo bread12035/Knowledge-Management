@@ -4,14 +4,14 @@ title: Grader 代表 User（LLM-as-judge alignment）
 type: concept
 summary: 讓 LLM judge 的判斷與 User 一致、無偏、穩定：用 kappa、McNemar、mutation test、順序交換檢查，用理由與偏好修正
 domains: [ai-new-tech]
-sources: [raw/ai-new-tech/model-evals-product-evals.md#6, raw/ai-new-tech/model-evals-product-evals.md#7.1, raw/ai-new-tech/ab-test-ai-evaluation-guide.md#2.5, raw/ai-new-tech/ab-test-ai-evaluation-guide.md#4.11]
+sources: [raw/ai-new-tech/model-evals-product-evals.md#6, raw/ai-new-tech/model-evals-product-evals.md#7.1, raw/ai-new-tech/ab-test-ai-evaluation-guide.md#2.5, raw/ai-new-tech/ab-test-ai-evaluation-guide.md#4.11, raw/ai-new-tech/evaluator-reflection-qa-few-shot-plan.md#4]
 evidence: [原文, 討論結論, 第三方, 示意, 我的判斷]
-related: [ai-evaluation, promotion-gate, harness2, cuped, error-analysis-loop]
+related: [ai-evaluation, promotion-gate, harness2, cuped, error-analysis-loop, retrieval-sufficiency-evaluator]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-22
-review_count: 1
-next_review: 2026-11-29
+last_dreamed: 2026-11-29
+review_count: 0
+next_review: 2026-12-06
 ---
 # Grader 代表 User（LLM-as-judge alignment）
 
@@ -52,3 +52,4 @@ next_review: 2026-11-29
 - [[harness2]]：裁判是模型，沒有解決代表 User
 - [[cuped]]：PPI 與 CUPED 的相似處
 - [[error-analysis-loop]]：rubric 該檢查什麼
+- [[retrieval-sufficiency-evaluator]]：檢索充分性 evaluator 的案例來源、動態 few-shot 與兩種錯誤率

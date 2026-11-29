@@ -4,14 +4,14 @@ title: AI 評估總覽（AI evaluation）
 type: topic
 summary: 離線題庫加 paired test 擋壞版本、線上 A/B 證明更好；前提是題庫與 grader 都代表 User，決策過主指標與護欄兩關
 domains: [ai-new-tech]
-sources: [raw/ai-new-tech/ab-test-ai-evaluation-guide.md#1, raw/ai-new-tech/ab-test-ai-evaluation-guide.md#2.4, raw/ai-new-tech/model-evals-product-evals.md#0, raw/ai-new-tech/model-evals-product-evals.md#2, raw/ai-new-tech/model-evals-product-evals.md#11]
+sources: [raw/ai-new-tech/ab-test-ai-evaluation-guide.md#1, raw/ai-new-tech/ab-test-ai-evaluation-guide.md#2.4, raw/ai-new-tech/model-evals-product-evals.md#0, raw/ai-new-tech/model-evals-product-evals.md#2, raw/ai-new-tech/model-evals-product-evals.md#11, raw/ai-new-tech/reflection-qa-qq-retrieval-rerank-evaluator-plan.md#6, raw/ai-new-tech/evaluator-reflection-qa-few-shot-plan.md#7]
 evidence: [討論結論, 第三方, 我的判斷]
-related: [paired-test, cuped, golden-dataset, grader-alignment, primary-guardrail-gate, error-analysis-loop, harness2]
+related: [paired-test, cuped, golden-dataset, grader-alignment, primary-guardrail-gate, error-analysis-loop, harness2, retrieval-sufficiency-evaluator, reflection-qa]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-19
-review_count: 1
-next_review: 2026-11-22
+last_dreamed: 2026-11-29
+review_count: 0
+next_review: 2026-12-06
 ---
 # AI 評估總覽（AI evaluation）
 
@@ -49,3 +49,5 @@ next_review: 2026-11-22
 - [[primary-guardrail-gate]]：決策
 - [[error-analysis-loop]]：回饋迴圈
 - [[harness2]]：沒有答案時的改善方法
+- [[reflection-qa]]：agentic RAG 分段量測（檢索、rerank、evaluator、端到端）
+- [[retrieval-sufficiency-evaluator]]：evaluator 本身的評估與 few-shot

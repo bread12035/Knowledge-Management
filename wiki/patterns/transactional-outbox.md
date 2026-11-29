@@ -9,9 +9,9 @@ evidence: [討論結論, 我的判斷]
 related: [reliable-event-processing, idempotent-consumer, lease-reaper, saga-compensation]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-18
-review_count: 0
-next_review: 2026-11-19
+last_dreamed: 2026-11-29
+review_count: 1
+next_review: 2026-12-06
 ---
 # Transactional outbox（業務資料與事件同交易）
 

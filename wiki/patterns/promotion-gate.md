@@ -9,9 +9,9 @@ evidence: [使用者決定, 我的判斷, 原文, 第三方]
 related: [agent-system-memory-layers, harness2, grader-alignment, injected-context, error-analysis-loop, deterministic-over-llm]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-18
-review_count: 0
-next_review: 2026-11-19
+last_dreamed: 2026-11-29
+review_count: 1
+next_review: 2026-12-06
 ---
 # 升級閘門：先 pending，重複出現才升級（Promotion gate）
 

@@ -2,6 +2,18 @@
 
 每次 dreaming 執行一筆，新的在上。格式見 `prompts/dream.md` §7。
 
+## 2026-11-29 weekly
+- raw：預期 10，處理 10，失敗 0，留待下次 0
+- notes：新增 contextualize-faq-index-plan、dream-knowledge-pipeline-pattern、evaluator-reflection-qa-few-shot-plan、reflection-qa-qq-retrieval-rerank-evaluator-plan、bff-keycloak-authn-trust-links-pattern、cache-invalidation-stampede-penetration-layers-pattern、mcp-authn-architecture-and-server-build-pattern、medallion-architecture-vs-ssot-comparison、oauth-oidc-keycloak-sso-concepts、pubsub-vs-nats-jetstream-comparison（10 個 subagent 平行抽取，只傳路徑；逐一檢查格式與 sha256 後 mark）；更新 無
+- wiki：新增 identity-and-access、oauth-oidc、bff-token-handler、mcp-server-auth、cache-invalidation、pubsub-delivery、medallion-architecture、reflection-qa、contextual-chunk-index、retrieval-sufficiency-evaluator、injected-context-x-cache-invalidation、agent-memory-x-medallion-architecture；更新 gateway-authn-service-authz（CONFLICT）、km-dreaming-design、golden-dataset、grader-alignment、knowledge-retrieval-design、ai-evaluation、reliable-event-processing、dreaming-x-web-content-acquisition、deterministic-over-llm（實質修改）；idempotent-consumer、lease-reaper、single-source-of-truth、injected-context、agent-memory、hybrid-search-rrf、earnings-gcp-onprem-handover（只加連結）；合併/取代 無
+- bridges：新增 injected-context-x-cache-invalidation、agent-memory-x-medallion-architecture；候選 5 筆（新增 1：防洩漏 ↔ 測試資料隔離；grader-alignment 候選仍 pending，SD 側缺頁）
+- revisit：primary-guardrail-gate、progressive-disclosure、skill-state、worker-monitor-split、cuped、golden-dataset-x-golden-regression-gate、skill-state-x-event-log-current-state、promotion-gate、single-writer、transactional-outbox、agent-memory、dreaming、llm-wiki-x-knowledge-retrieval-design、agent-harness-design、agent-system-memory-layers、completion-marker、earnings-gcp-onprem-handover、error-analysis-loop、idempotent-consumer（19 頁核對無誤）；web-content-acquisition（`<source>:blocked` 改為原文的 `fetch:blocked`，review_count 歸 0）
+- 留待下次：6 天內到期 50 頁，本次 revisit 20，另有 9 頁在 step 2 實質修改後重排到 2026-12-06
+- PRIMER：更新日期；加主題入口 identity-and-access；加 3 條原則（mcp-server-auth、cache-invalidation、reflection-qa）（1,897 字元）
+- 週報：review/2026-W48.md
+- lint：0 errors，0 warnings；wiki/raw 0.36；conflict 1 頁
+- 待使用者處理：CONFLICT gateway-authn-service-authz（驗證集中 vs 每層都驗）；km-dreaming-design 的 4 個 OPTIONAL；D3 軟性認領缺到期時間；earnings 與 SSOT 的待確認事實
+
 ## 2026-11-22 weekly
 - raw：預期 2，處理 2，失敗 0，留待下次 0
 - notes：新增 seat-hold-cas-timingwheel-outbox-ticketing-pattern、flash-sale-scheduled-release-pointer-saga-rollback-pattern；更新 無

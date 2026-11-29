@@ -4,14 +4,14 @@ title: 冪等消費與 idempotency key（Idempotent consumer）
 type: pattern
 summary: 用已處理事件 ID 或 idempotency key 去重，讓重送、重試、補償都只生效一次
 domains: [system-design]
-sources: [raw/system-design/webhook-idempotent-worker-outbox-pattern.md#使用場景, raw/system-design/transactional-outbox-lease-reaper-idempotent-consumer-pattern.md#使用場景, raw/system-design/dunning-retry-webhook-idempotent-timingwheel-pattern.md#6, raw/system-design/saga-outbox-idempotent-escalation-checkout-pattern.md#4]
+sources: [raw/system-design/webhook-idempotent-worker-outbox-pattern.md#使用場景, raw/system-design/transactional-outbox-lease-reaper-idempotent-consumer-pattern.md#使用場景, raw/system-design/dunning-retry-webhook-idempotent-timingwheel-pattern.md#6, raw/system-design/saga-outbox-idempotent-escalation-checkout-pattern.md#4, raw/system-design/pubsub-vs-nats-jetstream-comparison.md#4]
 evidence: [討論結論, 我的判斷]
-related: [reliable-event-processing, transactional-outbox, lease-reaper, saga-compensation, completion-marker]
+related: [reliable-event-processing, transactional-outbox, lease-reaper, saga-compensation, completion-marker, pubsub-delivery]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-22
-review_count: 1
-next_review: 2026-11-29
+last_dreamed: 2026-11-29
+review_count: 2
+next_review: 2026-12-13
 ---
 # 冪等消費與 idempotency key（Idempotent consumer）
 
@@ -40,3 +40,4 @@ next_review: 2026-11-29
 - [[transactional-outbox]]、[[lease-reaper]]：重複投遞的來源
 - [[saga-compensation]]：重試與補償都要冪等
 - [[completion-marker]]：同一原則的批次版
+- [[pubsub-delivery]]：Pub/Sub 重送是 at-least-once 的來源

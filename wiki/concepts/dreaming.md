@@ -9,9 +9,9 @@ evidence: [原文, 官方文件, Cookbook, 我的判斷]
 related: [agent-memory, llm-wiki, injected-context, single-writer, pass-by-reference, km-dreaming-design, harness2, dreaming-x-web-content-acquisition]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-18
-review_count: 1
-next_review: 2026-11-21
+last_dreamed: 2026-11-29
+review_count: 2
+next_review: 2026-12-13
 ---
 # Dreaming（記憶整合）
 

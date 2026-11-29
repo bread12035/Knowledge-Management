@@ -9,9 +9,9 @@ evidence: [原文, 使用者決定, 第三方, 討論結論, 我的判斷]
 related: [llm-wiki, knowledge-retrieval-design, progressive-disclosure, dreaming, promotion-gate]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-18
-review_count: 1
-next_review: 2026-11-21
+last_dreamed: 2026-11-29
+review_count: 2
+next_review: 2026-12-13
 ---
 # LLM wiki 與記憶分層 ↔ 檢索的摘要分層與 SQL catalog
 

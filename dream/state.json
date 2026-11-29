@@ -18,6 +18,24 @@
       "note": "notes/ai-new-tech/anthropic-agent-memory-guide.note.md",
       "sha256": "a3701cba15de9ee790c0be21b5977e5c043782953f7c556d75124e786218cc0c"
     },
+    "raw/ai-new-tech/contextualize-faq-index-plan.md": {
+      "failures": 0,
+      "ingested_at": "2026-11-29",
+      "note": "notes/ai-new-tech/contextualize-faq-index-plan.note.md",
+      "sha256": "a6edeada52ebabef5108b5af9af249d2a217a3d052d4a7d04bbb0f9daf6c8bc1"
+    },
+    "raw/ai-new-tech/dream-knowledge-pipeline-pattern.md": {
+      "failures": 0,
+      "ingested_at": "2026-11-29",
+      "note": "notes/ai-new-tech/dream-knowledge-pipeline-pattern.note.md",
+      "sha256": "79b1655fbabd21de02f85cc86b85f2ae60b261a3247558ca31b95927887263b3"
+    },
+    "raw/ai-new-tech/evaluator-reflection-qa-few-shot-plan.md": {
+      "failures": 0,
+      "ingested_at": "2026-11-29",
+      "note": "notes/ai-new-tech/evaluator-reflection-qa-few-shot-plan.note.md",
+      "sha256": "60737fc49077fa095ad4b3697ef5965bd59a2dbb9fa070f530f43352feb01721"
+    },
     "raw/ai-new-tech/hakka-agent-system-reference.md": {
       "failures": 0,
       "ingested_at": "2026-11-18",
@@ -42,11 +60,29 @@
       "note": "notes/ai-new-tech/paired-test-guide.note.md",
       "sha256": "7935529f402ec30a621a78ad82c9214b333870dd6567a0d818cf2ba47a24c15b"
     },
+    "raw/ai-new-tech/reflection-qa-qq-retrieval-rerank-evaluator-plan.md": {
+      "failures": 0,
+      "ingested_at": "2026-11-29",
+      "note": "notes/ai-new-tech/reflection-qa-qq-retrieval-rerank-evaluator-plan.note.md",
+      "sha256": "c06aeb6c61768c5f2853b79b4bc7c39882dbaa98b9435b5662d3eccec5a2dea7"
+    },
     "raw/ai-new-tech/structure-of-agent-system.md": {
       "failures": 0,
       "ingested_at": "2026-11-18",
       "note": "notes/ai-new-tech/structure-of-agent-system.note.md",
       "sha256": "6e74d88e158e796c3a0f74b510b921816479e0dd6e5d4f82cbd273d818ba11c9"
+    },
+    "raw/system-design/bff-keycloak-authn-trust-links-pattern.md": {
+      "failures": 0,
+      "ingested_at": "2026-11-29",
+      "note": "notes/system-design/bff-keycloak-authn-trust-links-pattern.note.md",
+      "sha256": "b7b3272d688595bfeedec281332b3e93a9564b745841d70fd0972c6173440334"
+    },
+    "raw/system-design/cache-invalidation-stampede-penetration-layers-pattern.md": {
+      "failures": 0,
+      "ingested_at": "2026-11-29",
+      "note": "notes/system-design/cache-invalidation-stampede-penetration-layers-pattern.note.md",
+      "sha256": "906c5098b96ad51683d2c945321cef8ebb6c4c9c3defe6ffb6ef1ba00391e07b"
     },
     "raw/system-design/data-freshness-watchdog-scanner-marker-golden-pattern.md": {
       "failures": 0,
@@ -90,6 +126,24 @@
       "note": "notes/system-design/http-api-vs-html-curl-cloudflare-bot-policy.note.md",
       "sha256": "e84fe8bc63eb0866216a747cddb5ca5f92e1e39c826d1faebdec640f504d1dd7"
     },
+    "raw/system-design/mcp-authn-architecture-and-server-build-pattern.md": {
+      "failures": 0,
+      "ingested_at": "2026-11-29",
+      "note": "notes/system-design/mcp-authn-architecture-and-server-build-pattern.note.md",
+      "sha256": "c82fb07a33ad786eaa8b7b3553bf71eb5e2662a4e44386cfe9b49c82f602088e"
+    },
+    "raw/system-design/medallion-architecture-vs-ssot-comparison.md": {
+      "failures": 0,
+      "ingested_at": "2026-11-29",
+      "note": "notes/system-design/medallion-architecture-vs-ssot-comparison.note.md",
+      "sha256": "24ba4dfd1827d1622d2b6720ac5747a487381fa5c6fbf33a9b4ed9ced22a7dfd"
+    },
+    "raw/system-design/oauth-oidc-keycloak-sso-concepts.md": {
+      "failures": 0,
+      "ingested_at": "2026-11-29",
+      "note": "notes/system-design/oauth-oidc-keycloak-sso-concepts.note.md",
+      "sha256": "923bfd8f0cf8aed6df4539ea6fc6b070456f26158db9852c068674c392fc4ad1"
+    },
     "raw/system-design/onprem-to-gcp-traffic-flow-dns-proxy-gateway-mesh-pattern.md": {
       "failures": 0,
       "ingested_at": "2026-11-18",
@@ -125,6 +179,12 @@
       "ingested_at": "2026-11-18",
       "note": "notes/system-design/price-watch-tiered-fetch-cas-outbox-freshness-pattern.note.md",
       "sha256": "cd3005e07ec5095993cfe6c3c3bcdf341b16095500ae672b16dd1fa5b86ebe54"
+    },
+    "raw/system-design/pubsub-vs-nats-jetstream-comparison.md": {
+      "failures": 0,
+      "ingested_at": "2026-11-29",
+      "note": "notes/system-design/pubsub-vs-nats-jetstream-comparison.note.md",
+      "sha256": "a3d2f9557aef42b9d3932479d982e9d4d96ce91b2e2bcb2a946e3fafd48e1b97"
     },
     "raw/system-design/rag-methods-comparison.md": {
       "failures": 0,

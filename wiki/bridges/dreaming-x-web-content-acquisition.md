@@ -4,14 +4,14 @@ title: Dreaming 的不可信 transcript ↔ Agent 上網的不可信網頁
 type: bridge
 summary: 兩邊都讓 agent 讀不受控的文字；共同對策是當資料不當指示、縮小權限與爆炸半徑、關鍵動作交人
 domains: [ai-new-tech, system-design]
-sources: [raw/ai-new-tech/anthropic-agent-memory-guide.md#8.3, raw/ai-new-tech/anthropic-agent-memory-guide.md#8.8, raw/system-design/web-fetch-crawler-api-browser-agent-comparison.md#6, raw/system-design/web-fetch-crawler-api-browser-agent-comparison.md#5.3, raw/system-design/web-fetch-crawler-api-browser-agent-comparison.md#8, raw/system-design/earnings-pre-earnings-gcp-to-onprem-handover-pattern.md#確認清單, raw/system-design/webhook-idempotent-worker-outbox-pattern.md#Why]
+sources: [raw/ai-new-tech/anthropic-agent-memory-guide.md#8.3, raw/ai-new-tech/anthropic-agent-memory-guide.md#8.8, raw/system-design/web-fetch-crawler-api-browser-agent-comparison.md#6, raw/system-design/web-fetch-crawler-api-browser-agent-comparison.md#5.3, raw/system-design/web-fetch-crawler-api-browser-agent-comparison.md#8, raw/system-design/earnings-pre-earnings-gcp-to-onprem-handover-pattern.md#確認清單, raw/system-design/webhook-idempotent-worker-outbox-pattern.md#Why, raw/system-design/mcp-authn-architecture-and-server-build-pattern.md#2, raw/system-design/mcp-authn-architecture-and-server-build-pattern.md#8]
 evidence: [Cookbook, 官方文件, 討論結論, 我的判斷]
-related: [dreaming, web-content-acquisition, injected-context, gateway-authn-service-authz, km-dreaming-design]
+related: [dreaming, web-content-acquisition, injected-context, gateway-authn-service-authz, km-dreaming-design, mcp-server-auth]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-18
-review_count: 1
-next_review: 2026-11-21
+last_dreamed: 2026-11-29
+review_count: 0
+next_review: 2026-12-06
 ---
 # Dreaming 的不可信 transcript ↔ Agent 上網的不可信網頁
 
@@ -29,6 +29,8 @@ next_review: 2026-11-21
 - 限縮爆炸半徑：讀不可信內容的角色，給最少的工具與權限。
 - 寫進會被廣泛讀取的地方（記憶庫、[[injected-context]]、下游系統）之前，要有一道檢查。
 - 和 webhook 的原則相同：外部輸入不信任它自稱的來源，在入口驗證（[[gateway-authn-service-authz]]）{討論結論}
+
+- MCP 是同一個問題的第三個場景：不可信的一方是 LLM，所以授權由 server 檢查 scope 強制、不靠 prompt，token 不進對話內容（[[mcp-server-auth]]）{討論結論}
 
 ## 差異
 - Dreaming 的輸入是自己系統產生的紀錄，風險在「曾經被注入過」；上網的輸入完全外部，每一頁都可能有惡意內容 {我的判斷}
@@ -49,3 +51,4 @@ next_review: 2026-11-21
 - [[injected-context]]：被注入時影響最大的一層
 - [[gateway-authn-service-authz]]：入口驗證
 - [[km-dreaming-design]]：本 repo 的做法
+- [[mcp-server-auth]]：LLM 透過 tool 存取資料時的授權
