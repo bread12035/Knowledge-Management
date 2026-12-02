@@ -1,6 +1,6 @@
 # Wiki Index
 
-自動產生（`python3 scripts/km.py index`），請勿手改。更新日期：2026-11-29。
+自動產生（`python3 scripts/km.py index`），請勿手改。更新日期：2026-12-02。
 標記：`AI` = ai-new-tech，`SD` = system-design。引用格式：`KM:<slug>`。
 
 ## 主題總覽 Topics
@@ -64,7 +64,7 @@
 ## 設計決定 Decisions
 
 - [[agent-system-memory-layers]] `AI` — 依壽命分任務記憶、任務結果、長期知識、失敗記憶、證據五層，並用四條規則把下層內容往上升
-- [[km-dreaming-design]] `AI` — lead 改 optional、note 由 skill 或 workflow 寫、analyzer 做成 worker pool、note 與 transcript 配對
+- [[km-dreaming-design]] `AI` — lead 改 optional、note 由 skill 或 workflow 寫、analyzer 做成 worker pool、note 與 transcript 配對、revisit 的頁面重算 related
 - [[postgres-hub]] `SD/AI` — 規模小時一個 PostgreSQL 加 extensions 同時當 relational、向量、queue、排程，不為每個需求另養服務
 - [[worker-monitor-split]] `SD` — worker 管訊息傳輸與 ack/nack，monitor 只做業務判斷，common 放共用基礎設施；對應 hexagonal 的 adapter、core、port
 
