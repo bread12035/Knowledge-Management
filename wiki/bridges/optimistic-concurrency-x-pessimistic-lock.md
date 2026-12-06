@@ -4,14 +4,14 @@ title: 記憶庫的 content_sha256 ↔ 資料庫的悲觀鎖與 CAS
 type: bridge
 summary: 兩者都在處理「兩個寫入者改同一份資料」；差別只在衝突何時處理，而重做成本決定該選哪一個
 domains: [ai-new-tech, system-design]
-sources: [raw/ai-new-tech/anthropic-agent-memory-guide.md#10, raw/ai-new-tech/anthropic-agent-memory-guide.md#13.2, raw/system-design/pessimistic-lock-vs-occ-cas-comparison.md#5, raw/system-design/price-watch-tiered-fetch-cas-outbox-freshness-pattern.md#Why, raw/system-design/seat-hold-cas-timingwheel-outbox-ticketing-pattern.md#為什麼採用這些技術]
+sources: [raw/ai-new-tech/anthropic-agent-memory-guide.md#10, raw/ai-new-tech/anthropic-agent-memory-guide.md#13.2, raw/system-design/pessimistic-lock-vs-occ-cas-comparison.md#5, raw/system-design/price-watch-tiered-fetch-cas-outbox-freshness-pattern.md#Why, raw/system-design/seat-hold-cas-timingwheel-outbox-ticketing-pattern.md#為什麼採用這些技術, raw/system-design/versioned-write-gcs-generation-precondition-pattern.md#8]
 evidence: [官方文件, 使用者決定, 討論結論, 我的判斷]
-related: [optimistic-concurrency, pessimistic-lock, single-writer, lease-reaper, km-dreaming-design, seat-hold]
+related: [optimistic-concurrency, pessimistic-lock, single-writer, lease-reaper, km-dreaming-design, seat-hold, versioned-write, worker-pool-claim]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-22
+last_dreamed: 2026-12-06
 review_count: 0
-next_review: 2026-11-29
+next_review: 2026-12-13
 ---
 # 記憶庫的 content_sha256 ↔ 資料庫的悲觀鎖與 CAS
 
@@ -26,7 +26,8 @@ next_review: 2026-11-29
 
 ## 共同原理
 - 衝突一定要處理，只是時間點不同：悲觀鎖在開始前（等待），樂觀鎖在寫入時（重做）。
-- 版本憑證（hash 或 version）就是 CAS 的比較值；git push 被拒後 pull 再 push 是同一個機制。
+- 版本憑證（hash 或 version）就是 CAS 的比較值；git push 被拒後 pull 再 push、GCS 的 `ifGenerationMatch`（不符回 412）都是同一個機制（[[versioned-write]]）{討論結論}
+- 鎖加 lease 擋不住「lease 過期後仍在跑的慢 worker」；最後一道檢查要放在寫入端（fencing token，[[worker-pool-claim]] 的 `attempts`）{討論結論}
 
 ## 差異
 - 系統設計的判準是「衝突多不多、重做貴不貴」；重做很貴（一次 LLM 呼叫要花錢）時選悲觀鎖或 single writer queue {討論結論}
@@ -47,3 +48,5 @@ next_review: 2026-11-29
 - [[lease-reaper]]：悲觀鎖加過期時間
 - [[km-dreaming-design]]：D3 與本 repo 的選擇
 - [[seat-hold]]：衝突少時選 CAS，並加到期釋放
+- [[versioned-write]]：GCS generation 條件寫入
+- [[worker-pool-claim]]：fencing token 擋過期 worker

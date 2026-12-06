@@ -1,6 +1,6 @@
 # Wiki Index
 
-自動產生（`python3 scripts/km.py index`），請勿手改。更新日期：2026-12-02。
+自動產生（`python3 scripts/km.py index`），請勿手改。更新日期：2026-12-06。
 標記：`AI` = ai-new-tech，`SD` = system-design。引用格式：`KM:<slug>`。
 
 ## 主題總覽 Topics
@@ -9,12 +9,14 @@
 - [[agent-memory]] `AI` — Transcripts → Notes → Wiki → Injected context，dreaming 在背景校正與整理各層
 - [[ai-evaluation]] `AI` — 離線題庫加 paired test 擋壞版本、線上 A/B 證明更好；前提是題庫與 grader 都代表 User，決策過主指標與護欄兩關
 - [[earnings-gcp-onprem-handover]] `SD` — Event Calendar 觸發 GCP 上的 AI 處理，結果先落地 GCS，再經單一 Adapter 交回 on-prem 的 Raw → Stage → Portal；三條流程只差 GCP 側
+- [[gg-recycling-case-study]] `SD` — 用一個 3C 回收服務（估價 → 出價 → 收貨檢查 → 付款 → 轉售或回收）把狀態機、CAS、worker pool、outbox、audit、權限、例外流程串成一套完整設計
 - [[identity-and-access]] `SD` — 從 OAuth/OIDC 概念、Gateway 集中驗證、Web 的 BFF，到 MCP server：祕密留在能保守祕密的一方，經過不可信一方的東西只放被看到也沒用的值，授權由程式強制
 - [[knowledge-retrieval-design]] `SD` — 檢索方法的差別在關係何時建；實務上 SQL 縮範圍、摘要層找與排、原文當證據，精確欄位用結構化查詢不用向量猜
 - [[reliable-event-processing]] `SD` — at-least-once 傳輸下讓業務效果只發生一次：outbox、冪等消費、lease 回收、Saga 補償、精準計時、明確完成信號
 
 ## 概念 Concepts
 
+- [[agent-orchestration-patterns]] `AI` — 單一 agent 做大任務有自我檢查盲點、context 過長、指令層層變形三個問題；七種 pattern 各治其一，依成本由低到高選，預設先加逐字傳達
 - [[cuped]] `AI` — 用實驗前就有、且不受新版影響的資料扣掉本來的差異，變異約縮小為 (1 − ρ²) 倍
 - [[dreaming]] `AI` — 離線回頭檢視 transcripts 與現有記憶，校正錯誤、建 wiki、提升關鍵筆記、補缺口
 - [[golden-dataset]] `AI` — 固定題庫要代表 User 的需求：分 dev 與 held-out、對照題目分布、補尾部風險、持續回填失敗
@@ -30,6 +32,8 @@
 - [[pessimistic-lock]] `SD` — 先鎖再做讓後到者等待；和樂觀鎖的差別只在衝突何時處理，重做昂貴時選悲觀鎖或 single writer queue
 - [[pubsub-delivery]] `SD` — Pub/Sub 的 queue、ack 狀態與 filter 都在 subscription 上；同一 subscription 的 listener 分工、不同 subscription 各收一份；ack deadline 重送加 dead letter 得到 at-least-once
 - [[reflection-qa]] `AI` — 把文件改寫成可獨立理解的 QA，同時當 Q-Q 檢索索引、rerank 訓練與評測資料、evaluator 測試題；關鍵是每題記下 gold chunk，並把索引集與測試集分開
+- [[rerank-strategies]] `AI` — 三種 rerank 的差別是 LLM 一次看幾份文件（1、2、整串）：看越多越能互相比較，但 context 越長；同樣三種方式也用在 LLM-as-judge
+- [[scheduled-task-modes]] `SD` — 綁定 session 到點回到同一個對話、沿用上下文與授權但只能一次性；每次新 session 支援 cron、每次乾淨，但沒有記憶、需要人確認的動作沒人在就停
 - [[skill-state]] `AI` — 每步只給程序規格、結構化狀態與最新觀察，推理用完即丟，prompt 大小固定
 
 ## 設計模式 Patterns
@@ -42,7 +46,9 @@
 - [[error-analysis-loop]] `AI` — 讀真實失敗、分類計數，再把失敗類型寫成測試並回填題庫、回歸集與 judge rubric
 - [[event-driven-timer]] `SD` — Scanner 讓排程表貼近現實，Executor 用 min-heap 或 timing wheel 睡到下一個事件才醒，取代固定間隔輪詢
 - [[event-log-current-state]] `SD` — 事實只追加寫進 event log，現在狀態用 view 或 materialized view 算；明細可算出餘額，餘額不能還原明細
-- [[gateway-authn-service-authz]] `SD` — Authentication 集中在單一入口的 Gateway，白名單寫死不信任自稱來源；後端服務只做 Authorization
+- [[event-vs-api]] `SD` — 要馬上拿答案才能繼續用 API；可以晚點處理、或多個模組想知道就用 event；共用一個 DB 時模組間交接用「狀態即事件」，要發到 queue 的訊息才用 outbox
+- [[exception-state-branch]] `SD` — 例外不是出錯時補的程式碼，而是狀態機的支線；每個例外都要設計新狀態、轉換、唯一寫入者、權限列與出口，否則只能靠人手改資料、繞過所有保護
+- [[gateway-authn-service-authz]] `SD` — 所有來源經單一 Gateway 入口，驗證規則與白名單寫死、不信任自稱來源；2026-12-02 起後面每一層也要自己驗，不再只靠 Gateway
 - [[golden-regression-gate]] `SD` — 把正常與失敗路徑固定成可執行的 golden cases，改規則、prompt、schema 前先跑，結果變了就擋下
 - [[hybrid-search-rrf]] `SD` — 關鍵字排名與向量排名各算一次，用 RRF 只看名次合併，同時抓到精確名詞與同義說法
 - [[idempotent-consumer]] `SD` — 用已處理事件 ID 或 idempotency key 去重，讓重送、重試、補償都只生效一次
@@ -58,12 +64,20 @@
 - [[seat-hold]] `SD` — 先用 CAS 暫時占住並設到期時間，再確認買下；到期由 reaper 釋放，確認與釋放兩邊都用條件寫入，讓資料庫決定唯一贏家
 - [[single-source-of-truth]] `SD` — 只有一個地方可以編輯，其他都是單向產生、可重建的複本；發布時整組寫入不可變 release，最後原子切換 pointer
 - [[single-writer]] `AI/SD` — 每份資料只讓一個寫入者負責，從結構上消除並行寫入衝突
+- [[state-machine-ownership]] `SD` — 把業務流程拆成模組，用存在 DB 的狀態機串起來；每個狀態只有一個寫入者，合法轉換放在 order_transitions 表由 trigger 強制，模組只透過 seam 測試
+- [[state-transition-authz]] `SD` — 授權是「角色 + 範圍 + 目前狀態 → 狀態轉換」，權限表就是轉換表多兩欄；自動 worker 用各自最小權限的 service account，事件只帶事實不帶權限
 - [[transactional-outbox]] `SD` — 業務變更與要發出的事件寫進同一個 DB transaction，再由 relay 送出，避免資料改了事件沒發
+- [[trigger-audit-log]] `SD` — 每次狀態轉換由 DB trigger 在同一個 transaction 追加一列到 append-only 表，同時記 DB 身份 writer 與程式傳入的 actor；缺 actor 就拒絕，讓「狀態變了卻沒紀錄」在結構上不可能
+- [[two-layer-judge-check]] `AI` — 第一層 pointwise 依 rubric 打分保留絕對尺度；只在容易錯的相鄰分數才啟動第二層，和相鄰分數的 anchor 兩種順序各比一次，矛盾才重打一次，仍矛盾交人；要用人工標註與便宜基準線驗證值不值得
+- [[versioned-write]] `SD` — 多個寫入者寫同一個 object 時，比 input version、不比較新就 skip，再用儲存端的條件寫入（GCS ifGenerationMatch）讓檢查與寫入成為同一個原子動作；412 就重讀重試，用盡交給重送
 - [[web-content-acquisition]] `SD` — 官方 API → 背後 JSON → web fetch → headless / 爬蟲服務 → browser agent，由便宜到貴；被擋就停交人，網頁內容一律當不可信輸入
+- [[worker-pool-claim]] `SD` — 誰推進狀態（sequential、partition、worker pool）和怎麼不撞是兩個問題；worker pool 用狀態欄位 CAS 搶單，加 lease + reaper、idempotency key、fencing token（attempts）四件保護
 
 ## 設計決定 Decisions
 
 - [[agent-system-memory-layers]] `AI` — 依壽命分任務記憶、任務結果、長期知識、失敗記憶、證據五層，並用四條規則把下層內容往上升
+- [[every-layer-authn-authz]] `SD` — 2026-12-02 使用者決定：每一層都自己驗收到的 token（AuthN），也只問自己該問的授權問題（AuthZ，越往後越細）；沒有任何一層直接相信上一層的驗證結果
+- [[gg-recycling-decisions]] `SD` — GG 案例已定的選擇：付款在收貨檢查之後、6 個交接點的 API / event 選擇、模組間用狀態即事件、通知客戶用 outbox、價格不符走支線並以最新出價付款
 - [[km-dreaming-design]] `AI` — lead 改 optional、note 由 skill 或 workflow 寫、analyzer 做成 worker pool、note 與 transcript 配對、revisit 的頁面重算 related
 - [[postgres-hub]] `SD/AI` — 規模小時一個 PostgreSQL 加 extensions 同時當 relational、向量、queue、排程，不為每個需求另養服務
 - [[worker-monitor-split]] `SD` — worker 管訊息傳輸與 ack/nack，monitor 只做業務判斷，common 放共用基礎設施；對應 hexagonal 的 adapter、core、port
@@ -78,4 +92,6 @@
 - [[llm-wiki-x-knowledge-retrieval-design]] `AI/SD` — 兩邊都在寫入時先整理、查詢時先看小的再往下鑽；差別是 wiki 用 LLM 寫的連結頁，檢索設計用 SQL 篩選加 L0/L1/L2 摘要
 - [[ontology-knowledge-graph-x-knowledge-retrieval-design]] `AI/SD` — 兩邊都在處理「同一個東西有不同寫法」；Graph 在寫入時合併成一個節點，SAG 不合併、在查詢時用 alias 表展開
 - [[optimistic-concurrency-x-pessimistic-lock]] `AI/SD` — 兩者都在處理「兩個寫入者改同一份資料」；差別只在衝突何時處理，而重做成本決定該選哪一個
+- [[rerank-strategies-x-hybrid-search-rrf]] `AI/SD` — 兩邊都是兩階段：便宜的方法先廣撈候選，貴的方法只在小池子裡排準；第二階段看不到第一階段丟掉的文件，所以第一階段要寬，丟棄要保守
 - [[skill-state-x-event-log-current-state]] `AI/SD` — 兩者都在決定「保留歷史還是只保留狀態」；SKILL.state 丟掉歷史只留狀態，event log 保留歷史再算出狀態
+- [[skill-state-x-scheduled-task-modes]] `AI/SD` — 兩邊都在選「帶著累積的歷史繼續」還是「每次從乾淨的入口加明確狀態重新開始」；後者成本固定、不帶錯誤假設，代價是狀態要事先寫成結構

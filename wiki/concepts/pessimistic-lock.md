@@ -6,12 +6,12 @@ summary: 先鎖再做讓後到者等待；和樂觀鎖的差別只在衝突何�
 domains: [system-design]
 sources: [raw/system-design/pessimistic-lock-vs-occ-cas-comparison.md#1, raw/system-design/pessimistic-lock-vs-occ-cas-comparison.md#4, raw/system-design/pessimistic-lock-vs-occ-cas-comparison.md#5, raw/system-design/price-watch-tiered-fetch-cas-outbox-freshness-pattern.md#Why, raw/system-design/seat-hold-cas-timingwheel-outbox-ticketing-pattern.md#為什麼採用這些技術]
 evidence: [討論結論]
-related: [lease-reaper, reliable-event-processing, optimistic-concurrency-x-pessimistic-lock, seat-hold]
+related: [lease-reaper, reliable-event-processing, optimistic-concurrency-x-pessimistic-lock, seat-hold, worker-pool-claim]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-22
-review_count: 0
-next_review: 2026-11-29
+last_dreamed: 2026-12-06
+review_count: 1
+next_review: 2026-12-13
 ---
 # 悲觀鎖與其他並行寫入選擇（Pessimistic lock）
 
@@ -47,3 +47,4 @@ next_review: 2026-11-29
 - [[seat-hold]]：高併發下選 CAS 的實例
 - [[reliable-event-processing]]：並行寫入在事件處理中的位置
 - [[optimistic-concurrency-x-pessimistic-lock]]：跨領域：樂觀鎖與悲觀鎖怎麼選，重做成本是關鍵
+- [[worker-pool-claim]]：不持鎖呼叫外部 API，改用中間狀態 + CAS + fencing token

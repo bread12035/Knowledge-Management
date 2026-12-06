@@ -9,9 +9,9 @@ evidence: [原文, Cookbook, 我的判斷]
 related: [agent-memory, progressive-disclosure, dreaming, promotion-gate, injected-context-x-cache-invalidation]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-22
-review_count: 1
-next_review: 2026-11-29
+last_dreamed: 2026-12-06
+review_count: 2
+next_review: 2026-12-20
 ---
 # Injected context（常駐記憶層）
 
@@ -44,3 +44,4 @@ next_review: 2026-11-29
 - [[progressive-disclosure]]：入口小、細節往下找
 - [[promotion-gate]]：什麼能升到常駐層
 - [[injected-context-x-cache-invalidation]]：跨領域：衍生複本越靠近讀取端越難修
+- [[dreaming]]：把細節往下搬、關鍵內容往上提

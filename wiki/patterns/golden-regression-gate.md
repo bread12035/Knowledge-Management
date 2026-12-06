@@ -6,12 +6,12 @@ summary: 把正常與失敗路徑固定成可執行的 golden cases，改規則�
 domains: [system-design]
 sources: [raw/system-design/structured-rag-golden-eval-hexagonal-pattern.md#Why, raw/system-design/transactional-outbox-lease-reaper-idempotent-consumer-pattern.md#為什麼採用這些技術, raw/system-design/data-freshness-watchdog-scanner-marker-golden-pattern.md#可執行範例, raw/system-design/postgres-sag-alias-golden-eval-pattern.md#為什麼採用這些技術, raw/system-design/saga-outbox-idempotent-escalation-checkout-pattern.md#7, raw/system-design/seat-hold-cas-timingwheel-outbox-ticketing-pattern.md#可執行範例（SQLite 模擬；四組 golden case 全部 PASS）, raw/system-design/flash-sale-scheduled-release-pointer-saga-rollback-pattern.md#8]
 evidence: [討論結論, 我的判斷]
-related: [reliable-event-processing, knowledge-retrieval-design, worker-monitor-split, completion-marker, golden-dataset-x-golden-regression-gate, seat-hold]
+related: [reliable-event-processing, knowledge-retrieval-design, worker-monitor-split, completion-marker, golden-dataset-x-golden-regression-gate, seat-hold, gg-recycling-case-study]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-22
-review_count: 0
-next_review: 2026-11-29
+last_dreamed: 2026-12-06
+review_count: 1
+next_review: 2026-12-13
 ---
 # Golden cases 當回歸關卡（Golden regression gate）
 
@@ -40,3 +40,4 @@ next_review: 2026-11-29
 - [[completion-marker]]：watchdog 規則的回歸
 - [[golden-dataset-x-golden-regression-gate]]：跨領域：統計比較與斷言回歸是同一工具的兩種用法
 - [[seat-hold]]：四條競態 golden cases 的範例
+- [[gg-recycling-case-study]]：案例待辦 #29：全成功、付款中途當機、價格不符三條 golden cases

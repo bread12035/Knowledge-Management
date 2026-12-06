@@ -9,9 +9,9 @@ evidence: [使用者決定, 討論結論]
 related: [reliable-event-processing, completion-marker, lease-reaper, saga-compensation, worker-monitor-split, seat-hold, single-source-of-truth]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-22
-review_count: 0
-next_review: 2026-11-29
+last_dreamed: 2026-12-06
+review_count: 1
+next_review: 2026-12-13
 ---
 # Scanner + Executor 與事件驅動計時（Reconciliation loop + precise timer）
 

@@ -6,7 +6,7 @@ summary: 使用者以檔案為中心的 agent system：入口地圖、EXEC_PLAN�
 domains: [ai-new-tech]
 sources: [raw/ai-new-tech/structure-of-agent-system.md#1, raw/ai-new-tech/hakka-agent-system-reference.md#3.2, raw/ai-new-tech/hakka-agent-system-reference.md#6]
 evidence: [使用者決定, 原文, 討論結論, 我的判斷]
-related: [progressive-disclosure, agent-system-memory-layers, pass-by-reference, skill-state, single-writer, llm-wiki, harness2]
+related: [progressive-disclosure, agent-system-memory-layers, pass-by-reference, skill-state, single-writer, llm-wiki, harness2, agent-orchestration-patterns]
 status: active
 created: 2026-11-18
 last_dreamed: 2026-11-29
@@ -51,3 +51,4 @@ next_review: 2026-12-13
 - [[single-writer]]：路徑擁有者
 - [[llm-wiki]]：Preprocess 的概念來源
 - [[harness2]]：自動改善 harness 的方法
+- [[agent-orchestration-patterns]]：七種多 agent 編排方式

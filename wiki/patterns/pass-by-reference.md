@@ -6,12 +6,12 @@ summary: 大資料留在執行環境，context 只放 handle 與有界預覽，�
 domains: [ai-new-tech, system-design]
 sources: [raw/ai-new-tech/hakka-agent-system-reference.md#3.3, raw/ai-new-tech/structure-of-agent-system.md#5.1, raw/ai-new-tech/structure-of-agent-system.md#6, raw/ai-new-tech/anthropic-agent-memory-guide.md#8.2, raw/system-design/scanner-executor-timingwheel-nooa-pattern.md#Why, raw/system-design/dunning-retry-webhook-idempotent-timingwheel-pattern.md#6, raw/system-design/structured-rag-golden-eval-hexagonal-pattern.md#業界經典範例]
 evidence: [原文, 討論結論, 我的判斷, Cookbook, 使用者決定]
-related: [agent-harness-design, skill-state, dreaming, deterministic-over-llm]
+related: [agent-harness-design, skill-state, dreaming, deterministic-over-llm, bff-token-handler]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-22
-review_count: 1
-next_review: 2026-11-29
+last_dreamed: 2026-12-06
+review_count: 2
+next_review: 2026-12-20
 ---
 # Pass by reference（資料留在環境，prompt 只放引用）
 
@@ -47,3 +47,4 @@ next_review: 2026-11-29
 - [[skill-state]]：state 的 `refs` 放 handle
 - [[dreaming]]：Cookbook 用路徑派工給 analyzer
 - [[deterministic-over-llm]]：同一原則：程式取資料，LLM 只判斷
+- [[bff-token-handler]]：瀏覽器只拿 `sid` 參考，token 留在後端：同一個形狀

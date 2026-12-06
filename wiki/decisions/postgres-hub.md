@@ -6,12 +6,12 @@ summary: 規模小時一個 PostgreSQL 加 extensions 同時當 relational、向
 domains: [system-design, ai-new-tech]
 sources: [raw/system-design/postgres-hub-hybrid-search-peer-spaced-repetition-pattern.md#為什麼採用這些技術, raw/system-design/postgres-sag-alias-golden-eval-pattern.md#為什麼採用這些技術, raw/system-design/transactional-outbox-lease-reaper-idempotent-consumer-pattern.md#為什麼採用這些技術, raw/system-design/rag-methods-comparison.md#和 SAG 比較, raw/ai-new-tech/structure-of-agent-system.md#6]
 evidence: [使用者決定, 討論結論, 我的判斷]
-related: [lease-reaper, hybrid-search-rrf, knowledge-retrieval-design, single-source-of-truth, transactional-outbox]
+related: [lease-reaper, hybrid-search-rrf, knowledge-retrieval-design, single-source-of-truth, transactional-outbox, gg-recycling-decisions]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-22
-review_count: 1
-next_review: 2026-11-29
+last_dreamed: 2026-12-06
+review_count: 2
+next_review: 2026-12-20
 ---
 # 預設一個 Postgres（Postgres as the default hub）
 
@@ -36,3 +36,4 @@ next_review: 2026-11-29
 - [[lease-reaper]]、[[transactional-outbox]]：Postgres 當 queue
 - [[hybrid-search-rrf]]、[[knowledge-retrieval-design]]：Postgres 當檢索
 - [[single-source-of-truth]]：Postgres 當 SSOT
+- [[gg-recycling-decisions]]：案例決定主資料用 Postgres 加 `jsonb`，依賴 CAS、SKIP LOCKED、同 transaction 多表

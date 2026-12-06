@@ -9,9 +9,9 @@ evidence: [討論結論, 我的判斷]
 related: [llm-wiki, promotion-gate, ontology-knowledge-graph-x-knowledge-retrieval-design]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-22
-review_count: 1
-next_review: 2026-11-29
+last_dreamed: 2026-12-06
+review_count: 2
+next_review: 2026-12-20
 ---
 # Ontology 與 Knowledge Graph
 

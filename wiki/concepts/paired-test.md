@@ -6,12 +6,12 @@ summary: 同一題 A、B 都回答，用每題的差做檢定，扣掉題目難�
 domains: [ai-new-tech]
 sources: [raw/ai-new-tech/paired-test-guide.md#2, raw/ai-new-tech/paired-test-guide.md#3, raw/ai-new-tech/paired-test-guide.md#5, raw/ai-new-tech/ab-test-ai-evaluation-guide.md#2.9]
 evidence: [討論結論, 示意, 我的判斷]
-related: [ai-evaluation, cuped, golden-dataset, primary-guardrail-gate, harness2]
+related: [ai-evaluation, cuped, golden-dataset, primary-guardrail-gate, harness2, two-layer-judge-check]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-22
-review_count: 1
-next_review: 2026-11-29
+last_dreamed: 2026-12-06
+review_count: 2
+next_review: 2026-12-20
 ---
 # Paired test（成對檢定）
 
@@ -62,3 +62,4 @@ def mcnemar_n(delta, psi, alpha=0.05, power=0.8):
 - [[golden-dataset]]：題目從哪來
 - [[primary-guardrail-gate]]：檢定之後的決策
 - [[harness2]]：Harness² 候選的驗收方法
+- [[two-layer-judge-check]]：用 McNemar 比較 judge 設計 B0 與 B3

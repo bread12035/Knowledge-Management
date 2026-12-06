@@ -6,12 +6,12 @@ summary: 事實只追加寫進 event log，現在狀態用 view 或 materialized
 domains: [system-design]
 sources: [raw/system-design/rag-methods-comparison.md#Fact 存法, raw/system-design/rag-methods-comparison.md#和 SAG 比較]
 evidence: [我的判斷, 討論結論]
-related: [knowledge-retrieval-design, single-source-of-truth, skill-state-x-event-log-current-state]
+related: [knowledge-retrieval-design, single-source-of-truth, skill-state-x-event-log-current-state, trigger-audit-log, medallion-architecture]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-22
-review_count: 1
-next_review: 2026-11-29
+last_dreamed: 2026-12-06
+review_count: 2
+next_review: 2026-12-20
 ---
 # Event log 為主、current state 由 view 算出
 
@@ -37,3 +37,5 @@ next_review: 2026-11-29
 - [[knowledge-retrieval-design]]：Fact 與 Understanding 分流
 - [[single-source-of-truth]]：event log 是 SSOT、current state 是可重建的產物
 - [[skill-state-x-event-log-current-state]]：跨領域：保留歷史還是只保留狀態
+- [[trigger-audit-log]]：只追加的稽查表就是訂單狀態的 event log
+- [[medallion-architecture]]：bronze 原樣保留、下游可重算，是同一個想法

@@ -6,12 +6,12 @@ summary: LLM 把原始資料編譯成互相連結的頁面；跨文件問題幫�
 domains: [ai-new-tech]
 sources: [raw/ai-new-tech/anthropic-agent-memory-guide.md#4, raw/ai-new-tech/structure-of-agent-system.md#7]
 evidence: [原文, Cookbook, 討論結論, 使用者決定]
-related: [agent-memory, dreaming, ontology-knowledge-graph, progressive-disclosure, km-dreaming-design, llm-wiki-x-knowledge-retrieval-design]
+related: [agent-memory, dreaming, ontology-knowledge-graph, progressive-disclosure, km-dreaming-design, llm-wiki-x-knowledge-retrieval-design, agent-memory-x-medallion-architecture]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-22
-review_count: 1
-next_review: 2026-11-29
+last_dreamed: 2026-12-06
+review_count: 2
+next_review: 2026-12-20
 ---
 # LLM wiki（記憶表示層）
 
@@ -46,3 +46,4 @@ next_review: 2026-11-29
 - [[ontology-knowledge-graph]]：另一種知識表示
 - [[km-dreaming-design]]：這個 repo 的 wiki 規則
 - [[llm-wiki-x-knowledge-retrieval-design]]：跨領域：wiki 與摘要分層、SQL catalog 的對照
+- [[agent-memory-x-medallion-architecture]]：跨領域：raw → notes → wiki 與 medallion 分層

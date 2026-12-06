@@ -6,12 +6,12 @@ summary: 先用 CAS 暫時占住並設到期時間，再確認買下；到期由
 domains: [system-design]
 sources: [raw/system-design/seat-hold-cas-timingwheel-outbox-ticketing-pattern.md#業界經典範例, raw/system-design/seat-hold-cas-timingwheel-outbox-ticketing-pattern.md#為什麼採用這些技術, raw/system-design/seat-hold-cas-timingwheel-outbox-ticketing-pattern.md#重點要解決的問題, raw/system-design/seat-hold-cas-timingwheel-outbox-ticketing-pattern.md#可執行範例（SQLite 模擬；四組 golden case 全部 PASS）]
 evidence: [討論結論, 示意, 我的判斷]
-related: [pessimistic-lock, event-driven-timer, lease-reaper, transactional-outbox, idempotent-consumer, golden-regression-gate, reliable-event-processing, optimistic-concurrency-x-pessimistic-lock]
+related: [pessimistic-lock, event-driven-timer, lease-reaper, transactional-outbox, idempotent-consumer, golden-regression-gate, reliable-event-processing, optimistic-concurrency-x-pessimistic-lock, worker-pool-claim]
 status: active
 created: 2026-11-22
-last_dreamed: 2026-11-22
-review_count: 0
-next_review: 2026-11-29
+last_dreamed: 2026-12-06
+review_count: 1
+next_review: 2026-12-13
 ---
 # 兩段式保留與到期釋放（Seat hold）
 
@@ -55,3 +55,5 @@ WHERE id = $2 AND status = 'free' AND version = $3;
 - [[lease-reaper]]：同結構，回收的是工作
 - [[transactional-outbox]]、[[idempotent-consumer]]：出票只發生一次
 - [[reliable-event-processing]]：整體脈絡
+- [[worker-pool-claim]]：同樣的 CAS 搶佔 + lease + fencing token，用在工作
+- [[golden-regression-gate]]：四條競態 golden cases

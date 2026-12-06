@@ -9,9 +9,9 @@ evidence: [原文, 討論結論, 我的判斷]
 related: [agent-memory, medallion-architecture, dreaming, llm-wiki, deterministic-over-llm, single-source-of-truth]
 status: active
 created: 2026-11-29
-last_dreamed: 2026-11-29
-review_count: 0
-next_review: 2026-12-06
+last_dreamed: 2026-12-06
+review_count: 1
+next_review: 2026-12-13
 ---
 # 記憶四層 ↔ Medallion 的 bronze / silver / gold
 

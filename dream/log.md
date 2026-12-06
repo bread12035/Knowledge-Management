@@ -2,6 +2,18 @@
 
 每次 dreaming 執行一筆，新的在上。格式見 `prompts/dream.md` §7。
 
+## 2026-12-06 weekly
+- raw：預期 26，處理 15，失敗 0，留待下次 11（上限 15：case-study-3c-recycling-service-database-schema-design、case-study-3c-recycling-service-db-selection、btree-vs-lsm-tree-db-selection、crypto-auth-concepts-cheatsheet、git-merge-squash-rebase-ff-comparison、k8s-pvc-shared-model-mount-concepts、system-design-component-cheatsheet、ontology-hands-on-examples、ensemble-methods-bias-variance、dimension-reduction-pca-umap-lora、bootstrap-and-question-difficulty-distribution）
+- notes：新增 authn-authz-every-layer-verifies-decision、versioned-write-gcs-generation-precondition-pattern、rrf-score-fusion-reranker-hybrid-search-concepts、rerank-pointwise-pairwise-listwise、pointwise-pairwise-two-layer-check-design、agent-seven-orchestration-patterns、scheduled-task-session-bound-vs-fresh-session-comparison、case-study-3c-recycling-service-{system-design-catalog, transactional-outbox-two-infra-update-at-the-same-time, authn-authz, exception-handling, sequential-vs-worker-pool, workflow-to-module-and-state, event-vs-api, audit-log}（15 個 subagent 平行抽取，只傳路徑；逐一檢查格式與 sha256 後 mark）；更新 無
+- wiki：新增 every-layer-authn-authz、gg-recycling-case-study、gg-recycling-decisions、state-machine-ownership、worker-pool-claim、state-transition-authz、trigger-audit-log、exception-state-branch、event-vs-api、versioned-write、scheduled-task-modes、rerank-strategies、two-layer-judge-check、agent-orchestration-patterns、rerank-strategies-x-hybrid-search-rrf、skill-state-x-scheduled-task-modes；更新 gateway-authn-service-authz（CONFLICT 依使用者決定解決，「後面不必重驗」標為已取代，status 改回 active）、identity-and-access、mcp-server-auth、hybrid-search-rrf、transactional-outbox、optimistic-concurrency-x-pessimistic-lock（實質修改）；lease-reaper、reliable-event-processing、grader-alignment、knowledge-retrieval-design、skill-state、agent-harness-design、km-dreaming-design（只加連結）；合併/取代 無
+- bridges：新增 rerank-strategies-x-hybrid-search-rrf、skill-state-x-scheduled-task-modes；候選 5 筆（新增 0；pending 2 不變：grader-alignment ↔ watchdog evaluator、防洩漏 ↔ 測試資料隔離，SD 側仍缺頁）
+- revisit：agent-system-memory-layers-x-saga-compensation、event-driven-timer、event-log-current-state、golden-regression-gate、harness2、injected-context、llm-wiki、memory-salience、ontology-knowledge-graph、ontology-knowledge-graph-x-knowledge-retrieval-design、optimistic-concurrency、paired-test、pass-by-reference、pessimistic-lock、postgres-hub、saga-compensation、seat-hold、single-source-of-truth、agent-memory、agent-memory-x-medallion-architecture（20 頁核對無誤，只改連結）；related 重算：新增 13 條、移除 0 條（agent-system-memory-layers-x-saga-compensation +1、event-log-current-state +2、golden-regression-gate +1、harness2 +1、llm-wiki +1、optimistic-concurrency +1、paired-test +1、pass-by-reference +1、pessimistic-lock +1、postgres-hub +1、saga-compensation +1、seat-hold +1、single-source-of-truth +1；另補 injected-context、seat-hold 的「相關」段漏列各 1 條）
+- 留待下次：6 天內到期 51 頁，本次 revisit 20；step 2 實質修改 6 頁重排到 2026-12-13
+- PRIMER：更新日期；加主題入口 gg-recycling-case-study；gateway 決定改寫為 every-layer-authn-authz；加 2 條原則（2,168 字元）
+- 週報：review/2026-W49.md
+- lint：0 errors，0 warnings；wiki/raw 0.34；conflict 0 頁
+- 待使用者處理：GG 案例「設計決定紀錄」是否為使用者決定（目前標討論結論）；queue 後 worker 的身份傳遞（決定 §8 未設計）；D3 軟性認領缺到期時間；earnings 與 SSOT 的待確認事實
+
 ## 2026-11-29 weekly
 - raw：預期 10，處理 10，失敗 0，留待下次 0
 - notes：新增 contextualize-faq-index-plan、dream-knowledge-pipeline-pattern、evaluator-reflection-qa-few-shot-plan、reflection-qa-qq-retrieval-rerank-evaluator-plan、bff-keycloak-authn-trust-links-pattern、cache-invalidation-stampede-penetration-layers-pattern、mcp-authn-architecture-and-server-build-pattern、medallion-architecture-vs-ssot-comparison、oauth-oidc-keycloak-sso-concepts、pubsub-vs-nats-jetstream-comparison（10 個 subagent 平行抽取，只傳路徑；逐一檢查格式與 sha256 後 mark）；更新 無

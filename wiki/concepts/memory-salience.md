@@ -9,9 +9,9 @@ evidence: [原文, 我的判斷]
 related: [agent-memory, injected-context, km-dreaming-design]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-22
-review_count: 1
-next_review: 2026-11-29
+last_dreamed: 2026-12-06
+review_count: 2
+next_review: 2026-12-20
 ---
 # 寫筆記：預測、salience 與 steering（Memory salience）
 

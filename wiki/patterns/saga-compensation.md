@@ -6,12 +6,12 @@ summary: 跨服務流程拆成多個本地交易，失敗先冪等重試，用�
 domains: [system-design]
 sources: [raw/system-design/saga-outbox-idempotent-escalation-checkout-pattern.md#3, raw/system-design/saga-outbox-idempotent-escalation-checkout-pattern.md#4, raw/system-design/saga-outbox-idempotent-escalation-checkout-pattern.md#7, raw/system-design/pagerduty-escalation-chatops-runbook-pattern.md#業界範例, raw/system-design/flash-sale-scheduled-release-pointer-saga-rollback-pattern.md#3, raw/system-design/flash-sale-scheduled-release-pointer-saga-rollback-pattern.md#6]
 evidence: [討論結論]
-related: [reliable-event-processing, transactional-outbox, idempotent-consumer, event-driven-timer, agent-system-memory-layers-x-saga-compensation, single-source-of-truth]
+related: [reliable-event-processing, transactional-outbox, idempotent-consumer, event-driven-timer, agent-system-memory-layers-x-saga-compensation, single-source-of-truth, exception-state-branch]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-22
-review_count: 0
-next_review: 2026-11-29
+last_dreamed: 2026-12-06
+review_count: 1
+next_review: 2026-12-13
 ---
 # Saga 與補償（Saga + compensation）
 
@@ -43,3 +43,4 @@ next_review: 2026-11-29
 - [[event-driven-timer]]：escalation 的計時
 - [[single-source-of-truth]]：發布流程的補償就是 pointer 指回舊版
 - [[agent-system-memory-layers-x-saga-compensation]]：跨領域：agent 的 needs-human 停止條件
+- [[exception-state-branch]]：有人參與的業務例外支線，和自動補償對照

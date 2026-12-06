@@ -6,12 +6,12 @@ summary: 兩邊都承認自動化會走到盡頭；事先寫好停止條件，�
 domains: [ai-new-tech, system-design]
 sources: [raw/ai-new-tech/structure-of-agent-system.md#2, raw/ai-new-tech/structure-of-agent-system.md#4, raw/ai-new-tech/structure-of-agent-system.md#8, raw/ai-new-tech/structure-of-agent-system.md#9, raw/system-design/saga-outbox-idempotent-escalation-checkout-pattern.md#3, raw/system-design/saga-outbox-idempotent-escalation-checkout-pattern.md#4]
 evidence: [使用者決定, 原文, 討論結論, 我的判斷]
-related: [agent-system-memory-layers, saga-compensation, promotion-gate, event-driven-timer]
+related: [agent-system-memory-layers, saga-compensation, promotion-gate, event-driven-timer, worker-pool-claim]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-22
-review_count: 1
-next_review: 2026-11-29
+last_dreamed: 2026-12-06
+review_count: 2
+next_review: 2026-12-20
 ---
 # Agent 的 needs-human 停止 ↔ Saga 的 dead-letter 與 escalation
 
@@ -46,3 +46,4 @@ next_review: 2026-11-29
 - [[agent-system-memory-layers]]、[[saga-compensation]]：兩端的細節
 - [[promotion-gate]]：證據模糊不升級，是同一個停止規則
 - [[event-driven-timer]]：escalation 的計時
+- [[worker-pool-claim]]：付款重試 5 次仍失敗就進 `PAY_FAILED` 交人：事先寫好的停止條件

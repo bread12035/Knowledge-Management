@@ -4,9 +4,9 @@ title: 可靠的事件處理（Reliable event processing）
 type: topic
 summary: at-least-once 傳輸下讓業務效果只發生一次：outbox、冪等消費、lease 回收、Saga 補償、精準計時、明確完成信號
 domains: [system-design]
-sources: [raw/system-design/transactional-outbox-lease-reaper-idempotent-consumer-pattern.md#為什麼採用這些技術, raw/system-design/saga-outbox-idempotent-escalation-checkout-pattern.md#5, raw/system-design/dunning-retry-webhook-idempotent-timingwheel-pattern.md#5, raw/system-design/webhook-idempotent-worker-outbox-pattern.md#Why, raw/system-design/seat-hold-cas-timingwheel-outbox-ticketing-pattern.md#重點要解決的問題, raw/system-design/pubsub-vs-nats-jetstream-comparison.md#4]
+sources: [raw/system-design/transactional-outbox-lease-reaper-idempotent-consumer-pattern.md#為什麼採用這些技術, raw/system-design/saga-outbox-idempotent-escalation-checkout-pattern.md#5, raw/system-design/dunning-retry-webhook-idempotent-timingwheel-pattern.md#5, raw/system-design/webhook-idempotent-worker-outbox-pattern.md#Why, raw/system-design/seat-hold-cas-timingwheel-outbox-ticketing-pattern.md#重點要解決的問題, raw/system-design/pubsub-vs-nats-jetstream-comparison.md#4, raw/system-design/case-study-3c-recycling-service-event-vs-api.md#4]
 evidence: [討論結論, 使用者決定]
-related: [transactional-outbox, idempotent-consumer, lease-reaper, saga-compensation, event-driven-timer, completion-marker, gateway-authn-service-authz, worker-monitor-split, golden-regression-gate, pessimistic-lock, seat-hold, pubsub-delivery, cache-invalidation]
+related: [transactional-outbox, idempotent-consumer, lease-reaper, saga-compensation, event-driven-timer, completion-marker, gateway-authn-service-authz, worker-monitor-split, golden-regression-gate, pessimistic-lock, seat-hold, pubsub-delivery, cache-invalidation, event-vs-api, worker-pool-claim, gg-recycling-case-study]
 status: active
 created: 2026-11-18
 last_dreamed: 2026-11-29
@@ -57,3 +57,6 @@ next_review: 2026-12-06
 - [[seat-hold]]：CAS + 到期釋放 + outbox 的組合範例
 - [[pubsub-delivery]]：at-least-once 傳輸本身怎麼運作（subscription、ack deadline、dead letter）
 - [[cache-invalidation]]：資料改了之後衍生複本怎麼跟上
+- [[event-vs-api]]：交接用 API 還是 event
+- [[worker-pool-claim]]：誰推進狀態、怎麼不撞
+- [[gg-recycling-case-study]]：一套完整的案例設計

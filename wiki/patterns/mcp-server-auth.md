@@ -4,14 +4,14 @@ title: MCP server 的驗證與授權（MCP server auth）
 type: pattern
 summary: MCP server 是 OAuth resource server：只驗 token 不發 token、檢查 aud、不轉發使用者 token；不可信的一方是 LLM，所以授權由 server 強制、token 不進 LLM、每一層都再檢查
 domains: [system-design]
-sources: [raw/system-design/mcp-authn-architecture-and-server-build-pattern.md#1, raw/system-design/mcp-authn-architecture-and-server-build-pattern.md#2, raw/system-design/mcp-authn-architecture-and-server-build-pattern.md#4, raw/system-design/mcp-authn-architecture-and-server-build-pattern.md#5, raw/system-design/mcp-authn-architecture-and-server-build-pattern.md#6, raw/system-design/mcp-authn-architecture-and-server-build-pattern.md#7, raw/system-design/mcp-authn-architecture-and-server-build-pattern.md#8, raw/system-design/bff-keycloak-authn-trust-links-pattern.md#8]
-evidence: [官方文件, 討論結論]
-related: [identity-and-access, bff-token-handler, oauth-oidc, gateway-authn-service-authz, deterministic-over-llm, dreaming-x-web-content-acquisition]
+sources: [raw/system-design/mcp-authn-architecture-and-server-build-pattern.md#1, raw/system-design/mcp-authn-architecture-and-server-build-pattern.md#2, raw/system-design/mcp-authn-architecture-and-server-build-pattern.md#4, raw/system-design/mcp-authn-architecture-and-server-build-pattern.md#5, raw/system-design/mcp-authn-architecture-and-server-build-pattern.md#6, raw/system-design/mcp-authn-architecture-and-server-build-pattern.md#7, raw/system-design/mcp-authn-architecture-and-server-build-pattern.md#8, raw/system-design/bff-keycloak-authn-trust-links-pattern.md#8, raw/system-design/authn-authz-every-layer-verifies-decision.md#2]
+evidence: [官方文件, 討論結論, 使用者決定]
+related: [identity-and-access, bff-token-handler, oauth-oidc, gateway-authn-service-authz, deterministic-over-llm, dreaming-x-web-content-acquisition, every-layer-authn-authz]
 status: active
 created: 2026-11-29
-last_dreamed: 2026-11-29
+last_dreamed: 2026-12-06
 review_count: 0
-next_review: 2026-12-06
+next_review: 2026-12-13
 ---
 # MCP server 的驗證與授權（MCP server auth）
 
@@ -45,7 +45,7 @@ next_review: 2026-12-06
 
 ## 未解與衝突
 - 原文的下一步是 AuthZ 細節：scope 怎麼對應每個 tool、token exchange 後 backend 依使用者決定權限、RLS 怎麼接 {討論結論}
-- 「每一層都再驗」與 [[gateway-authn-service-authz]] 的「驗證收斂到 Gateway、後面不必重驗」並列，見該頁 CONFLICT。
+- 「每一層都再驗」已在 2026-12-02 由使用者決定採用，取代 [[gateway-authn-service-authz]] 原本的「後面不必重驗」（[[every-layer-authn-authz]]）。
 
 ## 相關
 - [[identity-and-access]]：主題總覽
@@ -54,3 +54,4 @@ next_review: 2026-12-06
 - [[gateway-authn-service-authz]]：集中驗證的另一種做法
 - [[deterministic-over-llm]]：授權由程式決定，不交給 LLM
 - [[dreaming-x-web-content-acquisition]]：跨領域：LLM 讀不可信文字時縮小權限
+- [[every-layer-authn-authz]]：採用本設計的使用者決定
