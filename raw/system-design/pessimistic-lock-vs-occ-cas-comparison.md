@@ -3,12 +3,13 @@ source_project: system design & code style
 source_file: claude/pessimistic-lock-vs-occ-cas-comparison.md
 title: 悲觀鎖 (Pessimistic Lock) vs 樂觀鎖 (OCC / CAS)
 first_exported: 2026-11-18
-updated: 2026-11-18
+updated: 2026-12-13
 ---
 # 悲觀鎖 (Pessimistic Lock) vs 樂觀鎖 (OCC / CAS)
 
 > 學習筆記。主題：兩個 thread / agent 要改同一份資料時，怎麼避免互相覆蓋。
 > 來源：DataFrame cache 設計（key 鎖）與 Dreaming 討論（SHA256 憑證）的對照。
+> 更新（2026-12-12）：補上 Partition by key 與 hash 兩種用途的連結，見 [[partition-by-key-hash-routing-vs-locks-comparison]]。
 
 ## 1. 一句話版本
 
@@ -25,7 +26,7 @@ updated: 2026-11-18
 | Pessimistic Lock（悲觀鎖） | 先搶到鎖的人才能做，其他人等。像廁所門上的「使用中」。 |
 | Optimistic Concurrency Control, OCC（樂觀鎖） | 大家同時做，寫入時才檢查有沒有人先改過。 |
 | Compare-And-Swap, CAS | 「如果現在還是 H1，才寫入新值。」樂觀鎖的核心動作。 |
-| Version token（版本憑證） | 代表「資料現在是哪一版」的值。本例用 SHA256 hash（H1、H2、H3）。 |
+| Version token（版本憑證） | 代表「資料現在是哪一版」的值。本例用 SHA256 hash（H1、H2、H3）。分區用的 hash 是另一種用途，見 [[partition-by-key-hash-routing-vs-locks-comparison]]。 |
 
 類比：樂觀鎖像 Git。你 push 時發現遠端已經往前走，Git 拒絕你。你要先 pull（或 rebase）到新版本，再 push 一次。H1 就像 commit hash。
 不同點：Git 重做的是「合併」，樂觀鎖預設重做的是「整個處理流程」。
@@ -93,6 +94,7 @@ sequenceDiagram
 - **Read-Write Lock（讀寫鎖）**：很多人可以同時讀。寫的時候只能一個人。
 - **Single Writer Queue（單一寫入者）**：所有寫入請求排成一條隊，由一個 worker 依序處理。沒有衝突，也不用鎖。
 - **Merge（合併）**：B 發現過期時，不整個重做，而是把 A 和 B 的改動合併。像 Git 的 three-way merge。
+- **Partition by key（依 key 分區）**：用 `hash(key) % N` 決定交給哪個 worker。同一個 key 永遠交給同一個 worker。B 碰不到 A 的資料，所以不用等，也不用重做。詳見 [[partition-by-key-hash-routing-vs-locks-comparison]]。
 
 ## 5. 怎麼選
 
@@ -103,6 +105,7 @@ sequenceDiagram
 | 重做很貴（例如一次 LLM 呼叫要花錢） | 悲觀鎖，或 Single Writer Queue |
 | 持有鎖的人可能中途掛掉 | 悲觀鎖要加 Lease（過期時間） |
 | 讀多寫少 | Read-Write Lock，或樂觀鎖 |
+| 同一個 key 的事件很多、順序重要、已有分區訊息系統 | Partition by key |
 
 ## 6. 下一步
 
