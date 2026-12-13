@@ -4,14 +4,14 @@ title: Transactional outbox（業務資料與事件同交易）
 type: pattern
 summary: 業務變更與要發出的事件寫進同一個 DB transaction，再由 relay 送出，避免資料改了事件沒發
 domains: [system-design]
-sources: [raw/system-design/transactional-outbox-lease-reaper-idempotent-consumer-pattern.md#使用場景, raw/system-design/price-watch-tiered-fetch-cas-outbox-freshness-pattern.md#Why, raw/system-design/saga-outbox-idempotent-escalation-checkout-pattern.md#4, raw/system-design/dunning-retry-webhook-idempotent-timingwheel-pattern.md#4, raw/system-design/case-study-3c-recycling-service-transactional-outbox-two-infra-update-at-the-same-time.md#3, raw/system-design/case-study-3c-recycling-service-transactional-outbox-two-infra-update-at-the-same-time.md#4, raw/system-design/case-study-3c-recycling-service-transactional-outbox-two-infra-update-at-the-same-time.md#5, raw/system-design/case-study-3c-recycling-service-transactional-outbox-two-infra-update-at-the-same-time.md#7]
+sources: [raw/system-design/transactional-outbox-lease-reaper-idempotent-consumer-pattern.md#使用場景, raw/system-design/price-watch-tiered-fetch-cas-outbox-freshness-pattern.md#Why, raw/system-design/saga-outbox-idempotent-escalation-checkout-pattern.md#4, raw/system-design/dunning-retry-webhook-idempotent-timingwheel-pattern.md#4, raw/system-design/case-study-3c-recycling-service-transactional-outbox-two-infra-update-at-the-same-time.md#3, raw/system-design/case-study-3c-recycling-service-transactional-outbox-two-infra-update-at-the-same-time.md#4, raw/system-design/case-study-3c-recycling-service-transactional-outbox-two-infra-update-at-the-same-time.md#5, raw/system-design/case-study-3c-recycling-service-transactional-outbox-two-infra-update-at-the-same-time.md#7, raw/system-design/case-study-3c-recycling-service-database-schema-design.md#5]
 evidence: [討論結論, 我的判斷]
 related: [reliable-event-processing, idempotent-consumer, lease-reaper, saga-compensation, event-vs-api, trigger-audit-log]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-12-06
+last_dreamed: 2026-12-13
 review_count: 0
-next_review: 2026-12-13
+next_review: 2026-12-20
 ---
 # Transactional outbox（業務資料與事件同交易）
 
@@ -31,6 +31,8 @@ next_review: 2026-12-13
 - 只在 CAS 影響 1 列（狀態真的變了）時才寫 outbox；`event_id` 寫入時產生一次，重送沿用 {討論結論}
 - 只有 relay 能發布事件（可用 Semgrep 檢查）；relay 用欄位層級權限只能改 `sent_at`；多個 relay 用 `FOR UPDATE SKIP LOCKED` 不搶同一列 {討論結論}
 - 消費者直接讀 DB 狀態時（狀態即事件），沒有 dual write、不需要 outbox；只有要另外發到 queue 的交接才需要（[[event-vs-api]]）{討論結論}
+- 表設計：`event_id` 是 `uuid`、寫入時產生一次；`payload`（`jsonb`）只放事實，細節讓接收端自己讀 DB；只對 `sent_at IS NULL` 建部分索引；`GRANT UPDATE (sent_at) ON outbox TO relay` {討論結論}
+- 監控：現在時間減最舊未送出事件的 `created_at` 就是事件延遲 {討論結論}
 - 構想：轉換表加 `emits_event`，由 trigger 自動寫 outbox，程式不會忘（未開始）{討論結論}
 - 高吞吐時才考慮 Debezium CDC 讀 WAL 取代輪詢 outbox {我的判斷}
 - 範例 golden cases：normal (1,1,1)、producer_crash (0,0,0)、worker_crash_then_retry (1,1,1)（orders, outbox, shipments 筆數）{討論結論}

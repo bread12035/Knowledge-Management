@@ -4,14 +4,14 @@ title: 流程拆成模組與 DB 狀態機（State machine ownership）
 type: pattern
 summary: 把業務流程拆成模組，用存在 DB 的狀態機串起來；每個狀態只有一個寫入者，合法轉換放在 order_transitions 表由 trigger 強制，模組只透過 seam 測試
 domains: [system-design]
-sources: [raw/system-design/case-study-3c-recycling-service-workflow-to-module-and-state.md#3, raw/system-design/case-study-3c-recycling-service-workflow-to-module-and-state.md#4, raw/system-design/case-study-3c-recycling-service-workflow-to-module-and-state.md#6, raw/system-design/case-study-3c-recycling-service-workflow-to-module-and-state.md#7, raw/system-design/case-study-3c-recycling-service-workflow-to-module-and-state.md#8, raw/system-design/case-study-3c-recycling-service-workflow-to-module-and-state.md#9]
+sources: [raw/system-design/case-study-3c-recycling-service-workflow-to-module-and-state.md#3, raw/system-design/case-study-3c-recycling-service-workflow-to-module-and-state.md#4, raw/system-design/case-study-3c-recycling-service-workflow-to-module-and-state.md#6, raw/system-design/case-study-3c-recycling-service-workflow-to-module-and-state.md#7, raw/system-design/case-study-3c-recycling-service-workflow-to-module-and-state.md#8, raw/system-design/case-study-3c-recycling-service-workflow-to-module-and-state.md#9, raw/system-design/case-study-3c-recycling-service-database-schema-design.md#3]
 evidence: [討論結論, 示意]
 related: [single-writer, worker-pool-claim, state-transition-authz, exception-state-branch, trigger-audit-log, event-vs-api, worker-monitor-split, gg-recycling-case-study]
 status: active
 created: 2026-12-06
-last_dreamed: 2026-12-06
+last_dreamed: 2026-12-13
 review_count: 0
-next_review: 2026-12-13
+next_review: 2026-12-20
 ---
 # 流程拆成模組與 DB 狀態機（State machine ownership）
 
@@ -29,6 +29,8 @@ next_review: 2026-12-13
 - 五個模組與擁有的狀態：Customer（`DRAFT`、`ACCEPTED`、`REACCEPTED`、`REJECTED`）、Valuation 含會計審核（`QUOTED`、`OFFERED`、`REOFFERED`）、Inspection（`RECEIVED`、`INSPECTED`、`MISMATCH`、`RETURNING`、`RETURNED`）、Payment、Disposition {討論結論}
 - 原本四個模組沒人負責收貨與檢查，所以「付款在檢查之後」的決定催生了第五個模組 Inspection {討論結論}
 - Seam 草稿：Payment 的 `PaymentGateway`、`Clock`；用 `FakePaymentGateway` 測同一 key 呼叫兩次只扣一次、用 `FakeClock` 快轉測 lease 過期，測試只花幾毫秒 {示意}
+- 轉換表的每一列是「舊狀態、新狀態、能寫的 DB 服務身份」；工程師個人帳號沒有 `orders` 的 UPDATE 權限，直接改狀態會被拒；範圍（這張單是不是你的）由 RLS 處理 {討論結論}
+- 文件中的狀態圖與權限說明是轉換表的下游，長期用腳本從轉換表產生並在 CI 檢查是否過期 {討論結論}
 - 可用 Semgrep 規則禁止 domain 程式 import infra 模組，防止 seam 被繞過 {討論結論}
 
 ## 在設計中怎麼用

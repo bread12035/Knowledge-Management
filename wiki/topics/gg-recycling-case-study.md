@@ -4,14 +4,14 @@ title: 3C 回收服務案例研究（GG case study）
 type: topic
 summary: 用一個 3C 回收服務（估價 → 出價 → 收貨檢查 → 付款 → 轉售或回收）把狀態機、CAS、worker pool、outbox、audit、權限、例外流程串成一套完整設計
 domains: [system-design]
-sources: [raw/system-design/case-study-3c-recycling-service-system-design-catalog.md#1, raw/system-design/case-study-3c-recycling-service-system-design-catalog.md#2, raw/system-design/case-study-3c-recycling-service-system-design-catalog.md#3, raw/system-design/case-study-3c-recycling-service-system-design-catalog.md#4, raw/system-design/case-study-3c-recycling-service-workflow-to-module-and-state.md#1]
+sources: [raw/system-design/case-study-3c-recycling-service-system-design-catalog.md#1, raw/system-design/case-study-3c-recycling-service-system-design-catalog.md#2, raw/system-design/case-study-3c-recycling-service-system-design-catalog.md#3, raw/system-design/case-study-3c-recycling-service-system-design-catalog.md#4, raw/system-design/case-study-3c-recycling-service-workflow-to-module-and-state.md#1, raw/system-design/case-study-3c-recycling-service-database-schema-design.md#8]
 evidence: [討論結論]
-related: [gg-recycling-decisions, state-machine-ownership, worker-pool-claim, event-vs-api, transactional-outbox, trigger-audit-log, state-transition-authz, exception-state-branch, golden-regression-gate]
+related: [gg-recycling-decisions, state-machine-ownership, worker-pool-claim, event-vs-api, transactional-outbox, trigger-audit-log, state-transition-authz, exception-state-branch, golden-regression-gate, btree-vs-lsm, build-vs-buy]
 status: active
 created: 2026-12-06
-last_dreamed: 2026-12-06
+last_dreamed: 2026-12-13
 review_count: 0
-next_review: 2026-12-13
+next_review: 2026-12-20
 ---
 # 3C 回收服務案例研究（GG case study）
 
@@ -47,9 +47,10 @@ next_review: 2026-12-13
 
 ## 在設計中怎麼用
 - 當成「一個有金流的多步驟業務流程」的參考設計：從狀態機開始，依序決定寫入者、並行、交接、稽查、權限、例外。
-- 本週有 3 份子文件尚未整理（資料表設計、DB 選型，另有 B-tree vs LSM），下次 dreaming 補上。
+- 資料表設計與 DB 選型已整理（見 [[gg-recycling-decisions]] 的五張表與選型理由）；一般選型見 [[btree-vs-lsm]]、[[build-vs-buy]]。
 
 ## 相關
 - [[gg-recycling-decisions]]：已定的選擇
 - [[state-machine-ownership]]、[[worker-pool-claim]]、[[event-vs-api]]、[[transactional-outbox]]、[[trigger-audit-log]]、[[state-transition-authz]]、[[exception-state-branch]]：各主題的 pattern
 - [[golden-regression-gate]]：#29 的驗證案例
+- [[btree-vs-lsm]]、[[build-vs-buy]]：DB 與元件選型

@@ -6,12 +6,12 @@ summary: 兩邊都是「從 source 衍生、放在讀取端附近的複本」；
 domains: [ai-new-tech, system-design]
 sources: [raw/ai-new-tech/anthropic-agent-memory-guide.md#5, raw/ai-new-tech/contextualize-faq-index-plan.md#6, raw/system-design/cache-invalidation-stampede-penetration-layers-pattern.md#3, raw/system-design/cache-invalidation-stampede-penetration-layers-pattern.md#7]
 evidence: [原文, 討論結論, 我的判斷]
-related: [injected-context, cache-invalidation, contextual-chunk-index, dreaming, single-source-of-truth]
+related: [injected-context, cache-invalidation, contextual-chunk-index, dreaming, single-source-of-truth, dimension-reduction]
 status: active
 created: 2026-11-29
-last_dreamed: 2026-11-29
-review_count: 0
-next_review: 2026-12-06
+last_dreamed: 2026-12-13
+review_count: 1
+next_review: 2026-12-20
 ---
 # 常駐層的錯誤擴散 ↔ Cache 分層與失效
 
@@ -47,3 +47,4 @@ next_review: 2026-12-06
 - [[contextual-chunk-index]]：文件變更時衍生欄位整批重產
 - [[dreaming]]：沒有 TTL 的記憶靠定期重整
 - [[single-source-of-truth]]：複本可重建、不回寫
+- [[dimension-reduction]]：PCA 重新 fit 就要整批重建向量索引

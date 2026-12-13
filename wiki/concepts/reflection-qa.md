@@ -6,12 +6,12 @@ summary: 把文件改寫成可獨立理解的 QA，同時當 Q-Q 檢索索引、
 domains: [ai-new-tech]
 sources: [raw/ai-new-tech/reflection-qa-qq-retrieval-rerank-evaluator-plan.md#1, raw/ai-new-tech/reflection-qa-qq-retrieval-rerank-evaluator-plan.md#2, raw/ai-new-tech/reflection-qa-qq-retrieval-rerank-evaluator-plan.md#3, raw/ai-new-tech/reflection-qa-qq-retrieval-rerank-evaluator-plan.md#4, raw/ai-new-tech/reflection-qa-qq-retrieval-rerank-evaluator-plan.md#5, raw/ai-new-tech/reflection-qa-qq-retrieval-rerank-evaluator-plan.md#6, raw/ai-new-tech/reflection-qa-qq-retrieval-rerank-evaluator-plan.md#7, raw/ai-new-tech/reflection-qa-qq-retrieval-rerank-evaluator-plan.md#8]
 evidence: [討論結論, 我的判斷]
-related: [contextual-chunk-index, retrieval-sufficiency-evaluator, golden-dataset, knowledge-retrieval-design, ai-evaluation]
+related: [contextual-chunk-index, retrieval-sufficiency-evaluator, golden-dataset, knowledge-retrieval-design, ai-evaluation, rerank-strategies]
 status: active
 created: 2026-11-29
-last_dreamed: 2026-11-29
-review_count: 0
-next_review: 2026-12-06
+last_dreamed: 2026-12-13
+review_count: 1
+next_review: 2026-12-20
 ---
 # Reflection QA 當檢索資料資產（Reflection QA）
 
@@ -54,3 +54,4 @@ next_review: 2026-12-06
 - [[golden-dataset]]：防洩漏與 held-out
 - [[knowledge-retrieval-design]]：檢索設計總覽
 - [[ai-evaluation]]：分段量測的位置
+- [[rerank-strategies]]：rerank 的方式與 gold chunk 評測

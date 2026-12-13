@@ -24,17 +24,35 @@
       "note": "notes/ai-new-tech/anthropic-agent-memory-guide.note.md",
       "sha256": "a3701cba15de9ee790c0be21b5977e5c043782953f7c556d75124e786218cc0c"
     },
+    "raw/ai-new-tech/bootstrap-and-question-difficulty-distribution.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-13",
+      "note": "notes/ai-new-tech/bootstrap-and-question-difficulty-distribution.note.md",
+      "sha256": "b58ccfa0d486418256491bc67e4b27fd774096102f6239fb3082536c794abeae"
+    },
     "raw/ai-new-tech/contextualize-faq-index-plan.md": {
       "failures": 0,
       "ingested_at": "2026-11-29",
       "note": "notes/ai-new-tech/contextualize-faq-index-plan.note.md",
       "sha256": "a6edeada52ebabef5108b5af9af249d2a217a3d052d4a7d04bbb0f9daf6c8bc1"
     },
+    "raw/ai-new-tech/dimension-reduction-pca-umap-lora.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-13",
+      "note": "notes/ai-new-tech/dimension-reduction-pca-umap-lora.note.md",
+      "sha256": "f1e4d67652d8247a252e76cf8a78cbf1b79f8b3dde607ce4048dff8cf0d04ec0"
+    },
     "raw/ai-new-tech/dream-knowledge-pipeline-pattern.md": {
       "failures": 0,
       "ingested_at": "2026-11-29",
       "note": "notes/ai-new-tech/dream-knowledge-pipeline-pattern.note.md",
       "sha256": "79b1655fbabd21de02f85cc86b85f2ae60b261a3247558ca31b95927887263b3"
+    },
+    "raw/ai-new-tech/ensemble-methods-bias-variance.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-13",
+      "note": "notes/ai-new-tech/ensemble-methods-bias-variance.note.md",
+      "sha256": "e361f7b04d0926422be09e2e6172a07ba99a2de52c0f076036b8e9bc89638142"
     },
     "raw/ai-new-tech/evaluator-reflection-qa-few-shot-plan.md": {
       "failures": 0,
@@ -53,6 +71,12 @@
       "ingested_at": "2026-11-18",
       "note": "notes/ai-new-tech/model-evals-product-evals.note.md",
       "sha256": "c989307f7f58be846a1ec354d6106fb2b3561af8e0d25b157e69462d23b334f3"
+    },
+    "raw/ai-new-tech/ontology-hands-on-examples.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-13",
+      "note": "notes/ai-new-tech/ontology-hands-on-examples.note.md",
+      "sha256": "0f6f270ccff993204f6f1cb659afd60fa2bae3be5e6910afd8861b11ec6bbdd7"
     },
     "raw/ai-new-tech/ontology-knowledge-graph-guide.md": {
       "failures": 0,
@@ -102,6 +126,12 @@
       "note": "notes/system-design/bff-keycloak-authn-trust-links-pattern.note.md",
       "sha256": "b7b3272d688595bfeedec281332b3e93a9564b745841d70fd0972c6173440334"
     },
+    "raw/system-design/btree-vs-lsm-tree-db-selection.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-13",
+      "note": "notes/system-design/btree-vs-lsm-tree-db-selection.note.md",
+      "sha256": "6bcb891358d3980debe3015e4ec2c42e4709fd968186305b255883eba3f417ca"
+    },
     "raw/system-design/cache-invalidation-stampede-penetration-layers-pattern.md": {
       "failures": 0,
       "ingested_at": "2026-11-29",
@@ -119,6 +149,18 @@
       "ingested_at": "2026-12-06",
       "note": "notes/system-design/case-study-3c-recycling-service-authn-authz.note.md",
       "sha256": "cbbd08db77fb9bb427b3903af50b5694d25b146e830f25041da2de5f24ee92aa"
+    },
+    "raw/system-design/case-study-3c-recycling-service-database-schema-design.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-13",
+      "note": "notes/system-design/case-study-3c-recycling-service-database-schema-design.note.md",
+      "sha256": "2d60ad54e1565a48745de9ca1030742d0087857de46af66b3781e609a9709b6f"
+    },
+    "raw/system-design/case-study-3c-recycling-service-db-selection.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-13",
+      "note": "notes/system-design/case-study-3c-recycling-service-db-selection.note.md",
+      "sha256": "2042844f9fc14727babdfc91e488de9bcc0df917c43cc3268a70d5862a9cb3d7"
     },
     "raw/system-design/case-study-3c-recycling-service-event-vs-api.md": {
       "failures": 0,
@@ -156,6 +198,12 @@
       "note": "notes/system-design/case-study-3c-recycling-service-workflow-to-module-and-state.note.md",
       "sha256": "70d6e9e8ff06aef2430a46649118619dc4b4a2d2158b6e2a0b4eadcbeeec0206"
     },
+    "raw/system-design/crypto-auth-concepts-cheatsheet.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-13",
+      "note": "notes/system-design/crypto-auth-concepts-cheatsheet.note.md",
+      "sha256": "7af0145cb3a172823b76238f4f3bbcc880552e9d454b303ffafa0315c8c79278"
+    },
     "raw/system-design/data-freshness-watchdog-scanner-marker-golden-pattern.md": {
       "failures": 0,
       "ingested_at": "2026-11-18",
@@ -192,11 +240,23 @@
       "note": "notes/system-design/flash-sale-scheduled-release-pointer-saga-rollback-pattern.note.md",
       "sha256": "f8a165153ab53015797370c540525d0beaf369c2624d9e04b407a60e56c58c64"
     },
+    "raw/system-design/git-merge-squash-rebase-ff-comparison.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-13",
+      "note": "notes/system-design/git-merge-squash-rebase-ff-comparison.note.md",
+      "sha256": "6879c71321059df573cd0ec26e656128e528289fa1096f35975577f22706355c"
+    },
     "raw/system-design/http-api-vs-html-curl-cloudflare-bot-policy.md": {
       "failures": 0,
       "ingested_at": "2026-11-18",
       "note": "notes/system-design/http-api-vs-html-curl-cloudflare-bot-policy.note.md",
       "sha256": "e84fe8bc63eb0866216a747cddb5ca5f92e1e39c826d1faebdec640f504d1dd7"
+    },
+    "raw/system-design/k8s-pvc-shared-model-mount-concepts.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-13",
+      "note": "notes/system-design/k8s-pvc-shared-model-mount-concepts.note.md",
+      "sha256": "2e4d6a37cc98ccb88c125f575897fb8ddea4dda6c19263af5cb035ce1b7df388"
     },
     "raw/system-design/mcp-authn-architecture-and-server-build-pattern.md": {
       "failures": 0,
@@ -228,11 +288,17 @@
       "note": "notes/system-design/pagerduty-escalation-chatops-runbook-pattern.note.md",
       "sha256": "dddb8ff7f358ac47bd796e48019fbd9122e062017b14126bedd9d18e842d952b"
     },
+    "raw/system-design/partition-by-key-hash-routing-vs-locks-comparison.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-13",
+      "note": "notes/system-design/partition-by-key-hash-routing-vs-locks-comparison.note.md",
+      "sha256": "ac85fe8961e20e1acc0df80b4c710f5f1c013cb0d26b1c1a582365c64632e4cf"
+    },
     "raw/system-design/pessimistic-lock-vs-occ-cas-comparison.md": {
       "failures": 0,
-      "ingested_at": "2026-11-18",
+      "ingested_at": "2026-12-13",
       "note": "notes/system-design/pessimistic-lock-vs-occ-cas-comparison.note.md",
-      "sha256": "39771ec2cedc07091618fa74061d3b3ebc2ccde2b99d844ccc95b6e027e0c064"
+      "sha256": "e7b03baf55684e52e5cec4fd431edf341e01be8fb64023d1526cf8e3bafd30f4"
     },
     "raw/system-design/postgres-hub-hybrid-search-peer-spaced-repetition-pattern.md": {
       "failures": 0,
@@ -264,6 +330,12 @@
       "note": "notes/system-design/rag-methods-comparison.note.md",
       "sha256": "01b44636e82b3739db9246fa03553ba015efe2ae33f26c5b49dfd0789a9d1e9a"
     },
+    "raw/system-design/reliable-event-delivery-upstream-outbox-to-downstream-idempotent-consumer-end-to-end-pattern.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-13",
+      "note": "notes/system-design/reliable-event-delivery-upstream-outbox-to-downstream-idempotent-consumer-end-to-end-pattern.note.md",
+      "sha256": "3858561146a13bf4e94efa84b3248cb67bef5cb9c082dc4931a60ed79c25195d"
+    },
     "raw/system-design/rrf-score-fusion-reranker-hybrid-search-concepts.md": {
       "failures": 0,
       "ingested_at": "2026-12-06",
@@ -275,6 +347,12 @@
       "ingested_at": "2026-11-18",
       "note": "notes/system-design/saga-outbox-idempotent-escalation-checkout-pattern.note.md",
       "sha256": "1e0287e02805f1b88837d58a0d87d8beca2a91d842359c1f1f9d8a9912351002"
+    },
+    "raw/system-design/saga-vs-transaction-compensation-comparison.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-13",
+      "note": "notes/system-design/saga-vs-transaction-compensation-comparison.note.md",
+      "sha256": "c497db6b3816736110530dce51adaf65e43d153d45b3a8e73d8ffbc9f7ba536c"
     },
     "raw/system-design/scanner-executor-timingwheel-nooa-pattern.md": {
       "failures": 0,
@@ -305,6 +383,12 @@
       "ingested_at": "2026-11-18",
       "note": "notes/system-design/structured-rag-golden-eval-hexagonal-pattern.note.md",
       "sha256": "d4c042f7fda8a3423aac6267d6ff8b6f6dfd5874a46507f3b9a5655a2d140c0a"
+    },
+    "raw/system-design/system-design-component-cheatsheet.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-13",
+      "note": "notes/system-design/system-design-component-cheatsheet.note.md",
+      "sha256": "6617baecd9cc07e34730427cee758322513e461464e9cf54f2e1d4625fa55ba7"
     },
     "raw/system-design/transactional-outbox-lease-reaper-idempotent-consumer-pattern.md": {
       "failures": 0,

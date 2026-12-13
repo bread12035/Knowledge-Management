@@ -6,7 +6,7 @@ summary: lead 改 optional、note 由 skill 或 workflow 寫、analyzer 做成 w
 domains: [ai-new-tech]
 sources: [raw/ai-new-tech/anthropic-agent-memory-guide.md#13, raw/ai-new-tech/dream-knowledge-pipeline-pattern.md#3, raw/ai-new-tech/dream-knowledge-pipeline-pattern.md#6]
 evidence: [使用者決定, 我的判斷, OPTIONAL, 討論結論]
-related: [dreaming, single-writer, optimistic-concurrency, memory-salience, agent-memory, injected-context, agent-memory-x-medallion-architecture, scheduled-task-modes]
+related: [dreaming, single-writer, optimistic-concurrency, memory-salience, agent-memory, injected-context, agent-memory-x-medallion-architecture, scheduled-task-modes, git-merge-strategies]
 status: active
 created: 2026-11-18
 last_dreamed: 2026-12-02
@@ -61,3 +61,4 @@ next_review: 2026-12-09
 - [[agent-memory]]、[[injected-context]]：四層與 PRIMER
 - [[agent-memory-x-medallion-architecture]]：跨領域：raw → notes → wiki 與 medallion 分層
 - [[scheduled-task-modes]]：排程任務的兩種 session 模式
+- [[git-merge-strategies]]：dreaming 推送失敗時的 `pull --rebase`

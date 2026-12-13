@@ -9,9 +9,9 @@ evidence: [原文, 討論結論, 第三方, 示意, 我的判斷]
 related: [ai-evaluation, promotion-gate, harness2, cuped, error-analysis-loop, retrieval-sufficiency-evaluator, two-layer-judge-check]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-29
-review_count: 0
-next_review: 2026-12-06
+last_dreamed: 2026-12-13
+review_count: 1
+next_review: 2026-12-20
 ---
 # Grader 代表 User（LLM-as-judge alignment）
 

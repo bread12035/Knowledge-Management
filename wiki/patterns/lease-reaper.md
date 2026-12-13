@@ -9,9 +9,9 @@ evidence: [討論結論]
 related: [reliable-event-processing, transactional-outbox, idempotent-consumer, event-driven-timer, pessimistic-lock, postgres-hub, seat-hold, pubsub-delivery, worker-pool-claim]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-22
-review_count: 1
-next_review: 2026-11-29
+last_dreamed: 2026-12-13
+review_count: 2
+next_review: 2026-12-27
 ---
 # Lease 與 reaper（Postgres queue 的工作回收）
 

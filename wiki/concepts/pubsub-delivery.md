@@ -6,12 +6,12 @@ summary: Pub/Sub 的 queue、ack 狀態與 filter 都在 subscription 上；同�
 domains: [system-design]
 sources: [raw/system-design/pubsub-vs-nats-jetstream-comparison.md#2, raw/system-design/pubsub-vs-nats-jetstream-comparison.md#3, raw/system-design/pubsub-vs-nats-jetstream-comparison.md#4, raw/system-design/pubsub-vs-nats-jetstream-comparison.md#5, raw/system-design/pubsub-vs-nats-jetstream-comparison.md#6, raw/system-design/pubsub-vs-nats-jetstream-comparison.md#7]
 evidence: [討論結論]
-related: [idempotent-consumer, lease-reaper, worker-monitor-split, saga-compensation, reliable-event-processing]
+related: [idempotent-consumer, lease-reaper, worker-monitor-split, saga-compensation, reliable-event-processing, event-vs-api]
 status: active
 created: 2026-11-29
-last_dreamed: 2026-11-29
-review_count: 0
-next_review: 2026-12-06
+last_dreamed: 2026-12-13
+review_count: 1
+next_review: 2026-12-20
 ---
 # Pub/Sub 的 subscription 與送達語意（Pub/Sub delivery semantics）
 
@@ -56,3 +56,4 @@ next_review: 2026-12-06
 - [[worker-monitor-split]]：worker 管 ack/nack
 - [[saga-compensation]]：dead letter 之後交人
 - [[reliable-event-processing]]：整體脈絡
+- [[event-vs-api]]：什麼交接需要持久佇列

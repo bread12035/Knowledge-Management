@@ -1,6 +1,6 @@
 # Wiki Index
 
-自動產生（`python3 scripts/km.py index`），請勿手改。更新日期：2026-12-06。
+自動產生（`python3 scripts/km.py index`），請勿手改。更新日期：2026-12-13。
 標記：`AI` = ai-new-tech，`SD` = system-design。引用格式：`KM:<slug>`。
 
 ## 主題總覽 Topics
@@ -17,8 +17,13 @@
 ## 概念 Concepts
 
 - [[agent-orchestration-patterns]] `AI` — 單一 agent 做大任務有自我檢查盲點、context 過長、指令層層變形三個問題；七種 pattern 各治其一，依成本由低到高選，預設先加逐字傳達
+- [[bootstrap-confidence-interval]] `AI` — 在既有成績單上放回式重抽，估計分數因題目難易組合而晃多大；比較兩版用 paired bootstrap 重抽題號，讓題目運氣對兩邊相同而抵消；不用重跑 agent
+- [[btree-vs-lsm]] `SD` — B Tree 原地更新、偏重讀（點查與範圍查詢快、延遲穩定，代價是隨機寫）；LSM Tree 全部順序寫、偏重寫（吞吐高，代價是讀要查多檔與背景 compaction）；沒有明確寫入瓶頸就先用 PostgreSQL
 - [[cuped]] `AI` — 用實驗前就有、且不受新版影響的資料扣掉本來的差異，變異約縮小為 (1 − ρ²) 倍
+- [[dimension-reduction]] `AI` — 降維在保留結構的前提下把高維向量變成少數維度；UMAP 保鄰居但扭曲距離，PCA 旋轉後丟掉變化小的軸，LoRA 把同樣的 low-rank 想法用在微調的改動量
 - [[dreaming]] `AI` — 離線回頭檢視 transcripts 與現有記憶，校正錯誤、建 wiki、提升關鍵筆記、補缺口
+- [[ensemble-bias-variance]] `AI` — 先判斷錯誤是 bias（每次錯得一樣）還是 variance（每次錯得不同）再選方案：投票與 bagging 降 variance，boosting 與補資訊降 bias；成員錯誤越相關，投票越沒用
+- [[git-merge-strategies]] `SD` — 三種把 feat 放回主線的方式程式碼結果通常一樣，差別只在 history；預設 Squash，commit 寫得好且要一直線才 Rebase + FF，要看出一組並整組 revert 才 Merge no-ff；只 rebase 還沒推出去的 commit
 - [[golden-dataset]] `AI` — 固定題庫要代表 User 的需求：分 dev 與 held-out、對照題目分布、補尾部風險、持續回填失敗
 - [[grader-alignment]] `AI` — 讓 LLM judge 的判斷與 User 一致、無偏、穩定：用 kappa、McNemar、mutation test、順序交換檢查，用理由與偏好修正
 - [[harness2]] `AI` — 不改模型、不需標準答案，針對單一任務 Propose-Probe-Compose 改善 harness，並把有效的原因存進 library
@@ -39,6 +44,7 @@
 ## 設計模式 Patterns
 
 - [[bff-token-handler]] `SD` — BFF 當 confidential client 跑 Authorization Code + PKCE，token 與祕密留在後端，瀏覽器只拿 HttpOnly 參考 cookie；每段連線各用一種信任方法，AuthZ 在 BFF、後端、DB RLS 各檢查一次
+- [[build-vs-buy]] `SD` — 每個元件依「公司平台已有 → Postgres 能做 → Python 套件 → 新的開源或託管服務 → 自建」由便宜到貴選；自建只留給一張表加幾十行、和業務綁在一起、能用 golden cases 驗證的東西
 - [[cache-invalidation]] `SD` — 先寫 DB 再刪 cache、TTL 當安全網；熱門 key 用請求合併、查不到的用 NOT_FOUND 加 Bloom filter；有幾份 cache 就要刪幾份，越靠近使用者越難刪
 - [[completion-marker]] `SD` — 用 completion marker、commit、idempotency key 這類明確信號判斷資料是否可讀或事件是否已處理，不用固定時間緩衝
 - [[contextual-chunk-index]] `AI` — 每個 chunk 附上 context（解決文件側失去上下文）與常問問題（解決問句對陳述句的落差），兩者可疊加；先補 context 再產生問題，用多向量或分開索引起步以便消融
@@ -54,7 +60,9 @@
 - [[idempotent-consumer]] `SD` — 用已處理事件 ID 或 idempotency key 去重，讓重送、重試、補償都只生效一次
 - [[lease-reaper]] `SD` — 用 FOR UPDATE SKIP LOCKED 領工作並設 lease，到期沒 ack 由 reaper 放回，worker 當機不會卡死
 - [[mcp-server-auth]] `SD` — MCP server 是 OAuth resource server：只驗 token 不發 token、檢查 aud、不轉發使用者 token；不可信的一方是 LLM，所以授權由 server 強制、token 不進 LLM、每一層都再檢查
+- [[ontology-guided-query]] `AI` — Query agent 把 ontology 當 catalog 與檢查表：先找入口 node，再依 node 類型的關係一步步走，或一次寫出查詢再用 ontology 檢查；Palantir 更進一步只讓 agent 透過包好的工具讀、算、改
 - [[optimistic-concurrency]] `AI` — 寫入時附上讀到的版本 hash，不符就失敗並重讀重試，避免 last-write-wins
+- [[partition-by-key]] `SD` — 用 hash(key) % N 把同一個 key 永遠交給同一個 worker，讓衝突在源頭消失；分區 hash 決定「誰來做」，版本 hash 判斷「資料變了沒」，分區之後仍要保留 CAS 並保護跨 key 的共用位置
 - [[pass-by-reference]] `AI/SD` — 大資料留在執行環境，context 只放 handle 與有界預覽，模型寫程式取聚合結果
 - [[primary-guardrail-gate]] `AI` — 一個主指標下結論，加幾個事先定好門檻的「不能變差」指標；任何一個沒過就不採用
 - [[progressive-disclosure]] `AI` — 給 agent 一個小而穩定的入口，再用指標教它往哪裡找細節，而不是一次塞進所有規則
@@ -62,6 +70,7 @@
 - [[retrieval-sufficiency-evaluator]] `AI` — 把真實問題 Q-Q 比對到 reflection QA，借答案當預期事實，造出「夠 / 不夠」案例，人工抽驗後依相似度放進 evaluator prompt；索引、範例池、評測集三份互不重疊
 - [[saga-compensation]] `SD` — 跨服務流程拆成多個本地交易，失敗先冪等重試，用盡就反向補償，補償失敗進 dead-letter 交人
 - [[seat-hold]] `SD` — 先用 CAS 暫時占住並設到期時間，再確認買下；到期由 reaper 釋放，確認與釋放兩邊都用條件寫入，讓資料庫決定唯一贏家
+- [[shared-model-pvc]] `SD` — 大模型由一個 Job 從 MinIO 下載一次到 ReadWriteMany 的 PVC，多個 Pod 唯讀掛載共用；省下載次數與磁碟空間，但每個 Pod 的 memory 仍要各放一整份
 - [[single-source-of-truth]] `SD` — 只有一個地方可以編輯，其他都是單向產生、可重建的複本；發布時整組寫入不可變 release，最後原子切換 pointer
 - [[single-writer]] `AI/SD` — 每份資料只讓一個寫入者負責，從結構上消除並行寫入衝突
 - [[state-machine-ownership]] `SD` — 把業務流程拆成模組，用存在 DB 的狀態機串起來；每個狀態只有一個寫入者，合法轉換放在 order_transitions 表由 trigger 強制，模組只透過 seam 測試
@@ -85,11 +94,13 @@
 ## 跨領域連結 Bridges
 
 - [[agent-memory-x-medallion-architecture]] `AI/SD` — 兩邊都是「最底層原樣保留、往上逐層整理、上層可從下層重算」；差別是 medallion 的轉換是確定性程式，記憶層的轉換是 LLM，所以要定期對照下層校正
+- [[agent-orchestration-patterns-x-partition-by-key]] `AI/SD` — 兩邊都靠「每份資料只交給一個執行者」從源頭消除衝突；代價都是拆不乾淨時要整合、共用位置仍會撞，所以共用的東西要另有單一寫入者
 - [[agent-system-memory-layers-x-saga-compensation]] `AI/SD` — 兩邊都承認自動化會走到盡頭；事先寫好停止條件，停下時留下完整狀態，再交給人
 - [[dreaming-x-web-content-acquisition]] `AI/SD` — 兩邊都讓 agent 讀不受控的文字；共同對策是當資料不當指示、縮小權限與爆炸半徑、關鍵動作交人
 - [[golden-dataset-x-golden-regression-gate]] `AI/SD` — 同一個工具的兩種用法：AI 評估用統計比較兩版，系統設計用斷言擋住退步；都要求事先固定、只改一處、失敗回填
 - [[injected-context-x-cache-invalidation]] `AI/SD` — 兩邊都是「從 source 衍生、放在讀取端附近的複本」；越靠近讀取端越快、影響越廣、越難修，所以要小、要有失效機制，source 變了就整批重建而不是就地修補
 - [[llm-wiki-x-knowledge-retrieval-design]] `AI/SD` — 兩邊都在寫入時先整理、查詢時先看小的再往下鑽；差別是 wiki 用 LLM 寫的連結頁，檢索設計用 SQL 篩選加 L0/L1/L2 摘要
+- [[ontology-guided-query-x-mcp-server-auth]] `AI/SD` — 兩邊都不讓 LLM 直接碰資料：LLM 只決定呼叫哪個包好的工具，讀、算、改由程式執行並檢查權限；改動類動作可要求人確認
 - [[ontology-knowledge-graph-x-knowledge-retrieval-design]] `AI/SD` — 兩邊都在處理「同一個東西有不同寫法」；Graph 在寫入時合併成一個節點，SAG 不合併、在查詢時用 alias 表展開
 - [[optimistic-concurrency-x-pessimistic-lock]] `AI/SD` — 兩者都在處理「兩個寫入者改同一份資料」；差別只在衝突何時處理，而重做成本決定該選哪一個
 - [[rerank-strategies-x-hybrid-search-rrf]] `AI/SD` — 兩邊都是兩階段：便宜的方法先廣撈候選，貴的方法只在小池子裡排準；第二階段看不到第一階段丟掉的文件，所以第一階段要寬，丟棄要保守

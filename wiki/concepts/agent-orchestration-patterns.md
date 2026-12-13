@@ -6,7 +6,7 @@ summary: 單一 agent 做大任務有自我檢查盲點、context 過長、指�
 domains: [ai-new-tech]
 sources: [raw/ai-new-tech/agent-seven-orchestration-patterns.md#1, raw/ai-new-tech/agent-seven-orchestration-patterns.md#2, raw/ai-new-tech/agent-seven-orchestration-patterns.md#3, raw/ai-new-tech/agent-seven-orchestration-patterns.md#4, raw/ai-new-tech/agent-seven-orchestration-patterns.md#5]
 evidence: [演講整理, 我的判斷, 討論結論]
-related: [agent-harness-design, harness2, grader-alignment, single-writer, two-layer-judge-check]
+related: [agent-harness-design, harness2, grader-alignment, single-writer, two-layer-judge-check, ensemble-bias-variance, agent-orchestration-patterns-x-partition-by-key]
 status: active
 created: 2026-12-06
 last_dreamed: 2026-12-06
@@ -48,3 +48,5 @@ next_review: 2026-12-13
 - [[harness2]]：Best of N 與確認執行的評估方法
 - [[grader-alignment]]、[[two-layer-judge-check]]：分析者 / 評審要校準
 - [[single-writer]]：拆分後各寫各的
+- [[ensemble-bias-variance]]：多模型委員會為什麼有效、何時沒效
+- [[agent-orchestration-patterns-x-partition-by-key]]：跨領域：拆工作與依 key 分區

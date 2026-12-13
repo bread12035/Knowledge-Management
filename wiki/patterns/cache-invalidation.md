@@ -6,12 +6,12 @@ summary: 先寫 DB 再刪 cache、TTL 當安全網；熱門 key 用請求合併�
 domains: [system-design]
 sources: [raw/system-design/cache-invalidation-stampede-penetration-layers-pattern.md#1, raw/system-design/cache-invalidation-stampede-penetration-layers-pattern.md#3, raw/system-design/cache-invalidation-stampede-penetration-layers-pattern.md#4, raw/system-design/cache-invalidation-stampede-penetration-layers-pattern.md#5, raw/system-design/cache-invalidation-stampede-penetration-layers-pattern.md#6, raw/system-design/cache-invalidation-stampede-penetration-layers-pattern.md#7, raw/system-design/cache-invalidation-stampede-penetration-layers-pattern.md#9]
 evidence: [討論結論, 示意]
-related: [single-source-of-truth, pessimistic-lock, lease-reaper, transactional-outbox, injected-context-x-cache-invalidation]
+related: [single-source-of-truth, pessimistic-lock, lease-reaper, transactional-outbox, injected-context-x-cache-invalidation, build-vs-buy]
 status: active
 created: 2026-11-29
-last_dreamed: 2026-11-29
-review_count: 0
-next_review: 2026-12-06
+last_dreamed: 2026-12-13
+review_count: 1
+next_review: 2026-12-20
 ---
 # Cache 失效與防護（Cache invalidation）
 
@@ -59,3 +59,4 @@ next_review: 2026-12-06
 - [[lease-reaper]]：鎖要帶過期時間
 - [[transactional-outbox]]：保證失效通知送到的下一步
 - [[injected-context-x-cache-invalidation]]：跨領域：衍生複本離使用者越近越難修
+- [[build-vs-buy]]：single-flight cache 自建時一定要配的三件事

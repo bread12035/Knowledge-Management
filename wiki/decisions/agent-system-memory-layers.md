@@ -9,9 +9,9 @@ evidence: [使用者決定, 原文, 我的判斷]
 related: [agent-harness-design, agent-memory, promotion-gate, error-analysis-loop, skill-state, agent-system-memory-layers-x-saga-compensation]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-29
-review_count: 2
-next_review: 2026-12-13
+last_dreamed: 2026-12-13
+review_count: 3
+next_review: 2027-01-12
 ---
 # 使用者 agent system 的五層記憶與升級規則
 
@@ -54,3 +54,4 @@ next_review: 2026-12-13
 - [[promotion-gate]]：升級規則的通用形式
 - [[error-analysis-loop]]：失敗記憶的來源
 - [[agent-system-memory-layers-x-saga-compensation]]：跨領域：needs-human 停止與 Saga 的 dead-letter 交人
+- [[skill-state]]：state.json 只放結論

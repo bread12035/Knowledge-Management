@@ -1,6 +1,6 @@
 # Knowledge-Management Primer
 
-由 Claude 維護的 LLM wiki，整合「AI new tech & studies」與「system design & code style」兩個 project 的討論。更新：2026-12-06（weekly）。
+由 Claude 維護的 LLM wiki，整合「AI new tech & studies」與「system design & code style」兩個 project 的討論。更新：2026-12-13（weekly）。
 
 ## 怎麼用
 - 查東西：先讀 `wiki/_index.md`，再讀相關頁，沿 `[[slug]]` 走；需要原文時看頁面 `sources` 指向的 `raw/`。
@@ -25,6 +25,8 @@
 - 用明確信號取代猜測的時間差：KM:completion-marker
 - 流程用 DB 狀態機串起來，每個狀態一個寫入者，轉換一律 CAS；例外也是狀態：KM:state-machine-ownership、KM:exception-state-branch
 - 檢查與寫入要在儲存端一次完成；擋過期 worker 用 fencing token：KM:versioned-write、KM:worker-pool-claim
+- 衝突最便宜的處理是讓它不發生：依 key 分給唯一的執行者：KM:partition-by-key
+- 先診斷錯誤是 bias 還是 variance，再決定補資訊或投票；分數要報區間：KM:ensemble-bias-variance、KM:bootstrap-confidence-interval
 - 先占後確認、到期自動釋放，確認與回收都用條件寫入：KM:seat-hold
 - 發布寫不可變 release 再切 pointer；回滾是指回舊版，不刪新版：KM:single-source-of-truth
 - at-least-once 加冪等，得到只生效一次：KM:idempotent-consumer、KM:transactional-outbox
@@ -41,4 +43,4 @@
 - Dreaming 實作 D1–D5 與本 repo 的分工：KM:km-dreaming-design
 - 專案分層 common / worker / monitor / helper：KM:worker-monitor-split
 - 每一層都驗 token、只做自己那層的授權，不相信上一層（2026-12-02）：KM:every-layer-authn-authz；入口白名單寫死：KM:gateway-authn-service-authz
-- 規模小時預設一個 Postgres：KM:postgres-hub
+- 規模小時預設一個 Postgres：KM:postgres-hub；元件由便宜到貴選，只自建小而和業務綁在一起的：KM:build-vs-buy

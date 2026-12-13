@@ -6,7 +6,7 @@ summary: 每個 chunk 附上 context（解決文件側失去上下文）與常�
 domains: [ai-new-tech]
 sources: [raw/ai-new-tech/contextualize-faq-index-plan.md#1, raw/ai-new-tech/contextualize-faq-index-plan.md#2, raw/ai-new-tech/contextualize-faq-index-plan.md#3, raw/ai-new-tech/contextualize-faq-index-plan.md#4, raw/ai-new-tech/contextualize-faq-index-plan.md#5, raw/ai-new-tech/contextualize-faq-index-plan.md#6, raw/ai-new-tech/contextualize-faq-index-plan.md#7]
 evidence: [討論結論, 我的判斷]
-related: [reflection-qa, hybrid-search-rrf, knowledge-retrieval-design, golden-dataset, injected-context-x-cache-invalidation]
+related: [reflection-qa, hybrid-search-rrf, knowledge-retrieval-design, golden-dataset, injected-context-x-cache-invalidation, dimension-reduction]
 status: active
 created: 2026-11-29
 last_dreamed: 2026-11-29
@@ -59,3 +59,4 @@ next_review: 2026-12-06
 - [[knowledge-retrieval-design]]：檢索設計總覽
 - [[golden-dataset]]：測試題要和索引分開
 - [[injected-context-x-cache-invalidation]]：跨領域：衍生資料的失效
+- [[dimension-reduction]]：同一批向量若要降維，文件與 query 要用同一個 PCA

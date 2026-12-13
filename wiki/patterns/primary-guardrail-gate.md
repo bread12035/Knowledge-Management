@@ -6,12 +6,12 @@ summary: 一個主指標下結論，加幾個事先定好門檻的「不能變�
 domains: [ai-new-tech]
 sources: [raw/ai-new-tech/model-evals-product-evals.md#8, raw/ai-new-tech/ab-test-ai-evaluation-guide.md#2.7, raw/ai-new-tech/ab-test-ai-evaluation-guide.md#4.3, raw/ai-new-tech/paired-test-guide.md#3]
 evidence: [討論結論, 我的判斷, 示意]
-related: [ai-evaluation, paired-test, golden-dataset, error-analysis-loop]
+related: [ai-evaluation, paired-test, golden-dataset, error-analysis-loop, bootstrap-confidence-interval]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-29
-review_count: 1
-next_review: 2026-12-06
+last_dreamed: 2026-12-13
+review_count: 2
+next_review: 2026-12-27
 ---
 # 主指標加護欄的決策閘門（Primary metric + guardrails）
 
@@ -49,3 +49,4 @@ next_review: 2026-12-06
 - [[paired-test]]：主指標的檢定
 - [[golden-dataset]]：Red Team 與回歸題
 - [[error-analysis-loop]]：護欄沒過之後
+- [[bootstrap-confidence-interval]]：主指標的差異區間用 paired bootstrap 估

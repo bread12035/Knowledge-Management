@@ -6,12 +6,12 @@ summary: 新教訓、規則、決策先放待定區，在多個案例重複出�
 domains: [ai-new-tech, system-design]
 sources: [raw/ai-new-tech/structure-of-agent-system.md#4, raw/ai-new-tech/agent-evaluation-harness-2-ab-test-guide.md#7.7, raw/ai-new-tech/model-evals-product-evals.md#6.5, raw/ai-new-tech/anthropic-agent-memory-guide.md#5, raw/system-design/rag-methods-comparison.md#怎麼分辨, raw/system-design/postgres-sag-alias-golden-eval-pattern.md#延伸一步]
 evidence: [使用者決定, 我的判斷, 原文, 第三方]
-related: [agent-system-memory-layers, harness2, grader-alignment, injected-context, error-analysis-loop, deterministic-over-llm]
+related: [agent-system-memory-layers, harness2, grader-alignment, injected-context, error-analysis-loop, deterministic-over-llm, retrieval-sufficiency-evaluator]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-29
-review_count: 1
-next_review: 2026-12-06
+last_dreamed: 2026-12-13
+review_count: 2
+next_review: 2026-12-27
 ---
 # 升級閘門：先 pending，重複出現才升級（Promotion gate）
 
@@ -48,3 +48,4 @@ next_review: 2026-12-06
 - [[injected-context]]：最上層、門檻最高
 - [[error-analysis-loop]]：失敗分類後決定升級什麼
 - [[deterministic-over-llm]]：LLM 提議、人或程式確認
+- [[retrieval-sufficiency-evaluator]]：LLM 比對出的案例要人工抽驗才進 few-shot 池

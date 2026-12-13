@@ -6,12 +6,12 @@ summary: SQL、公式、程式、Code 評分能確定的部分不讓 LLM 猜；L
 domains: [ai-new-tech, system-design]
 sources: [raw/ai-new-tech/structure-of-agent-system.md#7.4, raw/ai-new-tech/model-evals-product-evals.md#4, raw/system-design/postgres-hub-hybrid-search-peer-spaced-repetition-pattern.md#為什麼採用這些技術, raw/system-design/postgres-sag-alias-golden-eval-pattern.md#為什麼採用這些技術, raw/system-design/web-fetch-crawler-api-browser-agent-comparison.md#5.4, raw/system-design/rag-methods-comparison.md#比較, raw/system-design/mcp-authn-architecture-and-server-build-pattern.md#8]
 evidence: [使用者決定, 討論結論, 我的判斷]
-related: [knowledge-retrieval-design, web-content-acquisition, pass-by-reference, ai-evaluation, km-dreaming-design, golden-regression-gate, mcp-server-auth]
+related: [knowledge-retrieval-design, web-content-acquisition, pass-by-reference, ai-evaluation, km-dreaming-design, golden-regression-gate, mcp-server-auth, ontology-guided-query]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-29
-review_count: 0
-next_review: 2026-12-06
+last_dreamed: 2026-12-13
+review_count: 1
+next_review: 2026-12-20
 ---
 # 能用程式決定的不交給 LLM（Deterministic over LLM）
 
@@ -45,3 +45,4 @@ next_review: 2026-12-06
 - [[km-dreaming-design]]：km.py 的分工
 - [[golden-regression-gate]]：確定性部分的回歸
 - [[mcp-server-auth]]：授權由 server 程式強制
+- [[ontology-guided-query]]：查詢路徑的合法性由 ontology 檢查，不讓 LLM 猜

@@ -9,9 +9,9 @@ evidence: [原文, 使用者決定, 我的判斷]
 related: [injected-context, llm-wiki, agent-harness-design]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-29
-review_count: 1
-next_review: 2026-12-06
+last_dreamed: 2026-12-13
+review_count: 2
+next_review: 2026-12-27
 ---
 # 漸進式揭露與入口地圖（Progressive disclosure）
 

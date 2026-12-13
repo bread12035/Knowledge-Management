@@ -4,14 +4,14 @@ title: 3C 回收案例（GG）的設計決定
 type: decision
 summary: GG 案例已定的選擇：付款在收貨檢查之後、6 個交接點的 API / event 選擇、模組間用狀態即事件、通知客戶用 outbox、價格不符走支線並以最新出價付款
 domains: [system-design]
-sources: [raw/system-design/case-study-3c-recycling-service-event-vs-api.md#5, raw/system-design/case-study-3c-recycling-service-event-vs-api.md#6, raw/system-design/case-study-3c-recycling-service-event-vs-api.md#7, raw/system-design/case-study-3c-recycling-service-exception-handling.md#8, raw/system-design/case-study-3c-recycling-service-workflow-to-module-and-state.md#8, raw/system-design/case-study-3c-recycling-service-system-design-catalog.md#2]
+sources: [raw/system-design/case-study-3c-recycling-service-event-vs-api.md#5, raw/system-design/case-study-3c-recycling-service-event-vs-api.md#6, raw/system-design/case-study-3c-recycling-service-event-vs-api.md#7, raw/system-design/case-study-3c-recycling-service-exception-handling.md#8, raw/system-design/case-study-3c-recycling-service-workflow-to-module-and-state.md#8, raw/system-design/case-study-3c-recycling-service-system-design-catalog.md#2, raw/system-design/case-study-3c-recycling-service-db-selection.md#2, raw/system-design/case-study-3c-recycling-service-db-selection.md#3, raw/system-design/case-study-3c-recycling-service-db-selection.md#5, raw/system-design/case-study-3c-recycling-service-database-schema-design.md#1]
 evidence: [使用者決定, 討論結論]
-related: [gg-recycling-case-study, event-vs-api, exception-state-branch, state-machine-ownership, worker-pool-claim, trigger-audit-log, state-transition-authz]
+related: [gg-recycling-case-study, event-vs-api, exception-state-branch, state-machine-ownership, worker-pool-claim, trigger-audit-log, state-transition-authz, btree-vs-lsm]
 status: active
 created: 2026-12-06
-last_dreamed: 2026-12-06
+last_dreamed: 2026-12-13
 review_count: 0
-next_review: 2026-12-13
+next_review: 2026-12-20
 ---
 # 3C 回收案例（GG）的設計決定
 
@@ -40,6 +40,9 @@ next_review: 2026-12-13
 - 付款系統要支援 idempotency key（原文寫「已決定」）；如何支援、不支援時先對帳再重試，留到模組設計 {討論結論}
 - 會計出價屬於 Valuation（出價是定價決定）；Payment 只管「錢有沒有真的轉出去」{討論結論}
 - 授權 = 角色 + 範圍 + 目前狀態（[[state-transition-authz]]）{討論結論}
+- DB 選型：先列設計依賴的五種保證（CAS、多筆同 transaction、唯一鍵、`SKIP LOCKED` 領單、跨表查詢）再比較。MongoDB 做得到 CAS，但狀態、audit、outbox 一起成功要靠多文件 transaction 或把 audit 塞進訂單文件（失去「獨立表、只給 INSERT」的保護）；單一 JSON 或 GCS 條件寫入只保證一個物件，不夠 {討論結論}
+- 結論會改變的條件：資料結構極不固定且不需要跨紀錄 transaction，或寫入量大到單一 Postgres 要分片；GG 目前都不是 {討論結論}
+- 五張表各回答一個問題、各給不同權限：`orders`（現況，CAS）、`order_transitions`（合法轉換，只有 migration 能改）、`order_audit`（只由 trigger 追加）、`outbox`（relay 只能改 `sent_at`）、`processed_events`（`(consumer, event_id)` 去重）{討論結論}
 
 ## 在設計中怎麼用
 - 在 GG 後續設計（模組與 pod 切分、資料表、程式碼）中引用這頁，不再重談已定的交接方式與價格不符處理。
@@ -56,3 +59,4 @@ next_review: 2026-12-13
 - [[worker-pool-claim]]：付款的 worker pool
 - [[trigger-audit-log]]：轉換自動留紀錄
 - [[state-transition-authz]]：權限
+- [[btree-vs-lsm]]：DB 底層結構的取捨

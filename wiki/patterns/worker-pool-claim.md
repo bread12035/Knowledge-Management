@@ -4,14 +4,14 @@ title: Worker pool 搶單與四件保護（Worker pool claim）
 type: pattern
 summary: 誰推進狀態（sequential、partition、worker pool）和怎麼不撞是兩個問題；worker pool 用狀態欄位 CAS 搶單，加 lease + reaper、idempotency key、fencing token（attempts）四件保護
 domains: [system-design]
-sources: [raw/system-design/case-study-3c-recycling-service-sequential-vs-worker-pool.md#3, raw/system-design/case-study-3c-recycling-service-sequential-vs-worker-pool.md#4, raw/system-design/case-study-3c-recycling-service-sequential-vs-worker-pool.md#5, raw/system-design/case-study-3c-recycling-service-sequential-vs-worker-pool.md#6, raw/system-design/case-study-3c-recycling-service-sequential-vs-worker-pool.md#7, raw/system-design/case-study-3c-recycling-service-sequential-vs-worker-pool.md#8]
+sources: [raw/system-design/case-study-3c-recycling-service-sequential-vs-worker-pool.md#3, raw/system-design/case-study-3c-recycling-service-sequential-vs-worker-pool.md#4, raw/system-design/case-study-3c-recycling-service-sequential-vs-worker-pool.md#5, raw/system-design/case-study-3c-recycling-service-sequential-vs-worker-pool.md#6, raw/system-design/case-study-3c-recycling-service-sequential-vs-worker-pool.md#7, raw/system-design/case-study-3c-recycling-service-sequential-vs-worker-pool.md#8, raw/system-design/case-study-3c-recycling-service-database-schema-design.md#2]
 evidence: [討論結論, 示意]
 related: [lease-reaper, seat-hold, idempotent-consumer, versioned-write, state-machine-ownership, gg-recycling-case-study]
 status: active
 created: 2026-12-06
-last_dreamed: 2026-12-06
+last_dreamed: 2026-12-13
 review_count: 0
-next_review: 2026-12-13
+next_review: 2026-12-20
 ---
 # Worker pool 搶單與四件保護（Worker pool claim）
 
@@ -39,6 +39,7 @@ next_review: 2026-12-13
 - `claimed_from` 是因為付款有兩個來源狀態（`INSPECTED`、`REACCEPTED`），reaper 要知道放回哪個 {討論結論}
 - 寫共用位置（某型號的熱度表）時，就算單已分流兩個 pod 仍會撞；分區 key 要和要保護的資源同一種 key，或讓它只有一個寫入者 {討論結論}
 - Sync/async（呼叫者要不要等）與 sequential/pool（幾個 worker）是兩條獨立的軸；`PAYING` 這類中間狀態來自「可能中途當機且有外部副作用」，不是 worker pool 造成的 {討論結論}
+- 只用 `WHERE status='PAYING'` 有洞：被接手後的慢 worker 仍可能把別人正在進行的單改成 `PAY_FAILED`；所以完成與標失敗都要帶 `attempts` {討論結論}
 - 當機例子：A 付款成功後、寫 `PAID` 前當機 → reaper 放回 → B 以 `attempts=2` 沿用同一個 `payment_key`，付款系統回「已處理」不再扣款 {示意}
 
 ## 在設計中怎麼用

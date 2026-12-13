@@ -4,14 +4,14 @@ title: 可靠的事件處理（Reliable event processing）
 type: topic
 summary: at-least-once 傳輸下讓業務效果只發生一次：outbox、冪等消費、lease 回收、Saga 補償、精準計時、明確完成信號
 domains: [system-design]
-sources: [raw/system-design/transactional-outbox-lease-reaper-idempotent-consumer-pattern.md#為什麼採用這些技術, raw/system-design/saga-outbox-idempotent-escalation-checkout-pattern.md#5, raw/system-design/dunning-retry-webhook-idempotent-timingwheel-pattern.md#5, raw/system-design/webhook-idempotent-worker-outbox-pattern.md#Why, raw/system-design/seat-hold-cas-timingwheel-outbox-ticketing-pattern.md#重點要解決的問題, raw/system-design/pubsub-vs-nats-jetstream-comparison.md#4, raw/system-design/case-study-3c-recycling-service-event-vs-api.md#4]
+sources: [raw/system-design/transactional-outbox-lease-reaper-idempotent-consumer-pattern.md#為什麼採用這些技術, raw/system-design/saga-outbox-idempotent-escalation-checkout-pattern.md#5, raw/system-design/dunning-retry-webhook-idempotent-timingwheel-pattern.md#5, raw/system-design/webhook-idempotent-worker-outbox-pattern.md#Why, raw/system-design/seat-hold-cas-timingwheel-outbox-ticketing-pattern.md#重點要解決的問題, raw/system-design/pubsub-vs-nats-jetstream-comparison.md#4, raw/system-design/case-study-3c-recycling-service-event-vs-api.md#4, raw/system-design/reliable-event-delivery-upstream-outbox-to-downstream-idempotent-consumer-end-to-end-pattern.md#壞掉的點，由誰負責, raw/system-design/reliable-event-delivery-upstream-outbox-to-downstream-idempotent-consumer-end-to-end-pattern.md#決定與規則, raw/system-design/reliable-event-delivery-upstream-outbox-to-downstream-idempotent-consumer-end-to-end-pattern.md#容易搞錯 / 失敗診斷]
 evidence: [討論結論, 使用者決定]
-related: [transactional-outbox, idempotent-consumer, lease-reaper, saga-compensation, event-driven-timer, completion-marker, gateway-authn-service-authz, worker-monitor-split, golden-regression-gate, pessimistic-lock, seat-hold, pubsub-delivery, cache-invalidation, event-vs-api, worker-pool-claim, gg-recycling-case-study]
+related: [transactional-outbox, idempotent-consumer, lease-reaper, saga-compensation, event-driven-timer, completion-marker, gateway-authn-service-authz, worker-monitor-split, golden-regression-gate, pessimistic-lock, seat-hold, pubsub-delivery, cache-invalidation, event-vs-api, worker-pool-claim, gg-recycling-case-study, every-layer-authn-authz, build-vs-buy]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-29
+last_dreamed: 2026-12-13
 review_count: 0
-next_review: 2026-12-06
+next_review: 2026-12-20
 ---
 # 可靠的事件處理（Reliable event processing）
 
@@ -31,6 +31,22 @@ next_review: 2026-12-06
 3. Relay 送出 outbox 事件；consumer 以 `event_id` 去重
 4. Monitor 做業務判斷，必要時排未來重試到排程表
 5. Executor 用 min-heap 睡到下一個時間點觸發；Scanner 維持排程表正確
+
+**壞掉的點由誰負責**（端到端）{討論結論}：
+| 壞掉的點 | 誰負責 |
+| --- | --- |
+| 資料改了，事件沒記下來 | 上游 outbox（同一 transaction） |
+| relay 領了就當機 | lease + reaper 放回 |
+| relay 送出後、標記前當機 | 重送；下游 `event_id` 去重 |
+| 偽造請求 | 下游每一層自己驗（[[every-layer-authn-authz]]） |
+| 下游處理失敗 | 傳輸重送與 dead letter |
+| B 跨服務做到一半 | Saga 補償；補償失敗進 dead letter 交人 |
+
+- 上游能放心重送的前提是下游一定冪等；兩半要一起設計，缺一半都不安全 {討論結論}
+- 下游順序：先驗證 → 同一 transaction 寫 `processed(consumer, event_id)` 與業務結果 → 成功後才 ack 或回 200；先 ack 再處理會在當機時丟事件 {討論結論}
+- Webhook 與 queue 的保證相同（at-least-once），差別只在 ack 方式（HTTP 200 或 `ack`）{討論結論}
+- Saga 只定義做什麼與怎麼補償，不保證下一步事件一定發出，所以 Saga 的每一步仍用 outbox 發下一步 {討論結論}
+- 待決：lease 與 ack deadline 的長度、事件帶完整資料還是只帶 ID、webhook 的重試退避與防重放 {討論結論}
 
 **多份討論共同的設計提醒** {討論結論}：
 - 記憶體狀態（heap、Saga 進度）重啟就丟，source of truth 永遠是資料庫
@@ -60,3 +76,5 @@ next_review: 2026-12-06
 - [[event-vs-api]]：交接用 API 還是 event
 - [[worker-pool-claim]]：誰推進狀態、怎麼不撞
 - [[gg-recycling-case-study]]：一套完整的案例設計
+- [[every-layer-authn-authz]]：下游每一層都驗
+- [[build-vs-buy]]：這些元件哪些自建、哪些用現成

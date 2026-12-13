@@ -6,12 +6,12 @@ summary: BFF 當 confidential client 跑 Authorization Code + PKCE，token 與�
 domains: [system-design]
 sources: [raw/system-design/bff-keycloak-authn-trust-links-pattern.md#2, raw/system-design/bff-keycloak-authn-trust-links-pattern.md#3, raw/system-design/bff-keycloak-authn-trust-links-pattern.md#4, raw/system-design/bff-keycloak-authn-trust-links-pattern.md#6, raw/system-design/bff-keycloak-authn-trust-links-pattern.md#7, raw/system-design/bff-keycloak-authn-trust-links-pattern.md#9]
 evidence: [討論結論, 示意]
-related: [identity-and-access, oauth-oidc, mcp-server-auth, gateway-authn-service-authz, pass-by-reference]
+related: [identity-and-access, oauth-oidc, mcp-server-auth, gateway-authn-service-authz, pass-by-reference, every-layer-authn-authz]
 status: active
 created: 2026-11-29
-last_dreamed: 2026-11-29
-review_count: 0
-next_review: 2026-12-06
+last_dreamed: 2026-12-13
+review_count: 1
+next_review: 2026-12-20
 ---
 # BFF 保管 token 與分段信任（BFF token handler）
 
@@ -57,3 +57,4 @@ next_review: 2026-12-06
 - [[mcp-server-auth]]：同一套原則投射到 MCP
 - [[gateway-authn-service-authz]]：AuthN 集中、AuthZ 在服務
 - [[pass-by-reference]]：只給 handle 不給內容
+- [[every-layer-authn-authz]]：多層授權成為使用者決定

@@ -9,9 +9,9 @@ evidence: [原文, 我的判斷, 討論結論]
 related: [agent-harness-design, pass-by-reference, single-writer, agent-system-memory-layers, skill-state-x-event-log-current-state, skill-state-x-scheduled-task-modes]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-29
-review_count: 1
-next_review: 2026-12-06
+last_dreamed: 2026-12-13
+review_count: 2
+next_review: 2026-12-27
 ---
 # SKILL.state（結構化狀態取代歷史）
 

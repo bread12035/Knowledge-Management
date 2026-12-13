@@ -9,9 +9,9 @@ evidence: [討論結論, 示意]
 related: [single-source-of-truth, event-log-current-state, idempotent-consumer, agent-memory-x-medallion-architecture]
 status: active
 created: 2026-11-29
-last_dreamed: 2026-11-29
-review_count: 0
-next_review: 2026-12-06
+last_dreamed: 2026-12-13
+review_count: 1
+next_review: 2026-12-20
 ---
 # Medallion 分層（Medallion architecture）
 

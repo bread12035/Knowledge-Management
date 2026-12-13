@@ -6,7 +6,7 @@ summary: 檢索方法的差別在關係何時建；實務上 SQL 縮範圍、摘
 domains: [system-design]
 sources: [raw/system-design/rag-methods-comparison.md#怎麼讀, raw/system-design/rag-methods-comparison.md#摘要分層, raw/system-design/rag-methods-comparison.md#查詢流程, raw/system-design/structured-rag-golden-eval-hexagonal-pattern.md#Why, raw/system-design/postgres-sag-alias-golden-eval-pattern.md#為什麼採用這些技術, raw/system-design/pagerduty-escalation-chatops-runbook-pattern.md#業界範例, raw/ai-new-tech/contextualize-faq-index-plan.md#5, raw/ai-new-tech/reflection-qa-qq-retrieval-rerank-evaluator-plan.md#5]
 evidence: [原文, 討論結論, 第三方, 我的判斷]
-related: [hybrid-search-rrf, event-log-current-state, postgres-hub, golden-regression-gate, deterministic-over-llm, llm-wiki-x-knowledge-retrieval-design, ontology-knowledge-graph-x-knowledge-retrieval-design, contextual-chunk-index, reflection-qa, rerank-strategies]
+related: [hybrid-search-rrf, event-log-current-state, postgres-hub, golden-regression-gate, deterministic-over-llm, llm-wiki-x-knowledge-retrieval-design, ontology-knowledge-graph-x-knowledge-retrieval-design, contextual-chunk-index, reflection-qa, rerank-strategies, dimension-reduction]
 status: active
 created: 2026-11-18
 last_dreamed: 2026-11-29
@@ -61,3 +61,4 @@ next_review: 2026-12-06
 - [[contextual-chunk-index]]：寫入時為 chunk 補 context 與常問問題
 - [[reflection-qa]]：把文件改寫成 QA，當 Q-Q 檢索索引與評測資料
 - [[rerank-strategies]]：pointwise / pairwise / listwise 重排
+- [[dimension-reduction]]：向量降維與 similarity dilution

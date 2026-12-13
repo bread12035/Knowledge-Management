@@ -4,14 +4,14 @@ title: 悲觀鎖與其他並行寫入選擇（Pessimistic lock）
 type: concept
 summary: 先鎖再做讓後到者等待；和樂觀鎖的差別只在衝突何時處理，重做昂貴時選悲觀鎖或 single writer queue
 domains: [system-design]
-sources: [raw/system-design/pessimistic-lock-vs-occ-cas-comparison.md#1, raw/system-design/pessimistic-lock-vs-occ-cas-comparison.md#4, raw/system-design/pessimistic-lock-vs-occ-cas-comparison.md#5, raw/system-design/price-watch-tiered-fetch-cas-outbox-freshness-pattern.md#Why, raw/system-design/seat-hold-cas-timingwheel-outbox-ticketing-pattern.md#為什麼採用這些技術]
+sources: [raw/system-design/pessimistic-lock-vs-occ-cas-comparison.md#1, raw/system-design/pessimistic-lock-vs-occ-cas-comparison.md#4, raw/system-design/pessimistic-lock-vs-occ-cas-comparison.md#5, raw/system-design/price-watch-tiered-fetch-cas-outbox-freshness-pattern.md#Why, raw/system-design/seat-hold-cas-timingwheel-outbox-ticketing-pattern.md#為什麼採用這些技術, raw/system-design/pessimistic-lock-vs-occ-cas-comparison.md#4]
 evidence: [討論結論]
-related: [lease-reaper, reliable-event-processing, optimistic-concurrency-x-pessimistic-lock, seat-hold, worker-pool-claim]
+related: [lease-reaper, reliable-event-processing, optimistic-concurrency-x-pessimistic-lock, seat-hold, worker-pool-claim, partition-by-key]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-12-06
-review_count: 1
-next_review: 2026-12-13
+last_dreamed: 2026-12-13
+review_count: 0
+next_review: 2026-12-20
 ---
 # 悲觀鎖與其他並行寫入選擇（Pessimistic lock）
 
@@ -33,6 +33,7 @@ next_review: 2026-12-13
 | 重做很貴 | 悲觀鎖或 single writer queue |
 | 持有者可能掛掉 | 悲觀鎖 + lease |
 | 讀多寫少 | read-write lock 或樂觀鎖 |
+| 同一 key 事件多、順序重要、已有分區訊息系統 | Partition by key |
 
 - Single writer queue：所有寫入排一條隊由一個 worker 處理，沒有衝突也不用鎖 {討論結論}
 - Merge：發現過期時合併雙方改動，不整個重做（像 Git three-way merge）{討論結論}
@@ -48,3 +49,4 @@ next_review: 2026-12-13
 - [[reliable-event-processing]]：並行寫入在事件處理中的位置
 - [[optimistic-concurrency-x-pessimistic-lock]]：跨領域：樂觀鎖與悲觀鎖怎麼選，重做成本是關鍵
 - [[worker-pool-claim]]：不持鎖呼叫外部 API，改用中間狀態 + CAS + fencing token
+- [[partition-by-key]]：第三種做法：讓衝突不發生

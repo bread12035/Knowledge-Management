@@ -6,12 +6,12 @@ summary: worker 管訊息傳輸與 ack/nack，monitor 只做業務判斷，commo
 domains: [system-design]
 sources: [raw/system-design/scanner-executor-timingwheel-nooa-pattern.md#合併概念, raw/system-design/webhook-idempotent-worker-outbox-pattern.md#合併的概念, raw/system-design/structured-rag-golden-eval-hexagonal-pattern.md#業界經典範例, raw/system-design/data-freshness-watchdog-scanner-marker-golden-pattern.md#為什麼採用這些技術]
 evidence: [使用者決定, 討論結論]
-related: [reliable-event-processing, gateway-authn-service-authz, event-driven-timer, golden-regression-gate]
+related: [reliable-event-processing, gateway-authn-service-authz, event-driven-timer, golden-regression-gate, state-machine-ownership]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-29
-review_count: 1
-next_review: 2026-12-06
+last_dreamed: 2026-12-13
+review_count: 2
+next_review: 2026-12-27
 ---
 # 使用者的專案分層：common / worker / monitor / helper
 
@@ -38,3 +38,4 @@ next_review: 2026-12-06
 - [[gateway-authn-service-authz]]：worker 之前的驗證層
 - [[event-driven-timer]]：Executor 觸發後交給 monitor
 - [[golden-regression-gate]]：port 讓核心邏輯可用固定案例回歸
+- [[state-machine-ownership]]：seam、adapter 與模組邊界的案例

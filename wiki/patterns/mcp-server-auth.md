@@ -6,7 +6,7 @@ summary: MCP server 是 OAuth resource server：只驗 token 不發 token、檢�
 domains: [system-design]
 sources: [raw/system-design/mcp-authn-architecture-and-server-build-pattern.md#1, raw/system-design/mcp-authn-architecture-and-server-build-pattern.md#2, raw/system-design/mcp-authn-architecture-and-server-build-pattern.md#4, raw/system-design/mcp-authn-architecture-and-server-build-pattern.md#5, raw/system-design/mcp-authn-architecture-and-server-build-pattern.md#6, raw/system-design/mcp-authn-architecture-and-server-build-pattern.md#7, raw/system-design/mcp-authn-architecture-and-server-build-pattern.md#8, raw/system-design/bff-keycloak-authn-trust-links-pattern.md#8, raw/system-design/authn-authz-every-layer-verifies-decision.md#2]
 evidence: [官方文件, 討論結論, 使用者決定]
-related: [identity-and-access, bff-token-handler, oauth-oidc, gateway-authn-service-authz, deterministic-over-llm, dreaming-x-web-content-acquisition, every-layer-authn-authz]
+related: [identity-and-access, bff-token-handler, oauth-oidc, gateway-authn-service-authz, deterministic-over-llm, dreaming-x-web-content-acquisition, every-layer-authn-authz, ontology-guided-query-x-mcp-server-auth]
 status: active
 created: 2026-11-29
 last_dreamed: 2026-12-06
@@ -55,3 +55,4 @@ next_review: 2026-12-13
 - [[deterministic-over-llm]]：授權由程式決定，不交給 LLM
 - [[dreaming-x-web-content-acquisition]]：跨領域：LLM 讀不可信文字時縮小權限
 - [[every-layer-authn-authz]]：採用本設計的使用者決定
+- [[ontology-guided-query-x-mcp-server-auth]]：跨領域：Palantir 的受限工具

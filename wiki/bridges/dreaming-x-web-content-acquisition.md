@@ -6,12 +6,12 @@ summary: 兩邊都讓 agent 讀不受控的文字；共同對策是當資料不�
 domains: [ai-new-tech, system-design]
 sources: [raw/ai-new-tech/anthropic-agent-memory-guide.md#8.3, raw/ai-new-tech/anthropic-agent-memory-guide.md#8.8, raw/system-design/web-fetch-crawler-api-browser-agent-comparison.md#6, raw/system-design/web-fetch-crawler-api-browser-agent-comparison.md#5.3, raw/system-design/web-fetch-crawler-api-browser-agent-comparison.md#8, raw/system-design/earnings-pre-earnings-gcp-to-onprem-handover-pattern.md#確認清單, raw/system-design/webhook-idempotent-worker-outbox-pattern.md#Why, raw/system-design/mcp-authn-architecture-and-server-build-pattern.md#2, raw/system-design/mcp-authn-architecture-and-server-build-pattern.md#8]
 evidence: [Cookbook, 官方文件, 討論結論, 我的判斷]
-related: [dreaming, web-content-acquisition, injected-context, gateway-authn-service-authz, km-dreaming-design, mcp-server-auth]
+related: [dreaming, web-content-acquisition, injected-context, gateway-authn-service-authz, km-dreaming-design, mcp-server-auth, ontology-guided-query-x-mcp-server-auth]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-29
-review_count: 0
-next_review: 2026-12-06
+last_dreamed: 2026-12-13
+review_count: 1
+next_review: 2026-12-20
 ---
 # Dreaming 的不可信 transcript ↔ Agent 上網的不可信網頁
 
@@ -52,3 +52,4 @@ next_review: 2026-12-06
 - [[gateway-authn-service-authz]]：入口驗證
 - [[km-dreaming-design]]：本 repo 的做法
 - [[mcp-server-auth]]：LLM 透過 tool 存取資料時的授權
+- [[ontology-guided-query-x-mcp-server-auth]]：LLM 只透過受限工具碰資料
