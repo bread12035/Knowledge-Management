@@ -3,19 +3,29 @@ source_project: AI new tech & studies
 source_file: claude/coding-factory-flow-pattern.md
 title: Coding Factory 流程：8 步與 Step 8 之後的頁面
 first_exported: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-19
 ---
 ---
 name: coding-factory-flow-pattern
 aliases: [Coding Factory 8 步, Requirement Clarification, pm-factory, factory.py, Step 1 到 Step 8, Code 頁, Code Review with Eng., Error Analysis 頁, Handoff pack, 8 steps]
 date: 2026-12-10
-sources: [https://claude.ai/code/session_01BNEgqArdZwYzpqB7RCbgAV, https://github.com/bread12035/project-management-services-cowork-fast-deployment/commit/b8f08c9]
-related: [[pm-agent-design-pattern]], [[pm-agent-bridge-map-cheatsheet]], [[acceptance-criteria-concepts]], [[error-analysis-and-red-team-pattern]], [[eval-standard-setting-pattern]], [[Agent 七種 Orchestration Pattern 整理]]
+updated: [2026-12-15 加上「後續變更」一節：commit 13c45d2 改了 Step 3、4、6、8、PR 卡片時機與 code-verify。下面的 8 步表仍是 b8f08c9 的舊版]
+sources: [https://claude.ai/code/session_01BNEgqArdZwYzpqB7RCbgAV, https://github.com/bread12035/project-management-services-cowork-fast-deployment/commit/b8f08c9, https://github.com/bread12035/project-management-services-cowork-fast-deployment/commit/13c45d2]
+related: [[software-factory-skills-cheatsheet]], [[pm-agent-design-pattern]], [[pm-agent-bridge-map-cheatsheet]], [[acceptance-criteria-concepts]], [[error-analysis-and-red-team-pattern]], [[eval-standard-setting-pattern]], [[Agent 七種 Orchestration Pattern 整理]]
 ---
 
 # Coding Factory 流程：8 步與 Step 8 之後的頁面
 
 來源是 repo 的 `pm-factory/SKILL.md`、`references/step-protocol.md`、`references/code-pages.md`、`instruction.md`、`pm/config.json`。版本 commit `b8f08c9`。沒有執行腳本。設計原則（P1–P15）與 skill 表在 [[pm-agent-design-pattern]]。
+
+## 後續變更（commit 13c45d2，2026-12-15）
+
+下面的表與例子是 `b8f08c9` 的版本。現在的差異如下。完整對照在 [[software-factory-skills-cheatsheet]]。
+
+- `[決定]` Step 4、6、8 不再引用 skill。Step 4、6 用 spec template，章節對齊 `plan.md`。
+- `[決定]` Step 3 的驗收標準改用 `set-acceptance-criteria` 的格式：id `F01`／`S01`，加 `steps`、`checker`、`rubric`、`from`。`feature_list.json` 是只含已認可條目的陣列。缺欄位時 `done` 被擋。
+- `[決定]` `code-start` 的 todo 要先在 repo 寫 `docs/plan.md`，並複製 `feature_list.json` 到 `docs/`。
+- `[決定]` PR 卡片在 `code-verify` 通過後才出。`code-verify` 多 `lint` 欄位。
 
 ## 一句話版本
 
