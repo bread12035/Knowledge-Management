@@ -6,6 +6,12 @@
       "note": "notes/ai-new-tech/ab-test-ai-evaluation-guide.note.md",
       "sha256": "4807847284de64c54bcc5e95f5d1f1ca0af1b6ad2155d9911105073e808c501e"
     },
+    "raw/ai-new-tech/acceptance-criteria-concepts.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-20",
+      "note": "notes/ai-new-tech/acceptance-criteria-concepts.note.md",
+      "sha256": "057659173c3da4fafec6d4efd0f5491c5d45389f3744f777042f962ebaad120e"
+    },
     "raw/ai-new-tech/agent-evaluation-harness-2-ab-test-guide.md": {
       "failures": 0,
       "ingested_at": "2026-11-18",
@@ -29,6 +35,12 @@
       "ingested_at": "2026-12-13",
       "note": "notes/ai-new-tech/bootstrap-and-question-difficulty-distribution.note.md",
       "sha256": "b58ccfa0d486418256491bc67e4b27fd774096102f6239fb3082536c794abeae"
+    },
+    "raw/ai-new-tech/coding-factory-flow-pattern.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-20",
+      "note": "notes/ai-new-tech/coding-factory-flow-pattern.note.md",
+      "sha256": "551b609a549836b38dba371e880dd54a8cc877987c4fedf230c4aec398bba618"
     },
     "raw/ai-new-tech/contextualize-faq-index-plan.md": {
       "failures": 0,
@@ -54,6 +66,24 @@
       "note": "notes/ai-new-tech/ensemble-methods-bias-variance.note.md",
       "sha256": "e361f7b04d0926422be09e2e6172a07ba99a2de52c0f076036b8e9bc89638142"
     },
+    "raw/ai-new-tech/error-analysis-and-red-team-pattern.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-20",
+      "note": "notes/ai-new-tech/error-analysis-and-red-team-pattern.note.md",
+      "sha256": "4c780eac8ea5251f2c0a21f613c3de0f640df0d639fa33be86e4dbf435917ef1"
+    },
+    "raw/ai-new-tech/eval-criteria-and-checkers-cheatsheet.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-20",
+      "note": "notes/ai-new-tech/eval-criteria-and-checkers-cheatsheet.note.md",
+      "sha256": "9ab55dd77776b1da017869c08e8cc2a56d748eaf511b9f84995562210f2db393"
+    },
+    "raw/ai-new-tech/eval-standard-setting-pattern.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-20",
+      "note": "notes/ai-new-tech/eval-standard-setting-pattern.note.md",
+      "sha256": "a534b65de897de43c06960d6fea5e602d5b476ea35d2a6c42ec49354646fb9fb"
+    },
     "raw/ai-new-tech/evaluator-reflection-qa-few-shot-plan.md": {
       "failures": 0,
       "ingested_at": "2026-11-29",
@@ -65,6 +95,12 @@
       "ingested_at": "2026-11-18",
       "note": "notes/ai-new-tech/hakka-agent-system-reference.note.md",
       "sha256": "41c6ab110a6c8cc0b41c82f07b982ab0358a640924809a79e0bb0062804aacea"
+    },
+    "raw/ai-new-tech/meta-harness-vs-harness2-comparison.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-20",
+      "note": "notes/ai-new-tech/meta-harness-vs-harness2-comparison.note.md",
+      "sha256": "3fe7ebae1b9f6a40176c244e918cb0e34559e7bb8e4dfd20b2dacbef950044e1"
     },
     "raw/ai-new-tech/model-evals-product-evals.md": {
       "failures": 0,
@@ -90,6 +126,18 @@
       "note": "notes/ai-new-tech/paired-test-guide.note.md",
       "sha256": "7935529f402ec30a621a78ad82c9214b333870dd6567a0d818cf2ba47a24c15b"
     },
+    "raw/ai-new-tech/pm-agent-bridge-map-cheatsheet.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-20",
+      "note": "notes/ai-new-tech/pm-agent-bridge-map-cheatsheet.note.md",
+      "sha256": "4c9d2eea99ed5c9851c5b99b438421b0c2f7cf0878095790a7748bb714a3be53"
+    },
+    "raw/ai-new-tech/pm-agent-design-pattern.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-20",
+      "note": "notes/ai-new-tech/pm-agent-design-pattern.note.md",
+      "sha256": "72c5ec3e09e489fdc4127085d5582ec7cac0ad5ace0a2b6d42b7f81d5c1eb773"
+    },
     "raw/ai-new-tech/pointwise-pairwise-two-layer-check-design.md": {
       "failures": 0,
       "ingested_at": "2026-12-06",
@@ -102,6 +150,12 @@
       "note": "notes/ai-new-tech/reflection-qa-qq-retrieval-rerank-evaluator-plan.note.md",
       "sha256": "c06aeb6c61768c5f2853b79b4bc7c39882dbaa98b9435b5662d3eccec5a2dea7"
     },
+    "raw/ai-new-tech/regression-tasks-vs-test-set-concepts.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-20",
+      "note": "notes/ai-new-tech/regression-tasks-vs-test-set-concepts.note.md",
+      "sha256": "8d6473bcecb76d16ce503cc800fb3c14fc532c90f46076cd83b2d3c6a16df084"
+    },
     "raw/ai-new-tech/rerank-pointwise-pairwise-listwise.md": {
       "failures": 0,
       "ingested_at": "2026-12-06",
@@ -113,6 +167,12 @@
       "ingested_at": "2026-11-18",
       "note": "notes/ai-new-tech/structure-of-agent-system.note.md",
       "sha256": "6e74d88e158e796c3a0f74b510b921816479e0dd6e5d4f82cbd273d818ba11c9"
+    },
+    "raw/system-design/asyncio-vs-multi-thread-io-bound-service-comparison.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-20",
+      "note": "notes/system-design/asyncio-vs-multi-thread-io-bound-service-comparison.note.md",
+      "sha256": "0d01b99c8d13d3ac3a98e3694696882b6c17861f92e2ba88d4b5e5f4b497b41b"
     },
     "raw/system-design/authn-authz-every-layer-verifies-decision.md": {
       "failures": 0,
@@ -234,6 +294,12 @@
       "note": "notes/system-design/earnings-video2text-gcp-to-onprem-handover-pattern.note.md",
       "sha256": "058927157120aab022bfe50793cdd974967fe930f84b775173c04b849980c482"
     },
+    "raw/system-design/event-trigger-cronjob-vs-db-polling-notify-deadline-comparison.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-20",
+      "note": "notes/system-design/event-trigger-cronjob-vs-db-polling-notify-deadline-comparison.note.md",
+      "sha256": "c42dfd728d11741b1f8dcaacf4864a58c0b61b1116b665ee0eb1d3ecef725aa3"
+    },
     "raw/system-design/flash-sale-scheduled-release-pointer-saga-rollback-pattern.md": {
       "failures": 0,
       "ingested_at": "2026-11-22",
@@ -252,11 +318,23 @@
       "note": "notes/system-design/http-api-vs-html-curl-cloudflare-bot-policy.note.md",
       "sha256": "e84fe8bc63eb0866216a747cddb5ca5f92e1e39c826d1faebdec640f504d1dd7"
     },
+    "raw/system-design/interface-protocol-concepts-jinja-openapi-graphql-mcp-a2a.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-20",
+      "note": "notes/system-design/interface-protocol-concepts-jinja-openapi-graphql-mcp-a2a.note.md",
+      "sha256": "a1806376bd07a5a574ad60381e9e95c6aa47820f5f4381c89dc9924a61936584"
+    },
     "raw/system-design/k8s-pvc-shared-model-mount-concepts.md": {
       "failures": 0,
       "ingested_at": "2026-12-13",
       "note": "notes/system-design/k8s-pvc-shared-model-mount-concepts.note.md",
       "sha256": "2e4d6a37cc98ccb88c125f575897fb8ddea4dda6c19263af5cb035ce1b7df388"
+    },
+    "raw/system-design/lost-update-lock-vs-version-check-single-pod-pattern.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-20",
+      "note": "notes/system-design/lost-update-lock-vs-version-check-single-pod-pattern.note.md",
+      "sha256": "cdd3efc8048d5c96b21c7524cf59f2e44278508e511f833c2de580cc32b00b46"
     },
     "raw/system-design/mcp-authn-architecture-and-server-build-pattern.md": {
       "failures": 0,
@@ -408,6 +486,12 @@
       "note": "notes/system-design/versioned-write-gcs-generation-precondition-pattern.note.md",
       "sha256": "27d1f924dbf1a6018e9b33f609213b258fc5230a5dd6a7f45830555ad2373e88"
     },
+    "raw/system-design/wal-write-ahead-log-vs-ssot-comparison.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-20",
+      "note": "notes/system-design/wal-write-ahead-log-vs-ssot-comparison.note.md",
+      "sha256": "3a6433993c299a6dc422a191f6b73c6d5b0460e6a0e69b45f626677a3f500521"
+    },
     "raw/system-design/web-fetch-crawler-api-browser-agent-comparison.md": {
       "failures": 0,
       "ingested_at": "2026-11-18",
@@ -419,6 +503,12 @@
       "ingested_at": "2026-11-18",
       "note": "notes/system-design/webhook-idempotent-worker-outbox-pattern.note.md",
       "sha256": "c717a3983947a4adbf6933c8090c7983ff1232b652d66c4db3848c800315bb36"
+    },
+    "raw/system-design/webhook-vs-cronjob-polling-vs-scanner-executor-downstream-comparison.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-20",
+      "note": "notes/system-design/webhook-vs-cronjob-polling-vs-scanner-executor-downstream-comparison.note.md",
+      "sha256": "dd229ec1395921fe3dc8871b777aa660a7c40795bf1f164f0bfca64d4b41236e"
     }
   },
   "version": 1

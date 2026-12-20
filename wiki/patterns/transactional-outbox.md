@@ -6,7 +6,7 @@ summary: 業務變更與要發出的事件寫進同一個 DB transaction，再�
 domains: [system-design]
 sources: [raw/system-design/transactional-outbox-lease-reaper-idempotent-consumer-pattern.md#使用場景, raw/system-design/price-watch-tiered-fetch-cas-outbox-freshness-pattern.md#Why, raw/system-design/saga-outbox-idempotent-escalation-checkout-pattern.md#4, raw/system-design/dunning-retry-webhook-idempotent-timingwheel-pattern.md#4, raw/system-design/case-study-3c-recycling-service-transactional-outbox-two-infra-update-at-the-same-time.md#3, raw/system-design/case-study-3c-recycling-service-transactional-outbox-two-infra-update-at-the-same-time.md#4, raw/system-design/case-study-3c-recycling-service-transactional-outbox-two-infra-update-at-the-same-time.md#5, raw/system-design/case-study-3c-recycling-service-transactional-outbox-two-infra-update-at-the-same-time.md#7, raw/system-design/case-study-3c-recycling-service-database-schema-design.md#5]
 evidence: [討論結論, 我的判斷]
-related: [reliable-event-processing, idempotent-consumer, lease-reaper, saga-compensation, event-vs-api, trigger-audit-log]
+related: [reliable-event-processing, idempotent-consumer, lease-reaper, saga-compensation, event-vs-api, trigger-audit-log, downstream-trigger-modes]
 status: active
 created: 2026-11-18
 last_dreamed: 2026-12-13
@@ -49,3 +49,4 @@ next_review: 2026-12-20
 - [[saga-compensation]]：每一步都用 outbox
 - [[event-vs-api]]：何時需要 outbox、何時狀態本身就是事件
 - [[trigger-audit-log]]：同一個 transaction 的稽查表
+- [[downstream-trigger-modes]]：webhook 從 outbox 由 relay 送出

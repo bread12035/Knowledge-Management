@@ -9,9 +9,9 @@ evidence: [原文, 官方文件, Cookbook, 我的判斷]
 related: [agent-memory, llm-wiki, injected-context, single-writer, pass-by-reference, km-dreaming-design, harness2, dreaming-x-web-content-acquisition]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-29
-review_count: 2
-next_review: 2026-12-13
+last_dreamed: 2026-12-20
+review_count: 3
+next_review: 2027-01-19
 ---
 # Dreaming（記憶整合）
 
@@ -44,3 +44,7 @@ next_review: 2026-12-13
 - [[harness2]]：另一種「事後回顧、存下有效教訓」的機制
 - [[km-dreaming-design]]：這個知識庫的 dreaming 設計
 - [[dreaming-x-web-content-acquisition]]：跨領域：不可信輸入的共同對策
+- [[llm-wiki]]：dreaming 建立與維護的 wiki
+- [[injected-context]]：把關鍵筆記提升到常駐層
+- [[single-writer]]：聚焦的本質是並行寫入衝突
+- [[pass-by-reference]]：任務只傳路徑

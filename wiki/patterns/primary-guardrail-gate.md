@@ -4,13 +4,13 @@ title: 主指標加護欄的決策閘門（Primary metric + guardrails）
 type: pattern
 summary: 一個主指標下結論，加幾個事先定好門檻的「不能變差」指標；任何一個沒過就不採用
 domains: [ai-new-tech]
-sources: [raw/ai-new-tech/model-evals-product-evals.md#8, raw/ai-new-tech/ab-test-ai-evaluation-guide.md#2.7, raw/ai-new-tech/ab-test-ai-evaluation-guide.md#4.3, raw/ai-new-tech/paired-test-guide.md#3]
+sources: [raw/ai-new-tech/model-evals-product-evals.md#8, raw/ai-new-tech/ab-test-ai-evaluation-guide.md#2.7, raw/ai-new-tech/ab-test-ai-evaluation-guide.md#4.3, raw/ai-new-tech/paired-test-guide.md#3, raw/ai-new-tech/regression-tasks-vs-test-set-concepts.md#容易搞錯]
 evidence: [討論結論, 我的判斷, 示意]
-related: [ai-evaluation, paired-test, golden-dataset, error-analysis-loop, bootstrap-confidence-interval]
+related: [ai-evaluation, paired-test, golden-dataset, error-analysis-loop, bootstrap-confidence-interval, meta-harness, red-team-eval]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-12-13
-review_count: 2
+last_dreamed: 2026-12-20
+review_count: 0
 next_review: 2026-12-27
 ---
 # 主指標加護欄的決策閘門（Primary metric + guardrails）
@@ -35,6 +35,8 @@ next_review: 2026-12-27
 
 - 子群非劣性很難證明：ψ = 15%、margin 3 點約需 1030 題，5 點約 371 題 {討論結論}。範例 40 題子群差 −7.5%、CI −22% 到 +7%，不能證明沒變差 {示意}
 - Rule of three：n 次 0 失敗，95% 失敗率上界約 3/n；300 題 0 洩漏上界約 1%。零容忍的安全要靠系統層權限強制 {討論結論}
+- 「回歸題」有兩種定義：《Model evals & Product evals》是「已修好的 bug 題集」，Meta-Harness 文件是「本來會過的題」；寫護欄時先寫清楚是哪一種 {討論結論}
+- 小 n 的回歸題：20 題 McNemar exact，b = 2、c = 1 時 p = 1.0，分不出變差還是雜訊；p 不顯著不等於沒變差，題少時用非劣性門檻（[[meta-harness]]）{討論結論}
 - 線上 A/B 的護欄可以設嚴重惡化的停損線，但停損只止血，不宣布勝利 {討論結論}
 - 護欄太多會增加誤報，只放最重要的幾個，必要時 Bonferroni {討論結論}
 
@@ -50,3 +52,5 @@ next_review: 2026-12-27
 - [[golden-dataset]]：Red Team 與回歸題
 - [[error-analysis-loop]]：護欄沒過之後
 - [[bootstrap-confidence-interval]]：主指標的差異區間用 paired bootstrap 估
+- [[meta-harness]]：修復題、回歸題與 test set 的分工
+- [[red-team-eval]]：安全護欄的題集

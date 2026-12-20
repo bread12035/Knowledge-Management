@@ -6,7 +6,7 @@ summary: 不改模型、不需標準答案，針對單一任務 Propose-Probe-Co
 domains: [ai-new-tech]
 sources: [raw/ai-new-tech/agent-evaluation-harness-2-ab-test-guide.md#2, raw/ai-new-tech/agent-evaluation-harness-2-ab-test-guide.md#4, raw/ai-new-tech/agent-evaluation-harness-2-ab-test-guide.md#6, raw/ai-new-tech/agent-evaluation-harness-2-ab-test-guide.md#7]
 evidence: [原文, 第三方, 我的判斷]
-related: [ai-evaluation, paired-test, promotion-gate, dreaming, agent-harness-design, grader-alignment, agent-orchestration-patterns]
+related: [ai-evaluation, paired-test, promotion-gate, dreaming, agent-harness-design, grader-alignment, agent-orchestration-patterns, meta-harness]
 status: active
 created: 2026-11-18
 last_dreamed: 2026-12-06
@@ -51,3 +51,4 @@ next_review: 2026-12-20
 - [[grader-alignment]]：Harness² 沒有解決代表 User 的問題
 - [[agent-harness-design]]：被改善的對象
 - [[agent-orchestration-patterns]]：Best of N 與確認執行在多 agent 編排中的位置
+- [[meta-harness]]：有 golden dataset 時改用 Meta-Harness

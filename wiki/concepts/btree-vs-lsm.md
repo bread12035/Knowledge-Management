@@ -6,7 +6,7 @@ summary: B Tree 原地更新、偏重讀（點查與範圍查詢快、延遲穩�
 domains: [system-design]
 sources: [raw/system-design/btree-vs-lsm-tree-db-selection.md#1, raw/system-design/btree-vs-lsm-tree-db-selection.md#2, raw/system-design/btree-vs-lsm-tree-db-selection.md#3, raw/system-design/btree-vs-lsm-tree-db-selection.md#4, raw/system-design/btree-vs-lsm-tree-db-selection.md#5, raw/system-design/btree-vs-lsm-tree-db-selection.md#6, raw/system-design/btree-vs-lsm-tree-db-selection.md#7]
 evidence: [討論結論, 示意]
-related: [postgres-hub, cache-invalidation, gg-recycling-decisions]
+related: [postgres-hub, cache-invalidation, gg-recycling-decisions, write-ahead-log]
 status: active
 created: 2026-12-13
 last_dreamed: 2026-12-13
@@ -47,3 +47,4 @@ next_review: 2026-12-20
 - [[postgres-hub]]：預設一個 Postgres
 - [[cache-invalidation]]：Bloom filter 的另一個用途（擋穿透）
 - [[gg-recycling-decisions]]：案例的 DB 選型
+- [[write-ahead-log]]：LSM 寫入先進 WAL

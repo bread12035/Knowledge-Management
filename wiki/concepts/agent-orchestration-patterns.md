@@ -9,9 +9,9 @@ evidence: [演講整理, 我的判斷, 討論結論]
 related: [agent-harness-design, harness2, grader-alignment, single-writer, two-layer-judge-check, ensemble-bias-variance, agent-orchestration-patterns-x-partition-by-key]
 status: active
 created: 2026-12-06
-last_dreamed: 2026-12-06
-review_count: 0
-next_review: 2026-12-13
+last_dreamed: 2026-12-20
+review_count: 1
+next_review: 2026-12-27
 ---
 # 多 agent 的七種 orchestration pattern（Agent orchestration patterns）
 

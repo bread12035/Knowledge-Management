@@ -9,9 +9,9 @@ evidence: [討論結論, 示意]
 related: [state-machine-ownership, state-transition-authz, saga-compensation, gg-recycling-decisions, gg-recycling-case-study]
 status: active
 created: 2026-12-06
-last_dreamed: 2026-12-06
-review_count: 0
-next_review: 2026-12-13
+last_dreamed: 2026-12-20
+review_count: 1
+next_review: 2026-12-27
 ---
 # 例外是狀態機的支線（Exception as state branch）
 

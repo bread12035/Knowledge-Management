@@ -6,12 +6,12 @@ summary: 用 completion marker、commit、idempotency key 這類明確信號判�
 domains: [system-design]
 sources: [raw/system-design/trino-gateway-oidc-watermark-pattern.md#為什麼採用這些技術, raw/system-design/data-freshness-watchdog-scanner-marker-golden-pattern.md#為什麼採用這些技術, raw/system-design/webhook-idempotent-worker-outbox-pattern.md#業界經典範例]
 evidence: [使用者決定, 討論結論]
-related: [reliable-event-processing, event-driven-timer, idempotent-consumer, golden-regression-gate]
+related: [reliable-event-processing, event-driven-timer, idempotent-consumer, golden-regression-gate, downstream-trigger-modes]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-29
-review_count: 2
-next_review: 2026-12-13
+last_dreamed: 2026-12-20
+review_count: 3
+next_review: 2027-01-19
 ---
 # 用明確信號取代猜測的時間差（Completion marker）
 
@@ -40,3 +40,4 @@ next_review: 2026-12-13
 - [[event-driven-timer]]：deadline 到才檢查
 - [[idempotent-consumer]]：同一原則的單筆版
 - [[golden-regression-gate]]：watchdog 規則的回歸
+- [[downstream-trigger-modes]]：檔案到達是下游觸發的一種

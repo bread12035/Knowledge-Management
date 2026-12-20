@@ -9,9 +9,9 @@ evidence: [使用者決定, 討論結論]
 related: [reliable-event-processing, worker-monitor-split, earnings-gcp-onprem-handover, identity-and-access, bff-token-handler, mcp-server-auth, every-layer-authn-authz]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-12-06
-review_count: 0
-next_review: 2026-12-13
+last_dreamed: 2026-12-20
+review_count: 1
+next_review: 2026-12-27
 ---
 # Gateway 認證、服務授權（AuthN at gateway, AuthZ in service）
 

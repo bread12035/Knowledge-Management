@@ -6,7 +6,7 @@ summary: 把業務流程拆成模組，用存在 DB 的狀態機串起來；每�
 domains: [system-design]
 sources: [raw/system-design/case-study-3c-recycling-service-workflow-to-module-and-state.md#3, raw/system-design/case-study-3c-recycling-service-workflow-to-module-and-state.md#4, raw/system-design/case-study-3c-recycling-service-workflow-to-module-and-state.md#6, raw/system-design/case-study-3c-recycling-service-workflow-to-module-and-state.md#7, raw/system-design/case-study-3c-recycling-service-workflow-to-module-and-state.md#8, raw/system-design/case-study-3c-recycling-service-workflow-to-module-and-state.md#9, raw/system-design/case-study-3c-recycling-service-database-schema-design.md#3]
 evidence: [討論結論, 示意]
-related: [single-writer, worker-pool-claim, state-transition-authz, exception-state-branch, trigger-audit-log, event-vs-api, worker-monitor-split, gg-recycling-case-study]
+related: [single-writer, worker-pool-claim, state-transition-authz, exception-state-branch, trigger-audit-log, event-vs-api, worker-monitor-split, gg-recycling-case-study, pm-agent-system-x-state-machine-ownership]
 status: active
 created: 2026-12-06
 last_dreamed: 2026-12-13
@@ -47,3 +47,4 @@ next_review: 2026-12-20
 - [[event-vs-api]]：模組之間怎麼交接
 - [[worker-monitor-split]]：seam 與 adapter 的分層
 - [[gg-recycling-case-study]]：案例脈絡
+- [[pm-agent-system-x-state-machine-ownership]]：跨領域：PM agent 的 db 流程

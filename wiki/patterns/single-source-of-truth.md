@@ -6,7 +6,7 @@ summary: 只有一個地方可以編輯，其他都是單向產生、可重建�
 domains: [system-design]
 sources: [raw/system-design/single-source-of-truth-postgres-gcs-release-pattern.md#Part 1, raw/system-design/single-source-of-truth-postgres-gcs-release-pattern.md#Part 2, raw/system-design/onprem-to-gcp-traffic-flow-dns-proxy-gateway-mesh-pattern.md#設計原因, raw/system-design/flash-sale-scheduled-release-pointer-saga-rollback-pattern.md#3, raw/system-design/flash-sale-scheduled-release-pointer-saga-rollback-pattern.md#8, raw/system-design/medallion-architecture-vs-ssot-comparison.md#Part 3:兩者比較]
 evidence: [討論結論, 我的判斷]
-related: [postgres-hub, earnings-gcp-onprem-handover, saga-compensation, event-driven-timer, medallion-architecture, cache-invalidation, versioned-write, shared-model-pvc]
+related: [postgres-hub, earnings-gcp-onprem-handover, saga-compensation, event-driven-timer, medallion-architecture, cache-invalidation, versioned-write, shared-model-pvc, write-ahead-log]
 status: active
 created: 2026-11-18
 last_dreamed: 2026-12-06
@@ -47,3 +47,4 @@ next_review: 2026-12-13
 - [[cache-invalidation]]：cache 是 DB 的可重建複本
 - [[versioned-write]]：單一 object 用條件寫入；多個 object 要一起生效就用 release + pointer
 - [[shared-model-pvc]]：MinIO 是來源，PVC 是 Pod 旁的共用副本
+- [[write-ahead-log]]：WAL 與 SSOT 層次不同

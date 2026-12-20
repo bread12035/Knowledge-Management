@@ -6,12 +6,12 @@ summary: 2026-12-02 使用者決定：每一層都自己驗收到的 token（Aut
 domains: [system-design]
 sources: [raw/system-design/authn-authz-every-layer-verifies-decision.md#1, raw/system-design/authn-authz-every-layer-verifies-decision.md#2, raw/system-design/authn-authz-every-layer-verifies-decision.md#3, raw/system-design/authn-authz-every-layer-verifies-decision.md#4, raw/system-design/authn-authz-every-layer-verifies-decision.md#5, raw/system-design/authn-authz-every-layer-verifies-decision.md#7, raw/system-design/authn-authz-every-layer-verifies-decision.md#8]
 evidence: [使用者決定, 討論結論, 示意]
-related: [gateway-authn-service-authz, mcp-server-auth, bff-token-handler, identity-and-access, state-transition-authz]
+related: [gateway-authn-service-authz, mcp-server-auth, bff-token-handler, identity-and-access, state-transition-authz, red-team-eval-x-every-layer-authn-authz]
 status: active
 created: 2026-12-06
-last_dreamed: 2026-12-06
-review_count: 0
-next_review: 2026-12-13
+last_dreamed: 2026-12-20
+review_count: 1
+next_review: 2026-12-27
 ---
 # 每一層都驗證與授權（Every layer authn/authz）
 
@@ -52,3 +52,4 @@ next_review: 2026-12-13
 - [[bff-token-handler]]：Web 版的多層 AuthZ
 - [[identity-and-access]]：主題總覽
 - [[state-transition-authz]]：在狀態轉換上落實每層檢查的案例
+- [[red-team-eval-x-every-layer-authn-authz]]：跨領域：Red Team 驗證權限強制

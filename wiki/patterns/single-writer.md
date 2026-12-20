@@ -6,12 +6,12 @@ summary: 每份資料只讓一個寫入者負責，從結構上消除並行寫�
 domains: [ai-new-tech, system-design]
 sources: [raw/ai-new-tech/anthropic-agent-memory-guide.md#6.2, raw/ai-new-tech/structure-of-agent-system.md#2, raw/ai-new-tech/structure-of-agent-system.md#6, raw/ai-new-tech/structure-of-agent-system.md#9, raw/system-design/pessimistic-lock-vs-occ-cas-comparison.md#4, raw/system-design/rag-methods-comparison.md#5]
 evidence: [原文, 我的判斷, 使用者決定, 討論結論]
-related: [optimistic-concurrency, dreaming, skill-state, km-dreaming-design, agent-harness-design, pessimistic-lock, partition-by-key]
+related: [optimistic-concurrency, dreaming, skill-state, km-dreaming-design, agent-harness-design, pessimistic-lock, partition-by-key, pm-agent-system]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-29
-review_count: 1
-next_review: 2026-12-06
+last_dreamed: 2026-12-20
+review_count: 2
+next_review: 2027-01-03
 ---
 # 單一寫入者（Single writer）
 
@@ -45,3 +45,4 @@ next_review: 2026-12-06
 - [[agent-harness-design]]：使用者 agent system 的路徑擁有者表
 - [[pessimistic-lock]]：single writer queue 是並行寫入選項之一
 - [[partition-by-key]]：依 key 分區是做到單一寫入者的方法
+- [[pm-agent-system]]：P1：所有寫入走 apply_batch()

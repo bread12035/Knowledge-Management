@@ -9,9 +9,9 @@ evidence: [使用者決定, 我的判斷, OPTIONAL, 討論結論]
 related: [dreaming, single-writer, optimistic-concurrency, memory-salience, agent-memory, injected-context, agent-memory-x-medallion-architecture, scheduled-task-modes, git-merge-strategies]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-12-02
-review_count: 0
-next_review: 2026-12-09
+last_dreamed: 2026-12-20
+review_count: 1
+next_review: 2026-12-27
 ---
 # 使用者的 dreaming 實作決定（D1–D6）與本 repo
 

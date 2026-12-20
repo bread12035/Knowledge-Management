@@ -6,7 +6,7 @@ summary: 每次狀態轉換由 DB trigger 在同一個 transaction 追加一列�
 domains: [system-design]
 sources: [raw/system-design/case-study-3c-recycling-service-audit-log.md#1, raw/system-design/case-study-3c-recycling-service-audit-log.md#2, raw/system-design/case-study-3c-recycling-service-audit-log.md#3, raw/system-design/case-study-3c-recycling-service-audit-log.md#4, raw/system-design/case-study-3c-recycling-service-audit-log.md#5, raw/system-design/case-study-3c-recycling-service-audit-log.md#6]
 evidence: [討論結論, 示意]
-related: [event-log-current-state, transactional-outbox, state-machine-ownership, state-transition-authz, gg-recycling-case-study]
+related: [event-log-current-state, transactional-outbox, state-machine-ownership, state-transition-authz, gg-recycling-case-study, write-ahead-log]
 status: active
 created: 2026-12-06
 last_dreamed: 2026-12-06
@@ -51,3 +51,4 @@ next_review: 2026-12-13
 - [[state-machine-ownership]]：trigger 同時檢查轉換表
 - [[state-transition-authz]]：actor 是驗過的身份
 - [[gg-recycling-case-study]]：案例脈絡
+- [[write-ahead-log]]：WAL 不是 audit log

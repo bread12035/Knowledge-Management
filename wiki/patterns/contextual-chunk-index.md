@@ -9,9 +9,9 @@ evidence: [討論結論, 我的判斷]
 related: [reflection-qa, hybrid-search-rrf, knowledge-retrieval-design, golden-dataset, injected-context-x-cache-invalidation, dimension-reduction]
 status: active
 created: 2026-11-29
-last_dreamed: 2026-11-29
-review_count: 0
-next_review: 2026-12-06
+last_dreamed: 2026-12-20
+review_count: 1
+next_review: 2026-12-27
 ---
 # Chunk 補 context 與常問問題（Contextual chunk index）
 

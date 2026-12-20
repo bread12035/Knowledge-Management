@@ -9,9 +9,9 @@ evidence: [討論結論]
 related: [transactional-outbox, idempotent-consumer, pubsub-delivery, state-machine-ownership, gg-recycling-decisions]
 status: active
 created: 2026-12-06
-last_dreamed: 2026-12-06
-review_count: 0
-next_review: 2026-12-13
+last_dreamed: 2026-12-20
+review_count: 1
+next_review: 2026-12-27
 ---
 # 模組交接用 API 還是 event（Event vs API）
 

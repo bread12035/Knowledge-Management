@@ -6,7 +6,7 @@ summary: 多個寫入者寫同一個 object 時，比 input version、不比較�
 domains: [system-design]
 sources: [raw/system-design/versioned-write-gcs-generation-precondition-pattern.md#1, raw/system-design/versioned-write-gcs-generation-precondition-pattern.md#3, raw/system-design/versioned-write-gcs-generation-precondition-pattern.md#4, raw/system-design/versioned-write-gcs-generation-precondition-pattern.md#5, raw/system-design/versioned-write-gcs-generation-precondition-pattern.md#6, raw/system-design/versioned-write-gcs-generation-precondition-pattern.md#8]
 evidence: [討論結論, 示意]
-related: [pessimistic-lock, optimistic-concurrency-x-pessimistic-lock, worker-pool-claim, idempotent-consumer, pubsub-delivery, single-source-of-truth]
+related: [pessimistic-lock, optimistic-concurrency-x-pessimistic-lock, worker-pool-claim, idempotent-consumer, pubsub-delivery, single-source-of-truth, lost-update]
 status: active
 created: 2026-12-06
 last_dreamed: 2026-12-06
@@ -45,3 +45,4 @@ next_review: 2026-12-13
 - [[idempotent-consumer]]：無法冪等的副作用要記 event ID
 - [[pubsub-delivery]]：重試用盡交給重送
 - [[single-source-of-truth]]：多個 object 要一起生效時改用 release + pointer
+- [[lost-update]]：單 pod 版本：lock 加 version check

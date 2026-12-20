@@ -6,12 +6,12 @@ summary: Scanner 讓排程表貼近現實，Executor 用 min-heap 或 timing whe
 domains: [system-design]
 sources: [raw/system-design/scanner-executor-timingwheel-nooa-pattern.md#Why, raw/system-design/dunning-retry-webhook-idempotent-timingwheel-pattern.md#3, raw/system-design/data-freshness-watchdog-scanner-marker-golden-pattern.md#使用場景, raw/system-design/pagerduty-escalation-chatops-runbook-pattern.md#Why, raw/system-design/flash-sale-scheduled-release-pointer-saga-rollback-pattern.md#3, raw/system-design/seat-hold-cas-timingwheel-outbox-ticketing-pattern.md#為什麼採用這些技術]
 evidence: [使用者決定, 討論結論]
-related: [reliable-event-processing, completion-marker, lease-reaper, saga-compensation, worker-monitor-split, seat-hold, single-source-of-truth]
+related: [reliable-event-processing, completion-marker, lease-reaper, saga-compensation, worker-monitor-split, seat-hold, single-source-of-truth, downstream-trigger-modes]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-12-06
-review_count: 1
-next_review: 2026-12-13
+last_dreamed: 2026-12-20
+review_count: 2
+next_review: 2027-01-03
 ---
 # Scanner + Executor 與事件驅動計時（Reconciliation loop + precise timer）
 
@@ -43,3 +43,4 @@ next_review: 2026-12-13
 - [[lease-reaper]]、[[saga-compensation]]、[[seat-hold]]：計時的應用
 - [[single-source-of-truth]]：準點觸發 release 發布
 - [[worker-monitor-split]]：觸發後的分層
+- [[downstream-trigger-modes]]：推、拉、計時三種方式的比較

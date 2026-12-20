@@ -4,14 +4,14 @@ title: Error analysis 回饋迴圈（Error analysis loop）
 type: pattern
 summary: 讀真實失敗、分類計數，再把失敗類型寫成測試並回填題庫、回歸集與 judge rubric
 domains: [ai-new-tech]
-sources: [raw/ai-new-tech/model-evals-product-evals.md#10, raw/ai-new-tech/structure-of-agent-system.md#4, raw/ai-new-tech/paired-test-guide.md#3]
+sources: [raw/ai-new-tech/model-evals-product-evals.md#10, raw/ai-new-tech/structure-of-agent-system.md#4, raw/ai-new-tech/paired-test-guide.md#3, raw/ai-new-tech/error-analysis-and-red-team-pattern.md#決定與規則]
 evidence: [討論結論, 使用者決定, 我的判斷]
-related: [ai-evaluation, golden-dataset, grader-alignment, primary-guardrail-gate, promotion-gate, agent-system-memory-layers]
+related: [ai-evaluation, golden-dataset, grader-alignment, primary-guardrail-gate, promotion-gate, agent-system-memory-layers, red-team-eval]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-29
-review_count: 2
-next_review: 2026-12-13
+last_dreamed: 2026-12-20
+review_count: 0
+next_review: 2026-12-27
 ---
 # Error analysis 回饋迴圈（Error analysis loop）
 
@@ -23,6 +23,11 @@ next_review: 2026-12-13
 - 能用 Code 判斷的失敗寫成 Code 測試，主觀的寫成 LLM judge {討論結論}
 - 輸出餵給題庫、回歸測試集、judge rubric；護欄沒過時對該子群做一次 {我的判斷}
 - 與使用者 agent system 一致：修好的失敗至少一個 eval 進回歸集；同類失敗第二次寫進 docs；證據模糊交人 {使用者決定}
+
+## 細節
+- 失敗的測試重跑 3 次，分辨「每次都失敗」與「有時失敗」{使用者決定}
+- Saturation：先用約七成案例建立分類，再用剩下的驗證是否出現新類別 {使用者決定}
+- 上線前沒有真實 trace 時，用 Red Team agent 產生失敗（[[red-team-eval]]）{討論結論}
 
 ## 在設計中怎麼用
 - 什麼情況用：上線前第一次建評估、護欄沒過、線上指標退步、paired test 的 b 格（A 對 B 錯）有案例。
@@ -40,3 +45,4 @@ next_review: 2026-12-13
 - [[primary-guardrail-gate]]：回歸題是護欄
 - [[promotion-gate]]：同類第二次才升級
 - [[agent-system-memory-layers]]：失敗記憶層
+- [[red-team-eval]]：上線前沒有失敗 trace 時的來源

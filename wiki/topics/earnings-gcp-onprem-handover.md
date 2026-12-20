@@ -6,12 +6,12 @@ summary: Event Calendar 觸發 GCP 上的 AI 處理，結果先落地 GCS，再�
 domains: [system-design]
 sources: [raw/system-design/earnings-transcript-gcp-to-onprem-handover-pattern.md#流向圖, raw/system-design/earnings-transcript-gcp-to-onprem-handover-pattern.md#設計原因, raw/system-design/earnings-video2text-gcp-to-onprem-handover-pattern.md#差異, raw/system-design/earnings-pre-earnings-gcp-to-onprem-handover-pattern.md#差異, raw/system-design/onprem-to-gcp-traffic-flow-dns-proxy-gateway-mesh-pattern.md#流向圖]
 evidence: [討論結論, 我的判斷]
-related: [gateway-authn-service-authz, single-source-of-truth, web-content-acquisition, idempotent-consumer, event-driven-timer, pubsub-delivery]
+related: [gateway-authn-service-authz, single-source-of-truth, web-content-acquisition, idempotent-consumer, event-driven-timer, pubsub-delivery, downstream-trigger-modes]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-11-29
-review_count: 2
-next_review: 2026-12-13
+last_dreamed: 2026-12-20
+review_count: 3
+next_review: 2027-01-19
 ---
 # Earnings 三條流程與 GCP ↔ on-prem 交接
 
@@ -52,3 +52,4 @@ next_review: 2026-12-13
 - [[idempotent-consumer]]：重送不重複處理
 - [[event-driven-timer]]：Event Calendar 與排程
 - [[pubsub-delivery]]：Pubsub 的重送與 dead letter，回答「重送會不會重複」的背景
+- [[downstream-trigger-modes]]：event calendar 的 crawler 與 dispatcher
