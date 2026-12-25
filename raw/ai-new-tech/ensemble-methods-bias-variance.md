@@ -3,11 +3,13 @@ source_project: AI new tech & studies
 source_file: claude/Ensemble 方法與 Bias、Variance.md
 title: Ensemble 方法與 Bias、Variance
 first_exported: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-26
 ---
 # Ensemble 方法與 Bias、Variance
 
 整理日期：2026-11-28
+updated: [2026-12-23 補充 gradient boosting 殘差例子、averaging 與 bagging 的差別；來源：gradient boosting、bagging 複習討論]
+相關 note：rag-bagging-retrieval-cascade-pattern（套用到 RAG）。
 用途：學習 ensemble（集成）的基本方案：投票、bootstrap、bagging、boosting、stacking、mixture of experts。再用 bias 與 variance 說明各方案何時有用。最後對應到 agent 寫 SQL 的情境。
 證據標記：[一般知識] 機器學習通用做法，這次沒有另外查來源；[示意] 教學用的假設數字；[已驗算] 算術已檢查；[建議] 本討論的設計建議，尚未在你的專案驗證。
 相關文件：《Rerank 三種比較方式：Pointwise、Pairwise、Listwise》（聚合時「怎麼選」）、《Model evals & Product evals》（評估）。
@@ -125,6 +127,18 @@ updated: 2026-12-05
 - **常見版本 [一般知識]：** AdaBoost（調整資料權重）、Gradient Boosting（每個新模型去擬合前一輪的殘差）。
 - **降什麼：** 主要降 bias（用很多弱模型疊出強模型）。也能降一些 variance。
 - **風險：** 不能平行。容易被雜訊資料誤導（把標錯的資料當成難題反覆學）。
+
+**Gradient boosting 小例子 [示意][已驗算]：** 每棵新樹預測 residual（殘差 = 真實值 − 預測值），輸出乘上 learning rate（學習率）後加到預測上。真實值 [10, 20, 30]，learning rate = 0.5，假設小樹剛好完全猜中 residual。
+
+| 輪次 | 預測 | residual |
+| --- | --- | --- |
+| 開始（平均值） | 20, 20, 20 | −10, 0, +10 |
+| 第 1 棵樹後 | 15, 20, 25 | −5, 0, +5 |
+| 第 2 棵樹後 | 12.5, 20, 27.5 | −2.5, 0, +2.5 |
+
+用平方誤差時，residual 正好是讓誤差下降的方向，所以叫 gradient [一般知識]。
+
+**容易搞錯：** 「3 個不同模型直接平均」叫 averaging，不算 bagging。Bagging = bootstrap 重抽資料 → 各自訓練 → 平均或投票。
 
 ### 3.5 Stacking（堆疊）
 
