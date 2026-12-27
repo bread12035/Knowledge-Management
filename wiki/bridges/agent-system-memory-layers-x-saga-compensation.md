@@ -9,9 +9,9 @@ evidence: [使用者決定, 原文, 討論結論, 我的判斷]
 related: [agent-system-memory-layers, saga-compensation, promotion-gate, event-driven-timer, worker-pool-claim]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-12-06
-review_count: 2
-next_review: 2026-12-20
+last_dreamed: 2026-12-27
+review_count: 3
+next_review: 2027-01-26
 ---
 # Agent 的 needs-human 停止 ↔ Saga 的 dead-letter 與 escalation
 

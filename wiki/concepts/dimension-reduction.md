@@ -6,7 +6,7 @@ summary: 降維在保留結構的前提下把高維向量變成少數維度；UM
 domains: [ai-new-tech]
 sources: [raw/ai-new-tech/dimension-reduction-pca-umap-lora.md#1, raw/ai-new-tech/dimension-reduction-pca-umap-lora.md#2, raw/ai-new-tech/dimension-reduction-pca-umap-lora.md#3, raw/ai-new-tech/dimension-reduction-pca-umap-lora.md#4, raw/ai-new-tech/dimension-reduction-pca-umap-lora.md#5, raw/ai-new-tech/dimension-reduction-pca-umap-lora.md#6]
 evidence: [討論結論, 我的判斷, 示意]
-related: [hybrid-search-rrf, knowledge-retrieval-design, contextual-chunk-index, injected-context-x-cache-invalidation]
+related: [hybrid-search-rrf, knowledge-retrieval-design, contextual-chunk-index, injected-context-x-cache-invalidation, vector-index-ann]
 status: active
 created: 2026-12-13
 last_dreamed: 2026-12-13
@@ -47,3 +47,4 @@ next_review: 2026-12-20
 - [[knowledge-retrieval-design]]：向量檢索的位置
 - [[contextual-chunk-index]]：同樣是寫入時預先處理的向量
 - [[injected-context-x-cache-invalidation]]：衍生資料要整批重建
+- [[vector-index-ann]]：降維後的向量索引

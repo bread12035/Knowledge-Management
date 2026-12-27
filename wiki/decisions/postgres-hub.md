@@ -6,7 +6,7 @@ summary: 規模小時一個 PostgreSQL 加 extensions 同時當 relational、向
 domains: [system-design, ai-new-tech]
 sources: [raw/system-design/postgres-hub-hybrid-search-peer-spaced-repetition-pattern.md#為什麼採用這些技術, raw/system-design/postgres-sag-alias-golden-eval-pattern.md#為什麼採用這些技術, raw/system-design/transactional-outbox-lease-reaper-idempotent-consumer-pattern.md#為什麼採用這些技術, raw/system-design/rag-methods-comparison.md#和 SAG 比較, raw/ai-new-tech/structure-of-agent-system.md#6, raw/system-design/case-study-3c-recycling-service-db-selection.md#1, raw/system-design/btree-vs-lsm-tree-db-selection.md#6]
 evidence: [使用者決定, 討論結論, 我的判斷]
-related: [lease-reaper, hybrid-search-rrf, knowledge-retrieval-design, single-source-of-truth, transactional-outbox, gg-recycling-decisions, btree-vs-lsm, build-vs-buy]
+related: [lease-reaper, hybrid-search-rrf, knowledge-retrieval-design, single-source-of-truth, transactional-outbox, gg-recycling-decisions, btree-vs-lsm, build-vs-buy, read-replica]
 status: active
 created: 2026-11-18
 last_dreamed: 2026-12-13
@@ -41,3 +41,4 @@ next_review: 2026-12-20
 - [[gg-recycling-decisions]]：案例決定主資料用 Postgres 加 `jsonb`，依賴 CAS、SKIP LOCKED、同 transaction 多表
 - [[btree-vs-lsm]]：什麼時候才需要 LSM 系
 - [[build-vs-buy]]：Postgres 能做的先用 Postgres
+- [[read-replica]]：讀變成瓶頸時的下一步

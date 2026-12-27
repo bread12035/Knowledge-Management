@@ -9,9 +9,9 @@ evidence: [討論結論, 示意]
 related: [pessimistic-lock, optimistic-concurrency-x-pessimistic-lock, worker-pool-claim, idempotent-consumer, pubsub-delivery, single-source-of-truth, lost-update]
 status: active
 created: 2026-12-06
-last_dreamed: 2026-12-06
-review_count: 0
-next_review: 2026-12-13
+last_dreamed: 2026-12-27
+review_count: 1
+next_review: 2027-01-03
 ---
 # 版本檢查加有條件寫入（Versioned conditional write）
 

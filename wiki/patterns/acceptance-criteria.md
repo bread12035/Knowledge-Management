@@ -6,7 +6,7 @@ summary: 把「做好」拆成一條條能回答 pass / fail 的句子，存成 
 domains: [ai-new-tech]
 sources: [raw/ai-new-tech/acceptance-criteria-concepts.md#為什麼需要它（why）, raw/ai-new-tech/acceptance-criteria-concepts.md#它是什麼（what）, raw/ai-new-tech/acceptance-criteria-concepts.md#怎麼運作（how）, raw/ai-new-tech/acceptance-criteria-concepts.md#決定與規則, raw/ai-new-tech/acceptance-criteria-concepts.md#容易搞錯 / 失敗診斷]
 evidence: [原文, 第三方, 使用者決定, 討論結論, 我的判斷]
-related: [eval-criteria-checkers, coding-factory-flow, agent-system-memory-layers, golden-regression-gate, ai-evaluation]
+related: [eval-criteria-checkers, coding-factory-flow, agent-system-memory-layers, golden-regression-gate, ai-evaluation, eval-rubric]
 status: active
 created: 2026-12-20
 last_dreamed: 2026-12-20
@@ -48,3 +48,4 @@ next_review: 2026-12-27
 - [[agent-system-memory-layers]]：完成的定義存在檔案
 - [[golden-regression-gate]]：通過由規則算
 - [[ai-evaluation]]：AC 回答「做好了嗎」，eval 回答「新版比舊版好嗎」
+- [[eval-rubric]]：feature list rubric 與 eval rubric 的差別

@@ -4,14 +4,14 @@ title: Paired test（成對檢定）
 type: concept
 summary: 同一題 A、B 都回答，用每題的差做檢定，扣掉題目難度的雜訊；依結果型態事先選檢定
 domains: [ai-new-tech]
-sources: [raw/ai-new-tech/paired-test-guide.md#2, raw/ai-new-tech/paired-test-guide.md#3, raw/ai-new-tech/paired-test-guide.md#5, raw/ai-new-tech/ab-test-ai-evaluation-guide.md#2.9]
-evidence: [討論結論, 示意, 我的判斷]
-related: [ai-evaluation, cuped, golden-dataset, primary-guardrail-gate, harness2, two-layer-judge-check, bootstrap-confidence-interval]
+sources: [raw/ai-new-tech/paired-test-guide.md#2, raw/ai-new-tech/paired-test-guide.md#3, raw/ai-new-tech/paired-test-guide.md#5, raw/ai-new-tech/ab-test-ai-evaluation-guide.md#2.9, raw/ai-new-tech/paired-test-flow-pattern.md#2. 流程（文字版，虛線 = 查詢）, raw/ai-new-tech/paired-test-flow-pattern.md#6. 設計理由, raw/ai-new-tech/paired-test-statistic-concepts-cheatsheet.md#怎麼運作（how）, raw/ai-new-tech/paired-test-statistic-concepts-cheatsheet.md#決定與規則]
+evidence: [討論結論, 示意, 我的判斷, 使用者決定]
+related: [ai-evaluation, cuped, golden-dataset, primary-guardrail-gate, harness2, two-layer-judge-check, bootstrap-confidence-interval, llm-judge-calibration, component-level-evals]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-12-06
-review_count: 2
-next_review: 2026-12-20
+last_dreamed: 2026-12-27
+review_count: 0
+next_review: 2027-01-03
 ---
 # Paired test（成對檢定）
 
@@ -54,6 +54,10 @@ def mcnemar_n(delta, psi, alpha=0.05, power=0.8):
 6. 檢查護欄（[[primary-guardrail-gate]]）
 7. 決策並看 b 格的退步案例，新失敗加進題庫
 
+**完整流程（四階段八步，使用者決定的畫法）**：Step 0 事先寫規則 → 1 題庫 → 2 校準 judge（[[llm-judge-calibration]]）→ 3 分段測試（[[component-level-evals]]）→ 4 配對執行 → 5 主檢定（只看 b、c）→ 6 護欄 → 7 讀不一致題並回填題庫。judge 不準時後面的分數都不可信，所以校準在前；先知道哪一段壞，再比版本 {使用者決定}{討論結論}
+
+**方法清單的決定** {使用者決定}：範圍是題庫、judge、error analysis、主檢定、護欄，加上分段測試（線上對照只列名）；新增項目必收鑑別度 / IRT、Simpson's paradox、perturbation test、process grading、Holm / BH。下一步學 item discrimination：全對或全錯的題沒有資訊 {我的判斷}
+
 **陷阱**：重複執行當獨立樣本；看完結果才挑檢定；同一文件出的多題彼此相關；反覆針對同一題庫調 prompt（離線版 peeking）；忽略 b 格 {討論結論}{我的判斷}
 
 ## 相關
@@ -64,3 +68,5 @@ def mcnemar_n(delta, psi, alpha=0.05, power=0.8):
 - [[harness2]]：Harness² 候選的驗收方法
 - [[two-layer-judge-check]]：用 McNemar 比較 judge 設計 B0 與 B3
 - [[bootstrap-confidence-interval]]：paired bootstrap 是同一個配對想法的重抽版
+- [[llm-judge-calibration]]：Step 2 校準 judge
+- [[component-level-evals]]：Step 3 分段測試

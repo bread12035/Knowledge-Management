@@ -6,7 +6,7 @@ summary: 用 hash(key) % N 把同一個 key 永遠交給同一個 worker，讓�
 domains: [system-design]
 sources: [raw/system-design/partition-by-key-hash-routing-vs-locks-comparison.md#為什麼需要它（why）, raw/system-design/partition-by-key-hash-routing-vs-locks-comparison.md#它是什麼（what）, raw/system-design/partition-by-key-hash-routing-vs-locks-comparison.md#三種做法對照, raw/system-design/partition-by-key-hash-routing-vs-locks-comparison.md#Hash 整理：兩種用途, raw/system-design/partition-by-key-hash-routing-vs-locks-comparison.md#決定與規則, raw/system-design/pessimistic-lock-vs-occ-cas-comparison.md#4]
 evidence: [討論結論, 我的判斷, 示意]
-related: [pessimistic-lock, single-writer, worker-pool-claim, versioned-write, agent-orchestration-patterns-x-partition-by-key]
+related: [pessimistic-lock, single-writer, worker-pool-claim, versioned-write, agent-orchestration-patterns-x-partition-by-key, time-ordered-id]
 status: active
 created: 2026-12-13
 last_dreamed: 2026-12-13
@@ -50,3 +50,4 @@ next_review: 2026-12-20
 - [[worker-pool-claim]]：不分區時的搶單做法
 - [[versioned-write]]：版本 hash 與條件寫入
 - [[agent-orchestration-patterns-x-partition-by-key]]：跨領域：多 agent 依 key 拆工作
+- [[time-ordered-id]]：單一 B Tree 要集中、跨機器要分散

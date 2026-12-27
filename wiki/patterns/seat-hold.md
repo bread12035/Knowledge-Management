@@ -9,9 +9,9 @@ evidence: [討論結論, 示意, 我的判斷]
 related: [pessimistic-lock, event-driven-timer, lease-reaper, transactional-outbox, idempotent-consumer, golden-regression-gate, reliable-event-processing, optimistic-concurrency-x-pessimistic-lock, worker-pool-claim]
 status: active
 created: 2026-11-22
-last_dreamed: 2026-12-06
-review_count: 1
-next_review: 2026-12-13
+last_dreamed: 2026-12-27
+review_count: 2
+next_review: 2027-01-10
 ---
 # 兩段式保留與到期釋放（Seat hold）
 

@@ -9,9 +9,9 @@ evidence: [討論結論, 示意]
 related: [event-log-current-state, transactional-outbox, state-machine-ownership, state-transition-authz, gg-recycling-case-study, write-ahead-log]
 status: active
 created: 2026-12-06
-last_dreamed: 2026-12-06
+last_dreamed: 2026-12-27
 review_count: 0
-next_review: 2026-12-13
+next_review: 2027-01-03
 ---
 # 由 DB trigger 寫的稽查紀錄（Trigger-based audit log）
 
@@ -41,7 +41,7 @@ next_review: 2026-12-13
 
 ## 在設計中怎麼用
 - 什麼情況用：付款、處置這類要可稽查的流程；要回答「誰、何時、從哪到哪、為什麼」。
-- 怎麼用：audit 表權限只給 trigger 函式；程式每個 transaction 開頭設 actor；`detail` 記變化（例 7500 → 5000）。
+- 怎麼用：audit 表權限只給 trigger 函式；程式每個 transaction 開頭設 actor；`detail` 記變化（例：出價 NT$7,500 → NT$7,000）。
 - 和 [[event-log-current-state]] 是同一個想法：明細可以算出現況，現況不能還原明細 {我的判斷}
 - 代價：邏輯分散到 DB；被拒絕的嘗試是否記在別處、保留期限未定 {討論結論}
 

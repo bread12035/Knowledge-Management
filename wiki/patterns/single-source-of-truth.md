@@ -9,9 +9,9 @@ evidence: [討論結論, 我的判斷]
 related: [postgres-hub, earnings-gcp-onprem-handover, saga-compensation, event-driven-timer, medallion-architecture, cache-invalidation, versioned-write, shared-model-pvc, write-ahead-log]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-12-06
-review_count: 1
-next_review: 2026-12-13
+last_dreamed: 2026-12-27
+review_count: 2
+next_review: 2027-01-10
 ---
 # Single source of truth 與不可變 release（SSOT + immutable release）
 

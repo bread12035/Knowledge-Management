@@ -6,12 +6,12 @@ summary: 三種 rerank 的差別是 LLM 一次看幾份文件（1、2、整串�
 domains: [ai-new-tech]
 sources: [raw/ai-new-tech/rerank-pointwise-pairwise-listwise.md#1, raw/ai-new-tech/rerank-pointwise-pairwise-listwise.md#2, raw/ai-new-tech/rerank-pointwise-pairwise-listwise.md#3, raw/ai-new-tech/rerank-pointwise-pairwise-listwise.md#4, raw/ai-new-tech/rerank-pointwise-pairwise-listwise.md#5, raw/ai-new-tech/rerank-pointwise-pairwise-listwise.md#7]
 evidence: [第三方, 討論結論, 我的判斷, 示意]
-related: [rerank-strategies-x-hybrid-search-rrf, two-layer-judge-check, grader-alignment, reflection-qa, knowledge-retrieval-design]
+related: [rerank-strategies-x-hybrid-search-rrf, two-layer-judge-check, grader-alignment, reflection-qa, knowledge-retrieval-design, recall-improvement]
 status: active
 created: 2026-12-06
-last_dreamed: 2026-12-06
-review_count: 0
-next_review: 2026-12-13
+last_dreamed: 2026-12-27
+review_count: 1
+next_review: 2027-01-03
 ---
 # Rerank 的 pointwise、pairwise、listwise（Rerank strategies）
 
@@ -46,3 +46,4 @@ next_review: 2026-12-13
 - [[grader-alignment]]：judge 的偏差
 - [[reflection-qa]]：rerank 的訓練與評測資料
 - [[knowledge-retrieval-design]]：檢索設計總覽
+- [[recall-improvement]]：rerank 之前先確保候選有進來

@@ -9,9 +9,9 @@ evidence: [原文, Cookbook, 我的判斷]
 related: [agent-memory, progressive-disclosure, dreaming, promotion-gate, injected-context-x-cache-invalidation]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-12-06
-review_count: 2
-next_review: 2026-12-20
+last_dreamed: 2026-12-27
+review_count: 3
+next_review: 2027-01-26
 ---
 # Injected context（常駐記憶層）
 

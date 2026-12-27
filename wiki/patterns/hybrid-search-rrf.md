@@ -6,12 +6,12 @@ summary: 關鍵字排名與向量排名各算一次，用 RRF 只看名次合併
 domains: [system-design]
 sources: [raw/system-design/postgres-hub-hybrid-search-peer-spaced-repetition-pattern.md#業界經典範例, raw/system-design/postgres-hub-hybrid-search-peer-spaced-repetition-pattern.md#為什麼採用這些技術, raw/system-design/postgres-sag-alias-golden-eval-pattern.md#延伸一步, raw/system-design/rrf-score-fusion-reranker-hybrid-search-concepts.md#3, raw/system-design/rrf-score-fusion-reranker-hybrid-search-concepts.md#6, raw/system-design/rrf-score-fusion-reranker-hybrid-search-concepts.md#7, raw/system-design/rrf-score-fusion-reranker-hybrid-search-concepts.md#8]
 evidence: [討論結論, 我的判斷, 示意]
-related: [knowledge-retrieval-design, postgres-hub, contextual-chunk-index, rerank-strategies-x-hybrid-search-rrf]
+related: [knowledge-retrieval-design, postgres-hub, contextual-chunk-index, rerank-strategies-x-hybrid-search-rrf, inverted-index-bm25, vector-index-ann, recall-improvement]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-12-06
-review_count: 0
-next_review: 2026-12-13
+last_dreamed: 2026-12-27
+review_count: 1
+next_review: 2027-01-03
 ---
 # Hybrid search 與 RRF（關鍵字 + 向量）
 
@@ -44,3 +44,6 @@ next_review: 2026-12-13
 - [[postgres-hub]]：兩條索引都放在 Postgres
 - [[contextual-chunk-index]]：chunk 索引與問題索引用 RRF 融合
 - [[rerank-strategies-x-hybrid-search-rrf]]：跨領域：兩階段檢索與 LLM rerank
+- [[inverted-index-bm25]]：關鍵字那一路的索引
+- [[vector-index-ann]]：向量那一路的索引
+- [[recall-improvement]]：漏文件時的補法

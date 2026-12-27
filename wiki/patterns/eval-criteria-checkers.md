@@ -6,7 +6,7 @@ summary: 標準要寫到兩位專家看同一份結果得到同一個 pass 或 f
 domains: [ai-new-tech]
 sources: [raw/ai-new-tech/eval-criteria-and-checkers-cheatsheet.md#為什麼需要它（why）, raw/ai-new-tech/eval-criteria-and-checkers-cheatsheet.md#它是什麼（what）, raw/ai-new-tech/eval-criteria-and-checkers-cheatsheet.md#checker 怎麼檢查, raw/ai-new-tech/eval-criteria-and-checkers-cheatsheet.md#容易搞錯 / 失敗診斷]
 evidence: [官方文件, 討論結論, 我的判斷, 示意]
-related: [acceptance-criteria, grader-alignment, deterministic-over-llm, two-layer-judge-check, ai-evaluation]
+related: [acceptance-criteria, grader-alignment, deterministic-over-llm, two-layer-judge-check, ai-evaluation, llm-judge-calibration, eval-rubric]
 status: active
 created: 2026-12-20
 last_dreamed: 2026-12-20
@@ -51,3 +51,5 @@ next_review: 2026-12-27
 - [[deterministic-over-llm]]：能用程式就用程式
 - [[two-layer-judge-check]]：LLM rubric 打分的兩層設計
 - [[ai-evaluation]]：在整體評估中的位置
+- [[llm-judge-calibration]]：llm_rubric checker 的校準
+- [[eval-rubric]]：完整版 rubric

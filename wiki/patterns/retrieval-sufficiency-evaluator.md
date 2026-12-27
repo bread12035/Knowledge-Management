@@ -6,7 +6,7 @@ summary: 把真實問題 Q-Q 比對到 reflection QA，借答案當預期事實�
 domains: [ai-new-tech]
 sources: [raw/ai-new-tech/evaluator-reflection-qa-few-shot-plan.md#1, raw/ai-new-tech/evaluator-reflection-qa-few-shot-plan.md#2, raw/ai-new-tech/evaluator-reflection-qa-few-shot-plan.md#3, raw/ai-new-tech/evaluator-reflection-qa-few-shot-plan.md#4, raw/ai-new-tech/evaluator-reflection-qa-few-shot-plan.md#6, raw/ai-new-tech/evaluator-reflection-qa-few-shot-plan.md#7]
 evidence: [官方文件, 原文, 討論結論, 我的判斷, 示意]
-related: [reflection-qa, grader-alignment, golden-dataset, promotion-gate, paired-test, primary-guardrail-gate, two-layer-judge-check]
+related: [reflection-qa, grader-alignment, golden-dataset, promotion-gate, paired-test, primary-guardrail-gate, two-layer-judge-check, component-level-evals]
 status: active
 created: 2026-11-29
 last_dreamed: 2026-12-13
@@ -50,3 +50,4 @@ next_review: 2026-12-20
 - [[promotion-gate]]：案例先待審
 - [[paired-test]]、[[primary-guardrail-gate]]：比較與決策
 - [[two-layer-judge-check]]：evaluator 的打分與邊界檢查設計
+- [[component-level-evals]]：retrieval 段的檢查

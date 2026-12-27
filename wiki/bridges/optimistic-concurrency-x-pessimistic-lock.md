@@ -9,9 +9,9 @@ evidence: [官方文件, 使用者決定, 討論結論, 我的判斷]
 related: [optimistic-concurrency, pessimistic-lock, single-writer, lease-reaper, km-dreaming-design, seat-hold, versioned-write, worker-pool-claim]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-12-06
-review_count: 0
-next_review: 2026-12-13
+last_dreamed: 2026-12-27
+review_count: 1
+next_review: 2027-01-03
 ---
 # 記憶庫的 content_sha256 ↔ 資料庫的悲觀鎖與 CAS
 

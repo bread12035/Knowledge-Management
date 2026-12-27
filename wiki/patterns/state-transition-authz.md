@@ -9,9 +9,9 @@ evidence: [討論結論]
 related: [every-layer-authn-authz, state-machine-ownership, trigger-audit-log, identity-and-access, gg-recycling-case-study]
 status: active
 created: 2026-12-06
-last_dreamed: 2026-12-06
-review_count: 0
-next_review: 2026-12-13
+last_dreamed: 2026-12-27
+review_count: 1
+next_review: 2027-01-03
 ---
 # 權限綁在狀態轉換上（State transition authz）
 

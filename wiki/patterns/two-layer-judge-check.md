@@ -6,12 +6,12 @@ summary: 第一層 pointwise 依 rubric 打分保留絕對尺度；只在容易�
 domains: [ai-new-tech]
 sources: [raw/ai-new-tech/pointwise-pairwise-two-layer-check-design.md#2, raw/ai-new-tech/pointwise-pairwise-two-layer-check-design.md#3, raw/ai-new-tech/pointwise-pairwise-two-layer-check-design.md#4, raw/ai-new-tech/pointwise-pairwise-two-layer-check-design.md#5, raw/ai-new-tech/pointwise-pairwise-two-layer-check-design.md#6, raw/ai-new-tech/pointwise-pairwise-two-layer-check-design.md#7, raw/ai-new-tech/pointwise-pairwise-two-layer-check-design.md#9]
 evidence: [第三方, 討論結論, 我的判斷, 示意]
-related: [grader-alignment, rerank-strategies, paired-test, golden-dataset, deterministic-over-llm, error-analysis-loop]
+related: [grader-alignment, rerank-strategies, paired-test, golden-dataset, deterministic-over-llm, error-analysis-loop, llm-judge-calibration]
 status: active
 created: 2026-12-06
-last_dreamed: 2026-12-06
-review_count: 0
-next_review: 2026-12-13
+last_dreamed: 2026-12-27
+review_count: 1
+next_review: 2027-01-03
 ---
 # Pointwise 打分加 pairwise 邊界檢查（Two-layer judge check）
 
@@ -51,3 +51,4 @@ next_review: 2026-12-13
 - [[golden-dataset]]：開發集與驗收集分開
 - [[deterministic-over-llm]]：能執行驗證就不用 LLM 判斷
 - [[error-analysis-loop]]：易錯處的來源
+- [[llm-judge-calibration]]：第一層 judge 的校準

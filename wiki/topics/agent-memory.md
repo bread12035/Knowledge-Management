@@ -9,9 +9,9 @@ evidence: [原文, 使用者決定, 我的判斷, 官方文件]
 related: [dreaming, llm-wiki, injected-context, memory-salience, optimistic-concurrency, single-writer, km-dreaming-design, agent-system-memory-layers, agent-memory-x-medallion-architecture]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-12-06
-review_count: 2
-next_review: 2026-12-20
+last_dreamed: 2026-12-27
+review_count: 3
+next_review: 2027-01-26
 ---
 # Agent memory 四層模型（Agent memory）
 

@@ -6,7 +6,7 @@ summary: WAL 是只追加的日誌，規則是先寫 WAL 才改 data page，讓 
 domains: [system-design]
 sources: [raw/system-design/wal-write-ahead-log-vs-ssot-comparison.md#Part 1:WAL, raw/system-design/wal-write-ahead-log-vs-ssot-comparison.md#Part 2:使用場景, raw/system-design/wal-write-ahead-log-vs-ssot-comparison.md#Part 4:WAL 與 SSOT 比較]
 evidence: [討論結論]
-related: [single-source-of-truth, btree-vs-lsm, trigger-audit-log, event-log-current-state, medallion-architecture]
+related: [single-source-of-truth, btree-vs-lsm, trigger-audit-log, event-log-current-state, medallion-architecture, read-replica]
 status: active
 created: 2026-12-20
 last_dreamed: 2026-12-20
@@ -46,3 +46,4 @@ next_review: 2026-12-27
 - [[trigger-audit-log]]：WAL 不是 audit log
 - [[event-log-current-state]]：只追加、可重算
 - [[medallion-architecture]]：同樣是單向、下游可重建
+- [[read-replica]]：replica 重播 primary 的 WAL

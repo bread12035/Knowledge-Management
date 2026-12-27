@@ -4,14 +4,14 @@ title: B Tree 與 LSM Tree（B-tree vs LSM-tree）
 type: concept
 summary: B Tree 原地更新、偏重讀（點查與範圍查詢快、延遲穩定，代價是隨機寫）；LSM Tree 全部順序寫、偏重寫（吞吐高，代價是讀要查多檔與背景 compaction）；沒有明確寫入瓶頸就先用 PostgreSQL
 domains: [system-design]
-sources: [raw/system-design/btree-vs-lsm-tree-db-selection.md#1, raw/system-design/btree-vs-lsm-tree-db-selection.md#2, raw/system-design/btree-vs-lsm-tree-db-selection.md#3, raw/system-design/btree-vs-lsm-tree-db-selection.md#4, raw/system-design/btree-vs-lsm-tree-db-selection.md#5, raw/system-design/btree-vs-lsm-tree-db-selection.md#6, raw/system-design/btree-vs-lsm-tree-db-selection.md#7]
+sources: [raw/system-design/btree-vs-lsm-tree-db-selection.md#1, raw/system-design/btree-vs-lsm-tree-db-selection.md#2, raw/system-design/btree-vs-lsm-tree-db-selection.md#3, raw/system-design/btree-vs-lsm-tree-db-selection.md#4, raw/system-design/btree-vs-lsm-tree-db-selection.md#5, raw/system-design/btree-vs-lsm-tree-db-selection.md#6, raw/system-design/btree-vs-lsm-tree-db-selection.md#7, raw/system-design/db-study-lsm-memtable-wal-write-path-concepts.md#怎麼運作（how）, raw/system-design/db-study-lsm-memtable-wal-write-path-concepts.md#容易搞錯]
 evidence: [討論結論, 示意]
-related: [postgres-hub, cache-invalidation, gg-recycling-decisions, write-ahead-log]
+related: [postgres-hub, cache-invalidation, gg-recycling-decisions, write-ahead-log, time-ordered-id, vector-index-ann]
 status: active
 created: 2026-12-13
-last_dreamed: 2026-12-13
+last_dreamed: 2026-12-27
 review_count: 0
-next_review: 2026-12-20
+next_review: 2027-01-03
 ---
 # B Tree 與 LSM Tree（B-tree vs LSM-tree）
 
@@ -27,6 +27,7 @@ next_review: 2026-12-20
 ## 細節
 - Compaction 把多個 SSTable 合併、每個 key 只留最新版並清掉刪除；刪除是寫 tombstone，只有合併已包含所有較舊檔時才能丟 {討論結論}
 - Size-tiered（Cassandra 預設）：大小相近湊滿就合併，寫入成本低、讀較慢、合併要暫存空間；Leveled：每層 key 範圍不重疊，讀快、資料反覆重寫所以寫入成本高 {討論結論}
+- 寫入路徑：每筆寫入先順序追加 WAL、再進 memtable；memtable 滿了整批順序寫成 SSTable、刪掉舊 WAL、換新 memtable。兩種硬碟寫入都是順序寫，所以寫入快；WAL 防的是記憶體資料在當機時消失，不是防硬碟寫入失敗（[[write-ahead-log]]）{討論結論}
 
 | | B Tree | LSM Tree |
 | --- | --- | --- |
@@ -48,3 +49,5 @@ next_review: 2026-12-20
 - [[cache-invalidation]]：Bloom filter 的另一個用途（擋穿透）
 - [[gg-recycling-decisions]]：案例的 DB 選型
 - [[write-ahead-log]]：LSM 寫入先進 WAL
+- [[time-ordered-id]]：B Tree 主鍵用時間有序 ID
+- [[vector-index-ann]]：B Tree 不能做向量近鄰查詢

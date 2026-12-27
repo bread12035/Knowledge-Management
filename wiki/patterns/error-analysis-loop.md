@@ -4,14 +4,14 @@ title: Error analysis 回饋迴圈（Error analysis loop）
 type: pattern
 summary: 讀真實失敗、分類計數，再把失敗類型寫成測試並回填題庫、回歸集與 judge rubric
 domains: [ai-new-tech]
-sources: [raw/ai-new-tech/model-evals-product-evals.md#10, raw/ai-new-tech/structure-of-agent-system.md#4, raw/ai-new-tech/paired-test-guide.md#3, raw/ai-new-tech/error-analysis-and-red-team-pattern.md#決定與規則]
-evidence: [討論結論, 使用者決定, 我的判斷]
-related: [ai-evaluation, golden-dataset, grader-alignment, primary-guardrail-gate, promotion-gate, agent-system-memory-layers, red-team-eval]
+sources: [raw/ai-new-tech/model-evals-product-evals.md#10, raw/ai-new-tech/structure-of-agent-system.md#4, raw/ai-new-tech/paired-test-guide.md#3, raw/ai-new-tech/error-analysis-and-red-team-pattern.md#決定與規則, raw/ai-new-tech/ai-evals-error-analysis-concepts.md#怎麼運作（how）, raw/ai-new-tech/ai-evals-error-analysis-concepts.md#和 `fail-cases-error-analysis` skill 的關係, raw/ai-new-tech/ai-evals-error-analysis-concepts.md#容易搞錯 / 失敗診斷]
+evidence: [討論結論, 使用者決定, 我的判斷, 第三方]
+related: [ai-evaluation, golden-dataset, grader-alignment, primary-guardrail-gate, promotion-gate, agent-system-memory-layers, red-team-eval, eval-rubric]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-12-20
+last_dreamed: 2026-12-27
 review_count: 0
-next_review: 2026-12-27
+next_review: 2027-01-03
 ---
 # Error analysis 回饋迴圈（Error analysis loop）
 
@@ -27,6 +27,9 @@ next_review: 2026-12-27
 ## 細節
 - 失敗的測試重跑 3 次，分辨「每次都失敗」與「有時失敗」{使用者決定}
 - Saturation：先用約七成案例建立分類，再用剩下的驗證是否出現新類別 {使用者決定}
+- 排序依三個面向：多常發生、多傷人、會不會被抓到；open coding 對沒問題的 trace 寫 PASS、先不修任何東西；去重是合併同類並保留次數，不是丟掉 {第三方}{討論結論}
+- 課程做法與 `fail-cases-error-analysis` skill 的差別：課程自己收集問題、跑 bot、讀到不再出現新類型就停在優先順序；skill 要先有失敗案例、用約七成建分類，產出測試規格（`code`、`llm_rubric`、`human`）{討論結論}
+- 每個 failure mode 接著寫成一份 [[eval-rubric]] {討論結論}
 - 上線前沒有真實 trace 時，用 Red Team agent 產生失敗（[[red-team-eval]]）{討論結論}
 
 ## 在設計中怎麼用
@@ -46,3 +49,4 @@ next_review: 2026-12-27
 - [[promotion-gate]]：同類第二次才升級
 - [[agent-system-memory-layers]]：失敗記憶層
 - [[red-team-eval]]：上線前沒有失敗 trace 時的來源
+- [[eval-rubric]]：failure mode 寫成判斷標準

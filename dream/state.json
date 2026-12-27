@@ -24,6 +24,42 @@
       "note": "notes/ai-new-tech/agent-seven-orchestration-patterns.note.md",
       "sha256": "cb80ebcf58ef7f4a0ff9e4fbceaa783faf8cc8c9d2ff9c504d124a08a7e1f7a5"
     },
+    "raw/ai-new-tech/ai-evals-component-level-concepts.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-27",
+      "note": "notes/ai-new-tech/ai-evals-component-level-concepts.note.md",
+      "sha256": "4c0ace59488a110c736c3999420dcdff89929a9ab1d52ea4dee5061708a70d62"
+    },
+    "raw/ai-new-tech/ai-evals-error-analysis-concepts.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-27",
+      "note": "notes/ai-new-tech/ai-evals-error-analysis-concepts.note.md",
+      "sha256": "fef2663550fcc882bdada54281736e80733fd4102a6d3180912cfe783093c124"
+    },
+    "raw/ai-new-tech/ai-evals-for-ai-agent-system-overview.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-27",
+      "note": "notes/ai-new-tech/ai-evals-for-ai-agent-system-overview.note.md",
+      "sha256": "622e5ddae3dd4c0062cd2acb2cd92d5051946ce7880daf6c3d47e33c170c64d9"
+    },
+    "raw/ai-new-tech/ai-evals-llm-judge-concepts.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-27",
+      "note": "notes/ai-new-tech/ai-evals-llm-judge-concepts.note.md",
+      "sha256": "4c32409cc137be74f3dbc8fe61eeac04e13c5d0c212250f310212226010f5762"
+    },
+    "raw/ai-new-tech/ai-evals-rubric-concepts.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-27",
+      "note": "notes/ai-new-tech/ai-evals-rubric-concepts.note.md",
+      "sha256": "815397274458cb8c317a9e7c0e455d035ab18885d8e7a90550e896e871a5b39e"
+    },
+    "raw/ai-new-tech/ai-evals-why-hard-to-evaluate-concepts.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-27",
+      "note": "notes/ai-new-tech/ai-evals-why-hard-to-evaluate-concepts.note.md",
+      "sha256": "82ce259afd4d0edef93e22796b09b96e0a2cf2a846c59d261071bc8036b9549a"
+    },
     "raw/ai-new-tech/anthropic-agent-memory-guide.md": {
       "failures": 0,
       "ingested_at": "2026-11-18",
@@ -96,6 +132,12 @@
       "note": "notes/ai-new-tech/hakka-agent-system-reference.note.md",
       "sha256": "41c6ab110a6c8cc0b41c82f07b982ab0358a640924809a79e0bb0062804aacea"
     },
+    "raw/ai-new-tech/hnsw-ann-vector-search-concepts.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-27",
+      "note": "notes/ai-new-tech/hnsw-ann-vector-search-concepts.note.md",
+      "sha256": "6940263edf0d0fde1579590ad614d50fad550f13c07731ce4bedfcb5d665da30"
+    },
     "raw/ai-new-tech/meta-harness-vs-harness2-comparison.md": {
       "failures": 0,
       "ingested_at": "2026-12-20",
@@ -120,11 +162,23 @@
       "note": "notes/ai-new-tech/ontology-knowledge-graph-guide.note.md",
       "sha256": "71a077c04077f4dc4cec335d130234c09f1d48f8c00c2c304d2c398ad5342263"
     },
+    "raw/ai-new-tech/paired-test-flow-pattern.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-27",
+      "note": "notes/ai-new-tech/paired-test-flow-pattern.note.md",
+      "sha256": "83e8372bf0c93e1bbc7fedc39d0048dec138aedfc21d7d99fc5f9b3ce2ca788c"
+    },
     "raw/ai-new-tech/paired-test-guide.md": {
       "failures": 0,
       "ingested_at": "2026-11-18",
       "note": "notes/ai-new-tech/paired-test-guide.note.md",
       "sha256": "7935529f402ec30a621a78ad82c9214b333870dd6567a0d818cf2ba47a24c15b"
+    },
+    "raw/ai-new-tech/paired-test-statistic-concepts-cheatsheet.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-27",
+      "note": "notes/ai-new-tech/paired-test-statistic-concepts-cheatsheet.note.md",
+      "sha256": "335470957b2ff8bb1ddc518cf797947b798684d903f3ecb62f5693ac482697c4"
     },
     "raw/ai-new-tech/pm-agent-bridge-map-cheatsheet.md": {
       "failures": 0,
@@ -269,6 +323,42 @@
       "ingested_at": "2026-11-18",
       "note": "notes/system-design/data-freshness-watchdog-scanner-marker-golden-pattern.note.md",
       "sha256": "52cfab76784000119c09b93491c367433f692f921c28f46579749f028c2597df"
+    },
+    "raw/system-design/db-study-ann-index-hnsw-vs-brute-force-vector-search-concepts.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-27",
+      "note": "notes/system-design/db-study-ann-index-hnsw-vs-brute-force-vector-search-concepts.note.md",
+      "sha256": "25ba6ef2f45e4ed040e0c53cbcc949f0bd70332af7c305b1a20fd98d18e93ac2"
+    },
+    "raw/system-design/db-study-elasticsearch-inverted-index-bm25-vector-search-concepts.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-27",
+      "note": "notes/system-design/db-study-elasticsearch-inverted-index-bm25-vector-search-concepts.note.md",
+      "sha256": "ba2f0a29240fbb7b9fff98a052c9570198b0adcd6ef947b09cb8f6d6511590b7"
+    },
+    "raw/system-design/db-study-hybrid-search-recall-improvement-methods-comparison.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-27",
+      "note": "notes/system-design/db-study-hybrid-search-recall-improvement-methods-comparison.note.md",
+      "sha256": "850e14e5d85d513d7ac6d6f263a1bd937515af5fb00b1eef05b1973742509f81"
+    },
+    "raw/system-design/db-study-lsm-memtable-wal-write-path-concepts.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-27",
+      "note": "notes/system-design/db-study-lsm-memtable-wal-write-path-concepts.note.md",
+      "sha256": "fd234d07089c4876699958036b2749529dd0632c266c2de618eff99c1f1ce377"
+    },
+    "raw/system-design/db-study-read-replica-primary-replica-read-write-splitting-pattern.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-27",
+      "note": "notes/system-design/db-study-read-replica-primary-replica-read-write-splitting-pattern.note.md",
+      "sha256": "503430e1677836ac9e256408c23b12c257a78e77c6c25d60d7ca037dcd847253"
+    },
+    "raw/system-design/db-study-uuid-random-vs-time-ordered-id-btree-comparison.md": {
+      "failures": 0,
+      "ingested_at": "2026-12-27",
+      "note": "notes/system-design/db-study-uuid-random-vs-time-ordered-id-btree-comparison.note.md",
+      "sha256": "e0a1f69ee4a23f3fe6eaa5257445623e91c69dc6436421b1a51cbaefa758d958"
     },
     "raw/system-design/dunning-retry-webhook-idempotent-timingwheel-pattern.md": {
       "failures": 0,

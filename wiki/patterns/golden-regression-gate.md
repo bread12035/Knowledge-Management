@@ -9,9 +9,9 @@ evidence: [討論結論, 我的判斷]
 related: [reliable-event-processing, knowledge-retrieval-design, worker-monitor-split, completion-marker, golden-dataset-x-golden-regression-gate, seat-hold, gg-recycling-case-study]
 status: active
 created: 2026-11-18
-last_dreamed: 2026-12-06
-review_count: 1
-next_review: 2026-12-13
+last_dreamed: 2026-12-27
+review_count: 2
+next_review: 2027-01-10
 ---
 # Golden cases 當回歸關卡（Golden regression gate）
 
