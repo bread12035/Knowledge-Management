@@ -3,13 +3,13 @@ source_project: AI new tech & studies
 source_file: claude/Contextualize 加常問問題的索引方案.md
 title: Contextualize 加常問問題的索引方案
 first_exported: 2026-11-28
-updated: 2026-11-28
+updated: 2027-01-02
 ---
 # Contextualize 加常問問題的索引方案
 
-更新日期：2026-11-27
+更新日期：2026-12-30（補充第 10 節：從真實常問問題出發）
 狀態：設計方案，尚未實作。標示「（推論）」的是我的設計判斷，不是論文結論。
-相關文件：「Reflection QA 改善 QQ retrieval、rerank、evaluator 方案」
+相關文件：「Reflection QA 改善 QQ retrieval、rerank、evaluator 方案」、`retrieval-rerank-answerability-pattern`
 
 ## 1. 一句話結論
 
@@ -102,3 +102,42 @@ A 是原本的 chunk。兩者作用的位置不同，所以可以疊加。
 - Question-Based Retrieval using Atomic Units for Enterprise RAG：https://arxiv.org/html/2405.12363v2
 - Transforming Questions and Documents for Semantically Aligned RAG（消融實驗）：https://arxiv.org/pdf/2508.09755
 - Doc2Query 的限制與過濾（Hypothetical Prompt Embeddings 論文的相關工作段）：https://arxiv.org/pdf/2607.29402
+
+## 10. 從真實常問問題出發（2026-12-30 起，持續討論中）
+
+使用者的想法：contextualize 根據常問問題來寫，更貼近實際使用場合。
+
+**流程 [建議]**
+- Step 1：把真實問題分成幾種問法。例：天數、能不能、怎麼算。
+- Step 2：建索引時，逐一看每個 chunk 回答哪一種。
+- Step 3：有回答才寫成具體問題。每個問題各做一個向量，指向同一個 chunk_id。
+
+**標籤和具體問題的差別 [示意]**
+
+| chunk | 只加標籤 | 具體問題 |
+|---|---|---|
+| A 年資與天數 | 可回答特休問題 | 到職兩年有幾天特休？ |
+| B 未滿一年不得預支 | 可回答特休問題 | 新人可以預支特休嗎？ |
+| C 離職折算 | 可回答特休問題 | 離職時沒休完的假怎麼算？ |
+
+標籤分不出誰是答案。`[建議]` 標籤用來縮小範圍，具體問題用來挑出答案。
+
+**注意 [建議]**
+- 問題向量不要併進摘要。併在一起訊號會被稀釋（同第 5 節方式 1）。
+- 命中問題後，rerank 和回答都讀原文 chunk。
+- 少見問題蓋不到，原文向量與關鍵字索引要保留。
+- 建索引用過的真實問題，不能再當測試題。
+
+## 11. 兩種做法（2026-12-30）
+
+| | A：Q-Q retrieval | B：加描述的摘要 |
+|---|---|---|
+| 索引什麼 | 每個常問問題各一個向量，指向原文 | 摘要下面加一段幫助搜尋的描述，一個向量 |
+| 比什麼 | query 對問題 | query 對文件描述 |
+| 好處 | 訊號集中 | 索引小，結構簡單 |
+| 風險 | 索引變大；少見問法蓋不到 | 訊號被稀釋 |
+
+- `[決定]` 記下 A（Q-Q retrieval）。
+- `[待決]` B 是使用者提出的另一種想法：描述讓 embedding 靠近它能回答的問題。稀釋要靠 contextualization 的寫法來減緩。
+- `[建議]` B 的寫法：寫成一段通順的描述，不要堆問題清單。只寫這段真的能回答的事。寫出和相鄰段落的差別（對象、條件、例外）。控制長度。
+- `[建議]` 用同一批 query 比三組：只有摘要、A、B。指標是 recall@N。
